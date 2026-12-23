@@ -1,6 +1,7 @@
 import { CATEGORIES, WHATSAPP_NUMBER, type Product } from '@/lib/data';
-import { BRANDS, BRAND_PERFUMES, type StoreItem } from './brands';
+import { BRANDS, BRAND_PERFUMES, type Size, type StoreItem } from './brands';
 import type { Locale } from '@/lib/i18n';
+import type { CartItem } from '@/store/cartStore';
 
 /** Arabic and English for the product fields that data.ts only stores in French. */
 type Pair = [ar: string, en: string];
@@ -63,6 +64,20 @@ const TERMS: Record<string, Pair> = {
   'Fleurs Blanches': ['زهور بيضاء', 'White flowers'], 'Bouleau': ['بتولا', 'Birch'], 'Sauge': ['مريمية', 'Sage'], 'Notes Orientales': ['نوتات شرقية', 'Oriental notes'], 'Miel': ['عسل', 'Honey'],
   'Cachemire': ['كشمير', 'Cashmeran'], 'Pomelo': ['بوملي', 'Pomelo'], 'Yuzu': ['يوزو', 'Yuzu'], 'Melon': ['شمام', 'Melon'], 'Galbanum': ['غالبانوم', 'Galbanum'],
   'Notes Ozoniques': ['نوتات هوائية', 'Ozonic notes'], 'Notes Solaires': ['نوتات شمسية', 'Solar notes'], 'Orange Amère': ['برتقال مر', 'Bitter orange'], 'Notes Aromatiques': ['نوتات عشبية', 'Aromatic notes'],
+  'Abricot': ['مشمش', 'Apricot'], 'Accord Glacé': ['نفحة ثلجية', 'Icy accord'], 'Accord Gourmand': ['نوتات حلوة', 'Gourmand accord'], 'Agrumes': ['حمضيات', 'Citrus fruits'],
+  'Basilic': ['ريحان', 'Basil'], 'Bois Ambré': ['خشب العنبر', 'Amberwood'], 'Bois de Rose': ['خشب الورد', 'Rosewood'], 'Bois d’Érable': ['خشب القيقب', 'Maple wood'],
+  'Boisé Ambré': ['خشبي عنبري', 'Amber wood'], 'Boisé Aromatique': ['خشبي عشبي', 'Aromatic wood'], 'Cacao': ['كاكاو', 'Cocoa'], 'Café': ['قهوة', 'Coffee'],
+  'Caramel Salé': ['كراميل مملح', 'Salted caramel'], 'Cerise Noire': ['كرز أسود', 'Black cherry'], 'Châtaigne': ['كستناء', 'Chestnut'], 'Clou de Girofle': ['قرنفل', 'Clove'],
+  'Coffret': ['مجموعة', 'Gift set'], 'Coriandre': ['كزبرة', 'Coriander'], 'Cumin': ['كمون', 'Cumin'], 'Dattes': ['تمر', 'Dates'],
+  'Davana': ['دافانا', 'Davana'], 'Feuille de Violette': ['ورق البنفسج', 'Violet leaf'], 'Fleur de Tilleul': ['زهر الزيزفون', 'Linden blossom'], 'Fleurs': ['زهور', 'Flowers'],
+  'Floral Boisé': ['زهري خشبي', 'Woody floral'], 'Floral Gourmand': ['زهري حلو', 'Sweet floral'], 'Fruits': ['فواكه', 'Fruits'], 'Fruits Confits': ['فواكه مسكّرة', 'Candied fruits'],
+  'Fruits Tropicaux': ['فواكه استوائية', 'Tropical fruits'], 'Genêt': ['رتم', 'Broom'], 'Géranium': ['إبرة الراعي', 'Geranium'], 'Hespéridé Épicé': ['حمضي متبّل', 'Spicy citrus'],
+  'Hibiscus': ['كركديه', 'Hibiscus'], 'Héliotrope': ['هيليوتروب', 'Heliotrope'], 'Litchi': ['ليتشي', 'Lychee'], 'Mirabelle': ['برقوق ميرابيل', 'Mirabelle plum'],
+  'Notes Aquatiques': ['نوتات مائية', 'Aquatic notes'], 'Notes Poudrées': ['نوتات بودرية', 'Powdery notes'], 'Orchidée': ['أوركيد', 'Orchid'], 'Papaye': ['بابايا', 'Papaya'],
+  'Parfum': ['بارفان', 'Parfum'], 'Poivre de Sichuan': ['فلفل سيتشوان', 'Sichuan pepper'], 'Poivre de Timut': ['فلفل تيموت', 'Timut pepper'], 'Praliné': ['برالين', 'Praline'],
+  'Rhubarbe': ['راوند', 'Rhubarb'], 'Rhum': ['روم', 'Rum'], 'Sapin Baumier': ['تنوب بلسمي', 'Balsam fir'], 'Shiso': ['شيسو', 'Shiso'],
+  'Thym': ['زعتر', 'Thyme'], 'Thé': ['شاي', 'Tea'], 'Thé Rooibos': ['شاي رويبوس', 'Rooibos tea'], 'Verveine': ['لويزة', 'Verbena'],
+  'Whisky': ['ويسكي', 'Whisky'],
 };
 
 export function term(fr: string, locale: Locale): string {
@@ -97,13 +112,25 @@ export const STORE_ITEMS: StoreItem[] = BRAND_PERFUMES;
 export const STORE_CATEGORIES = CATEGORIES.filter((k) => STORE_ITEMS.some((p) => p.categorySlug === k.slug));
 export const findItem = (id: number) => STORE_ITEMS.find((p) => p.id === id);
 export const findItemBySlug = (slug: string) => STORE_ITEMS.find((p) => p.slug === slug);
-export const isOnSale = (p: StoreItem): p is Product => p.price !== null && p.stock !== null;
+export type SaleItem = StoreItem & Product;
+export const isOnSale = (p: StoreItem): p is SaleItem => p.price !== null && p.stock !== null;
 
-/** Cart lines for perfumes the shop still sells. Anything else left in an old cart is ignored. */
-export const cartLines = (items: { productId: number; quantity: number }[]) =>
+/** "100 ml", or "full bottle" while its volume is not confirmed. */
+export function sizeLabel(size: string, locale: Locale): string {
+  if (size === 'full') return { ar: 'القارورة كاملة', fr: 'Flacon entier', en: 'Full bottle' }[locale];
+  if (size === 'set') return { ar: 'المجموعة كاملة', fr: 'Coffret complet', en: 'Whole set' }[locale];
+  return size.replace('ml', locale === 'ar' ? ' مل' : ' ml');
+}
+
+export interface CartLine { key: string; product: SaleItem; size: Size; price: number; quantity: number }
+
+/** Cart lines for what the shop still sells. A line saved before sizes existed counts as the first size. */
+export const cartLines = (items: CartItem[]): CartLine[] =>
   items.flatMap((i) => {
     const product = findItem(i.productId);
-    return product && isOnSale(product) ? [{ product, quantity: i.quantity }] : [];
+    if (!product || !isOnSale(product)) return [];
+    const offer = i.size ? product.offers.find(([s]) => s === i.size) : product.offers[0];
+    return offer ? [{ key: `${product.id}-${offer[0]}`, product, size: offer[0], price: offer[1], quantity: i.quantity }] : [];
   });
 
 export function allNotes(p: StoreItem): string[] {

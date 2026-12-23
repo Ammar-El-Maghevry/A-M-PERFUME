@@ -16,7 +16,7 @@ import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
 const PICKS = [
-  'hawas-ice', 'xerjoff-naxos', 'afnan-9pm', 'afnan-turathi-blue', 'sospiro-vibrato', 'creed-aventus', 'hawas-elixir', 'afnan-9pm-rebel',
+  'hawas-ice', 'xerjoff-naxos', 'afnan-9pm', 'afnan-turathi-blue', 'sospiro-vibrato', 'creed-green-irish-tweed', 'hawas-elixir', 'afnan-9pm-rebel',
 ].map((slug) => findItemBySlug(slug)!);
 const N = PICKS.length;
 /** How long an opened perfume stays before the next one comes, in milliseconds. */

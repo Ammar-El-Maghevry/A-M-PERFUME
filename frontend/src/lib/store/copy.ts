@@ -1,9 +1,9 @@
 import type { Locale } from '@/lib/i18n';
 const ar = {
-  heroTitle: 'عطرك على بُعد رشّة', heroSub: 'هوس وأفنان وكريد وزيرجوف وغيرها. ادفع من هاتفك ويصلك عطرك في نواكشوط.',
+  heroTitle: 'عطرك على بُعد رشّة', heroSub: 'هوس وأفنان ولطافة وكريد وإيف سان لوران وغيرها، بأحجام تبدأ من 5 مل. ادفع من هاتفك ويصلك عطرك في نواكشوط.',
   press: 'المس القارورة لترش', pressLabel: 'رشّة من', mine: 'مفضلتي', perfumes: 'العطور', price: 'السعر', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', prev: 'العطر السابق', next: 'العطر التالي',
-  buyNow: 'اشترِ الآن', shopTitle: 'اختر عطرك', unisex: 'للجنسين', allPerfumes: 'الكل', seeAllShop: 'كل العطور',
-  payTitle: 'تختار، تحوّل، ويصلك', p1: 'اختر عطرك', p1d: 'أضفه إلى السلة واكتب اسمك ورقمك. لا تحتاج إلى حساب.',
+  buyNow: 'اشترِ الآن', shopTitle: 'اختر عطرك', unisex: 'للجنسين', allPerfumes: 'الكل', seeAllShop: 'كل العطور', seeAllBrands: 'كل الماركات', showMore: 'اعرض المزيد', sizeFor: (size: string, price: string) => `${size} بـ ${price}`,
+  payTitle: 'تختار، تحوّل، ويصلك', p1: 'اختر عطرك', p1d: 'اختر الحجم وأضفه إلى السلة، ثم اكتب رقمك. لا تحتاج إلى حساب.',
   p2: 'حوّل المبلغ', p2d: 'من بنكيلي أو مصرفي أو سداد إلى الرقم الذي يظهر لك.', p3: 'أرسل صورة التحويل', p3d: 'ارفعها في الموقع أو أرسلها على واتساب، ونؤكد طلبك.',
   women: 'نسائي', men: 'رجالي', limited: 'إصدار محدود', home: 'الرئيسية', menu: 'القائمة', close: 'إغلاق', search: 'بحث', language: 'اللغة',
   brands: 'الماركات', brandsTitle: 'تسوّق حسب الماركة', nineTitle: 'مجموعة \u20669 PM\u2069 كاملة', nineSub: 'خمسة عطور من أفنان للمساء، من الأصلي إلى نايت آوت.', askPrice: 'السعر عند الطلب', brand: 'الماركة', seeAllNine: 'كل عطور أفنان',
@@ -20,13 +20,13 @@ const ar = {
   
   faqTitle: 'أسئلة متكررة', askUs: 'اسألنا على واتساب',
   faq: [
-    ['هل أحتاج إلى حساب لأطلب؟', 'لا. يكفي الاسم ورقم الهاتف والمدينة.'],
+    ['هل أحتاج إلى حساب لأطلب؟', 'لا. يكفي رقم الهاتف والمدينة.'],
     ['كيف أدفع؟', 'عبر بنكيلي أو سداد أو مصرفي، أو بمساعدة فريقنا على واتساب. ترسل المبلغ ثم ترفع لقطة شاشة للتحويل.'],
     ['متى يصل طلبي؟', 'خلال 48 ساعة داخل نواكشوط بعد التحقق من الدفع. تُحدَّد رسوم التوصيل عند تأكيد الطلب.'],
     ['ما الفرق بين التركيزات؟', 'خلاصة العطر هي الأكثر تركيزاً وثباتاً، ثم أو دو بارفان، ثم أو دو تواليت وهو الأخف.'],
   ] as [string, string][],
   searchPlaceholder: 'ابحث باسم العطر أو بنوتة مثل: عود، ورد',
-  all: 'كل الفئات', allBrands: 'كل الماركات', catalogLead: 'عطور أصلية من ست دور، بسعرها وجاهزة للطلب.', upTo: 'حتى', show: 'عرض', noMatch: 'لا يوجد عطر بهذه المواصفات. جرّب إزالة بعض الخيارات.',
+  all: 'كل الفئات', allBrands: 'كل الماركات', catalogLead: 'القارورة كاملة أو حجم صغير للتجربة، وكل عطر بسعره.', upTo: 'حتى', show: 'عرض', noMatch: 'لا يوجد عطر بهذه المواصفات. جرّب إزالة بعض الخيارات.',
   add: 'أضف إلى السلة', added: 'أُضيف إلى سلتك', cartTitle: 'سلتك', cartEmpty: 'سلتك فارغة. اختر عطراً لتبدأ.', viewCart: 'عرض السلة', checkout: 'إتمام الطلب', remove: 'إزالة',
   less: 'إنقاص', more: 'زيادة', qty: 'الكمية',
   left: (n: number) => `بقيت ${n} قطع فقط`,
@@ -37,10 +37,10 @@ const ar = {
 };
 export type StoreCopy = typeof ar;
 const fr: StoreCopy = {
-  heroTitle: 'Votre parfum, à une pression près', heroSub: 'Hawas, Afnan, Creed, Xerjoff et d’autres. Payez depuis votre téléphone, recevez à Nouakchott.',
+  heroTitle: 'Votre parfum, à une pression près', heroSub: 'Hawas, Afnan, Lattafa, Creed, Yves Saint Laurent et d’autres, dès 5 ml. Payez depuis votre téléphone, recevez à Nouakchott.',
   press: 'Touchez le flacon pour vaporiser', pressLabel: 'Vaporiser', mine: 'Mes favoris', perfumes: 'Parfums', price: 'Prix', pause: 'Arrêter le mouvement', play: 'Reprendre le mouvement', prev: 'Parfum précédent', next: 'Parfum suivant',
-  buyNow: 'Acheter', shopTitle: 'Choisissez votre parfum', unisex: 'Mixte', allPerfumes: 'Tous', seeAllShop: 'Tous les parfums',
-  payTitle: 'Choisissez, transférez, recevez', p1: 'Choisissez votre parfum', p1d: 'Ajoutez-le au panier, puis votre nom et votre numéro. Aucun compte requis.',
+  buyNow: 'Acheter', shopTitle: 'Choisissez votre parfum', unisex: 'Mixte', allPerfumes: 'Tous', seeAllShop: 'Tous les parfums', seeAllBrands: 'Toutes les marques', showMore: 'Afficher plus', sizeFor: (size, price) => `${size} à ${price}`,
+  payTitle: 'Choisissez, transférez, recevez', p1: 'Choisissez votre parfum', p1d: 'Choisissez la taille, ajoutez-le au panier, puis votre numéro. Aucun compte requis.',
   p2: 'Transférez le montant', p2d: 'Depuis Bankily, Masrvi ou Sedad, vers le numéro affiché.', p3: 'Envoyez la capture', p3d: 'Sur le site ou sur WhatsApp, et nous confirmons la commande.',
   women: 'Femme', men: 'Homme', limited: 'Édition limitée', home: 'Accueil', menu: 'Menu', close: 'Fermer', search: 'Rechercher', language: 'Langue',
   brands: 'Marques', brandsTitle: 'Acheter par marque', nineTitle: 'Toute la collection 9 PM', nineSub: "Cinq parfums du soir signés Afnan, de l'original à Night Out.", askPrice: 'Prix sur demande', brand: 'Marque', seeAllNine: 'Tous les parfums Afnan',
@@ -57,13 +57,13 @@ const fr: StoreCopy = {
   
   faqTitle: 'Questions fréquentes', askUs: 'Nous écrire sur WhatsApp',
   faq: [
-    ['Faut-il un compte pour commander ?', 'Non. Un nom, un téléphone et une ville suffisent.'],
+    ['Faut-il un compte pour commander ?', 'Non. Un téléphone et une ville suffisent.'],
     ['Comment payer ?', "Par Bankily, Sedad ou Masrvi, ou avec l'aide de notre équipe sur WhatsApp. Envoyez le montant puis joignez une capture du transfert."],
     ['Quand vais-je recevoir ma commande ?', 'Sous 48 heures à Nouakchott après vérification du paiement. Les frais de livraison sont confirmés avec la commande.'],
     ['Quelle différence entre les concentrations ?', "L'extrait est le plus concentré et le plus tenace, puis l'eau de parfum, puis l'eau de toilette, la plus légère."],
   ],
   searchPlaceholder: 'Nom ou note : oud, rose…',
-  all: 'Toutes les catégories', allBrands: 'Toutes les marques', catalogLead: 'Six maisons, chaque parfum avec son prix, prêt à commander.', upTo: "Jusqu'à", show: 'Voir', noMatch: 'Aucun parfum ne correspond. Essayez de retirer un filtre.',
+  all: 'Toutes les catégories', allBrands: 'Toutes les marques', catalogLead: 'Flacon entier ou petit format pour essayer, chaque parfum avec son prix.', upTo: "Jusqu'à", show: 'Voir', noMatch: 'Aucun parfum ne correspond. Essayez de retirer un filtre.',
   add: 'Ajouter au panier', added: 'Ajouté au panier', cartTitle: 'Votre panier', cartEmpty: 'Votre panier est vide. Choisissez un parfum pour commencer.', viewCart: 'Voir le panier', checkout: 'Commander', remove: 'Retirer',
   less: 'Diminuer', more: 'Augmenter', qty: 'Quantité',
   left: (n) => `Plus que ${n} flacons`,
@@ -73,10 +73,10 @@ const fr: StoreCopy = {
   recent: 'Vus récemment', delivery: 'Livraison', payment: 'Paiement', contact: 'Contact', admin: 'Accès administration', rights: 'Nouakchott, Mauritanie',
 };
 const en: StoreCopy = {
-  heroTitle: 'One press from your perfume', heroSub: 'Hawas, Afnan, Creed, Xerjoff and more. Pay from your phone and receive it in Nouakchott.',
+  heroTitle: 'One press from your perfume', heroSub: 'Hawas, Afnan, Lattafa, Creed, Yves Saint Laurent and more, from 5 ml. Pay from your phone and receive it in Nouakchott.',
   press: 'Touch the bottle to spray', pressLabel: 'Spray', mine: 'Favourites', perfumes: 'Perfumes', price: 'Price', pause: 'Pause motion', play: 'Resume motion', prev: 'Previous perfume', next: 'Next perfume',
-  buyNow: 'Buy now', shopTitle: 'Choose your perfume', unisex: 'Unisex', allPerfumes: 'All', seeAllShop: 'All perfumes',
-  payTitle: 'Choose, transfer, receive', p1: 'Choose your perfume', p1d: 'Add it to your cart, then your name and number. No account needed.',
+  buyNow: 'Buy now', shopTitle: 'Choose your perfume', unisex: 'Unisex', allPerfumes: 'All', seeAllShop: 'All perfumes', seeAllBrands: 'All brands', showMore: 'Show more', sizeFor: (size, price) => `${size} for ${price}`,
+  payTitle: 'Choose, transfer, receive', p1: 'Choose your perfume', p1d: 'Pick a size, add it to your cart, then give your number. No account needed.',
   p2: 'Transfer the amount', p2d: 'From Bankily, Masrvi or Sedad, to the number shown.', p3: 'Send the screenshot', p3d: 'Upload it here or send it on WhatsApp, and we confirm your order.',
   women: 'Women', men: 'Men', limited: 'Limited edition', home: 'Home', menu: 'Menu', close: 'Close', search: 'Search', language: 'Language',
   brands: 'Brands', brandsTitle: 'Shop by brand', nineTitle: 'The full 9 PM collection', nineSub: 'Five evening perfumes by Afnan, from the original to Night Out.', askPrice: 'Price on request', brand: 'Brand', seeAllNine: 'All Afnan perfumes',
@@ -93,13 +93,13 @@ const en: StoreCopy = {
   
   faqTitle: 'Common questions', askUs: 'Ask us on WhatsApp',
   faq: [
-    ['Do I need an account to order?', 'No. A name, phone number and city are enough.'],
+    ['Do I need an account to order?', 'No. A phone number and city are enough.'],
     ['How do I pay?', 'With Bankily, Sedad or Masrvi, or with help from our team on WhatsApp. Send the amount, then upload a screenshot of the transfer.'],
     ['When will my order arrive?', 'Within 48 hours in Nouakchott once payment is verified. The delivery fee is confirmed with your order.'],
     ['What do the concentrations mean?', 'Extrait is the most concentrated and longest lasting, then eau de parfum, then eau de toilette, the lightest.'],
   ],
   searchPlaceholder: 'Name or note: oud, rose…',
-  all: 'All categories', allBrands: 'All brands', catalogLead: 'Six houses, every perfume with its price, ready to order.', upTo: 'Up to', show: 'Show', noMatch: 'No perfume matches. Try removing a filter.',
+  all: 'All categories', allBrands: 'All brands', catalogLead: 'Full bottles or small sizes to try, every perfume with its price.', upTo: 'Up to', show: 'Show', noMatch: 'No perfume matches. Try removing a filter.',
   add: 'Add to cart', added: 'Added to your cart', cartTitle: 'Your cart', cartEmpty: 'Your cart is empty. Choose a perfume to begin.', viewCart: 'View cart', checkout: 'Checkout', remove: 'Remove',
   less: 'Decrease', more: 'Increase', qty: 'Quantity',
   left: (n) => `Only ${n} left`,

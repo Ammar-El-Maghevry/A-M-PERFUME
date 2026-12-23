@@ -16,7 +16,9 @@ import { StoreCard } from '@/components/store/StoreCard';
 type Sort = 'newest' | 'price_asc' | 'price_desc';
 
 const MIN_PRICE = 1000;
-const MAX_PRICE = 15000;
+const MAX_PRICE = 16000;
+/** Cards drawn at once, to stay light on a phone. */
+const PAGE = 24;
 const USED_FAMILIES = [...FAMILIES, 'Fruité'].filter((f) => STORE_ITEMS.some((p) => p.family.includes(f)));
 
 interface CatalogViewProps {
@@ -37,6 +39,7 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
   const [priceMax, setPriceMax] = useState(MAX_PRICE);
   const [inStock, setInStock] = useState(false);
   const [sort, setSort] = useState<Sort>('newest');
+  const [count, setCount] = useState(PAGE);
 
   useEffect(() => {
     if (focusSearch) search.current?.focus();
@@ -57,6 +60,8 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
     if (sort === 'price_desc') list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     return list;
   }, [query, category, brand, families, priceMax, inStock, sort]);
+
+  useEffect(() => setCount(PAGE), [shown]);
 
   const dirty = query || category !== 'all' || brand !== 'all' || families.length || priceMax < MAX_PRICE || inStock;
   const reset = () => {
@@ -157,8 +162,9 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
           {shown.length === 0 ? (
             <p className="st-none">{c.noMatch}</p>
           ) : (
-            <div className="st-grid">{shown.map((p) => <StoreCard key={p.id} product={p} locale={locale} dict={dict} />)}</div>
+            <div className="st-grid">{shown.slice(0, count).map((p) => <StoreCard key={p.id} product={p} locale={locale} dict={dict} />)}</div>
           )}
+          {shown.length > count && <p className="st-more-link"><button type="button" className="st-btn st-btn-line" onClick={() => setCount(count + PAGE)}>{c.showMore}</button></p>}
         </div>
       </section>
     </>

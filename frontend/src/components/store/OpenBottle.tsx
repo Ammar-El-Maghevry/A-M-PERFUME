@@ -41,10 +41,11 @@ export const OpenBottle = forwardRef<OpenBottleHandle, OpenBottleProps>(function
   const press = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
-    if (open === isOpen.current || !cap.current || !shade.current) return;
+    if (open === isOpen.current) return;
     isOpen.current = open;
+    if (!o?.cover || !cap.current || !shade.current) return;
     if (!moves.current.length) {
-      const { rise, across, down } = o.cap;
+      const { rise, across, down } = o.cover;
       const at = (x: number, y: number, turn = 0) => `translate3d(${x.toFixed(1)}%, ${y.toFixed(1)}%, 0) rotate(${turn}deg)`;
       const time = { duration: CAP_OFF, fill: 'both' as const };
       moves.current = [
@@ -70,21 +71,22 @@ export const OpenBottle = forwardRef<OpenBottleHandle, OpenBottleProps>(function
 
   useEffect(() => () => {
     clearTimeout(press.current);
-    mist.current?.stop();
+    mist.current?.close();
   }, []);
 
   // The mist canvas only exists while the bottle is live, so forget the old one with it.
   useEffect(() => {
     if (live) return;
     clearTimeout(press.current);
-    mist.current?.stop();
+    mist.current?.close();
     mist.current = undefined;
   }, [live]);
 
   useImperativeHandle(ref, () => ({
     spray() {
-      if (!isOpen.current || still() || !canvas.current || !root.current) return;
-      button.current?.animate(
+      if (!o || !isOpen.current || still() || !canvas.current || !root.current) return;
+      // A sprayer that never had a cap is itself the button.
+      (o.cover ? button : cap).current?.animate(
         [{ transform: 'none' }, { transform: 'translateY(8.4%)', offset: 0.24 }, { transform: 'translateY(8.4%)', offset: 0.62 }, { transform: 'none' }],
         { duration: 560, easing: 'ease-out' },
       );
@@ -95,19 +97,28 @@ export const OpenBottle = forwardRef<OpenBottleHandle, OpenBottleProps>(function
       const x = w * o.nozzle.x - air.offsetLeft;
       const y = h * o.nozzle.y - air.offsetTop;
       clearTimeout(press.current);
-      press.current = setTimeout(() => m.spray(x, y, h * 0.56, o.mist), 110);
+      press.current = setTimeout(() => m.spray(x, y, h * 0.56, o.juice), 110);
     },
   }), [o]);
 
+  if (!o) {
+    const { src } = bottleOf(slug);
+    return (
+      <div className="st-ob" style={{ aspectRatio: `${width} / ${height}` }}>
+        <Image className="st-ob-set" src={src} alt={alt} width={width} height={height} sizes={sizes} priority={priority} draggable={false} />
+      </div>
+    );
+  }
+
   return (
     <div ref={root} className="st-ob" style={{ aspectRatio: `${width} / ${height}` }}>
-      <span ref={shade} className="st-ob-shade" style={o.shade} />
+      {o.cover && <span ref={shade} className="st-ob-shade" style={o.cover.shade} />}
       <Image className="st-ob-body" src={o.body.src} alt={alt} width={o.body.width} height={o.body.height} style={{ top: o.body.top }} sizes={sizes} priority={priority} draggable={false} />
-      {live && (
-        <span className="st-ob-head" style={o.headBox} aria-hidden>
+      {live && o.cover && (
+        <span className="st-ob-head" style={o.cover.headBox} aria-hidden>
           {/* eslint-disable @next/next/no-img-element -- a few KB each and already the right size */}
-          <span><img ref={button} src={`/open/${o.head}-top.webp`} alt="" {...FRAME} draggable={false} /></span>
-          <img src={`/open/${o.head}-base.webp`} alt="" {...FRAME} draggable={false} />
+          <span><img ref={button} src={`/open/${o.cover.head}-top.webp`} alt="" {...FRAME} draggable={false} /></span>
+          <img src={`/open/${o.cover.head}-base.webp`} alt="" {...FRAME} draggable={false} />
           {/* eslint-enable @next/next/no-img-element */}
         </span>
       )}

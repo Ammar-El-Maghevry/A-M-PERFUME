@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
-import { cartLines } from '@/lib/store/content';
+import { cartLines, sizeLabel } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
@@ -29,7 +29,7 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dict }) {
   }, [open]);
 
   const lines = cartLines(items);
-  const total = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
+  const total = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
 
   return (
     <dialog
@@ -49,15 +49,16 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dict }) {
             <p className="st-muted st-drawer-scroll">{c.cartEmpty}</p>
           ) : (
             <ul className="st-lines st-drawer-scroll">
-              {lines.map(({ product, quantity }) => (
-                <li key={product.id}>
+              {lines.map(({ key, product, size, price, quantity }) => (
+                <li key={key}>
                   <span className="st-thumb"><Bottle slug={product.slug} sizes="60px" /></span>
                   <div>
                     <Link href={`/${locale}/products/${product.slug}`}>{productName(product, locale)}</Link>
-                    <p className="st-price">{formatPrice(product.price * quantity, locale)} <span>{currency(locale)}</span></p>
+                    <p className="st-kicker">{sizeLabel(size, locale)}</p>
+                    <p className="st-price">{formatPrice(price * quantity, locale)} <span>{currency(locale)}</span></p>
                     <div className="st-line-actions">
-                      <Quantity value={quantity} max={product.stock} onChange={(n) => updateQty(product.id, n)} locale={locale} />
-                      <button type="button" className="st-link" onClick={() => remove(product.id)}>{c.remove}</button>
+                      <Quantity value={quantity} max={product.stock} onChange={(n) => updateQty(product.id, size, n)} locale={locale} />
+                      <button type="button" className="st-link" onClick={() => remove(product.id, size)}>{c.remove}</button>
                     </div>
                   </div>
                 </li>

@@ -6,7 +6,7 @@ import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { bottleOf } from '@/lib/store/bottles';
 import type { StoreItem } from '@/lib/store/brands';
-import { brandOf, isOnSale, term, whatsappOrder } from '@/lib/store/content';
+import { brandOf, isOnSale, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { useWishlist } from '@/store/wishlistStore';
@@ -33,6 +33,7 @@ export function StoreCard({ product, locale, dict }: StoreCardProps) {
   const wished = mounted && inWishlist;
   const name = productName(product, locale);
   const brand = brandOf(product)!;
+  const small = product.offers.length > 1 ? product.offers[product.offers.length - 1] : null;
   const soldOut = isOnSale(product) && product.stock < 1;
 
   return (
@@ -44,6 +45,7 @@ export function StoreCard({ product, locale, dict }: StoreCardProps) {
       {isOnSale(product) ? (
         <>
           <p className="st-price">{formatPrice(product.price, locale)} <span>{currency(locale)}</span></p>
+          <p className="st-card-meta">{sizeLabel(product.offers[0][0], locale)}{small && `${locale === 'ar' ? '، ' : ', '}${c.sizeFor(sizeLabel(small[0], locale), formatPrice(small[1], locale))}`}</p>
           <div className="st-card-foot">
             <button type="button" className="st-card-buy" disabled={soldOut} aria-label={`${c.buyNow}: ${name}`} onClick={() => buy(product)}>{soldOut ? dict.product.outOfStock : c.buyNow}</button>
             <button type="button" className="st-card-add" disabled={soldOut} aria-label={`${c.add}: ${name}`} onClick={() => add(product)}><BagIcon /></button>

@@ -9,7 +9,7 @@ import { getCopy } from '@/lib/store/copy';
 import { StoreCard } from './StoreCard';
 
 /** One of each brand first, so the first screen shows the range. */
-const FIRST = ['creed-aventus', 'hawas-ice', 'afnan-9pm', 'xerjoff-naxos', 'afnan-turathi-blue', 'hawas-tropical', 'sospiro-vibrato', 'kosmala-no4-neon'].map((s) => findItemBySlug(s)!);
+const FIRST = ['creed-green-irish-tweed', 'hawas-ice', 'afnan-9pm', 'xerjoff-naxos', 'lattafa-khamrah', 'ysl-libre', 'bleu-de-chanel', 'jpg-le-male-elixir'].map((s) => findItemBySlug(s)!);
 type Tab = 'all' | 'men' | 'women' | 'unisex';
 
 export function ShopGrid({ locale, dict }: { locale: Locale; dict: Dict }) {

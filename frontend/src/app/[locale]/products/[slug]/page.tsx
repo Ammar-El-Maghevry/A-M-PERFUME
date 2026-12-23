@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { CATEGORIES } from '@/lib/data';
 import { categoryName, isLocale, productName, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
-import { STORE_ITEMS, findItemBySlug, productText, relatedProducts } from '@/lib/store/content';
+import { STORE_ITEMS, allNotes, findItemBySlug, productText, relatedProducts } from '@/lib/store/content';
 import { bottleOf } from '@/lib/store/bottles';
 import { getCopy } from '@/lib/store/copy';
 import { Navbar } from '@/components/layout/Navbar';
@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: PageProps) {
           <Link href={`/${locale}/catalog?category=${cat.slug}`}>{categoryName(cat, locale)}</Link>
         </nav>
         <ProductDetail key={product.slug} product={product} locale={locale} dict={dict} />
-        <NotesTimeline product={product} locale={locale} dict={dict} />
+        {allNotes(product).length > 0 && <NotesTimeline product={product} locale={locale} dict={dict} />}
         <section className="st-section">
           <div className="st-wrap">
             <h2 className="st-h2">{dict.product.related}</h2>

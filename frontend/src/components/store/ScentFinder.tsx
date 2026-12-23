@@ -31,6 +31,9 @@ const NOTES: Record<Smell, RegExp> = {
   fresh: /Citron|Pomelo|Yuzu|Pomme|Bergamote|Mandarine|Pamplemousse|Menthe|Marines|Thé/,
   sweet: /Vanille|Caramel|Miel|Chocolat|Tonka|Cannelle|Benjoin|Poire/,
 };
+/** Gift sets have no smell of their own to match. */
+const PERFUMES = STORE_ITEMS.filter((p) => p.family !== 'Coffret');
+
 /** Who and budget rule perfumes in or out before smell orders the rest, so they weigh the most. */
 function score(p: StoreItem, a: Answers): number {
   let s = 0;
@@ -59,7 +62,7 @@ export function ScentFinder({ locale, dict }: { locale: Locale; dict: Dict }) {
   const bottle = useRef<OpenBottleHandle>(null);
   const started = Object.keys(answers).length > 0;
   const results = useMemo(
-    () => STORE_ITEMS.map((p) => ({ p, s: score(p, answers) })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.p),
+    () => PERFUMES.map((p) => ({ p, s: score(p, answers) })).sort((a, b) => b.s - a.s).slice(0, 3).map((x) => x.p),
     [answers],
   );
   const best = results[0];

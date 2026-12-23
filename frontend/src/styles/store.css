@@ -127,6 +127,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-ob-head img { position: absolute; top: 0; left: 0; width: 100%; height: auto; max-width: none; }
 .st-ob-cap { transform-origin: 50% 100%; }
 .st-ob-cap img { width: 100%; height: auto; }
+.st-ob-set { inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .st-ob-shade { bottom: -2.4%; height: 5%; opacity: 0; background: radial-gradient(closest-side, rgb(50 24 8 / 0.5), rgb(50 24 8 / 0.14) 60%, transparent); }
 .st-ob > canvas { --edge: transparent, #000 14%, #000 86%, transparent; left: -170%; top: -26%; width: 270%; height: 86%; mask: linear-gradient(90deg, var(--edge)), linear-gradient(var(--edge)); mask-composite: intersect; pointer-events: none; }
 
@@ -355,9 +356,10 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-crumbs a { padding: 6px 0; }
 .st-crumbs a:hover { color: var(--ink); text-decoration: underline; }
 .st-crumbs a + a::before { content: '/'; display: inline-block; padding-inline: 10px; opacity: 0.5; }
-.st-stand { position: relative; height: min(53svh, 520px); margin-inline: 20px; display: grid; place-items: end center; padding-bottom: 44px; background: radial-gradient(circle at 50% 54%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 68%) var(--tile); border-radius: 60px 60px 18px 18px; overflow: hidden; }
+.st-stand { position: relative; container-type: size; height: min(45svh, 520px); margin-inline: 20px; display: grid; place-items: end center; padding-bottom: 44px; background: radial-gradient(circle at 50% 54%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 68%) var(--tile); border-radius: 60px 60px 18px 18px; overflow: hidden; }
 .st-stand > svg { position: absolute; top: 50%; left: 50%; width: 118%; transform: translate(-50%, -50%); color: var(--deep); }
-.st-stand > .st-ob { z-index: 2; height: 82%; margin-inline-end: 0; translate: -9% 0; animation: st-stand 1000ms var(--ease); }
+/* The bottle and the cap beside it always fit together, however wide the cap is. */
+.st-stand > .st-ob { z-index: 2; height: min(82cqh, 94cqw / (var(--ratio) * var(--span))); margin-inline-end: 0; translate: calc((1 - var(--span)) * 50%) 0; animation: st-stand 1000ms var(--ease); }
 .st-stand-press { position: absolute; z-index: 3; inset: 0; display: grid; align-items: end; justify-items: center; padding-bottom: 8px; font-size: 14px; color: var(--soft); cursor: pointer; border-radius: inherit; }
 .st-stand::before { content: ''; position: absolute; z-index: 1; bottom: 26px; left: 22%; right: 22%; height: 34px; background: radial-gradient(closest-side, rgb(60 30 12 / 0.4), transparent); }
 .st-buy { padding: 26px 20px 56px; }
@@ -367,6 +369,11 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-buy-stock { color: var(--soft); }
 .st-buy-stock[data-low='true'] { color: #9b2c17; font-weight: 500; }
 .st-buy-text { font-size: 17px; line-height: 1.9; margin-block: 14px 22px; max-width: 58ch; }
+.st-sizes { margin-top: 14px !important; }
+.st-sizes .st-chip { flex: 1 1 88px; }
+.st-sizes .st-chip span { flex-direction: column; justify-content: center; min-height: 58px; padding: 6px 10px; line-height: 1.35; }
+.st-sizes b { font-weight: 500; white-space: nowrap; }
+.st-sizes small { font-size: 14px; opacity: 0.75; }
 .st-buy-more { display: grid; grid-template-columns: auto minmax(0, 1fr) 52px; gap: 10px; margin-bottom: 10px; }
 .st-buy-more .st-btn { padding-inline: 8px; font-size: 16px; line-height: 1.25; white-space: normal; text-align: center; }
 .st-buy-more .st-btn svg { flex: none; }
@@ -385,6 +392,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   .st-stand::before { bottom: 42px; }
   .st-buy { padding: 10px 0 70px; padding-inline-start: clamp(36px, 5vw, 80px); }
 }
+@media (hover: hover) { .st-arches { scrollbar-width: thin !important; scrollbar-color: #cdb5a6 transparent; padding-bottom: 10px !important; } }
 @media (max-width: 899px) {
   .st-buy-bar { position: sticky; bottom: 0; z-index: 20; grid-template-columns: auto 52px 1fr; align-items: center; margin-inline: -20px; padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgb(60 30 12 / 0.07); }
   .st-buy-bar .st-price { display: block; font-size: 21px; white-space: nowrap; }

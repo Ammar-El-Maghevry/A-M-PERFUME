@@ -9,7 +9,7 @@ import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { checkoutCopy, newOrderNumber, payApps, shrink, type AppKey } from '@/lib/store/checkout';
 import { cityOptions, knownCity, OTHER_CITY } from '@/lib/store/cities';
-import { whatsappOrder, cartLines } from '@/lib/store/content';
+import { whatsappOrder, cartLines, sizeLabel } from '@/lib/store/content';
 import { rememberOrder } from '@/lib/store/orders';
 import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
@@ -71,7 +71,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
   };
 
   const lines = cartLines(items);
-  const total = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
+  const total = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
   const money = (n: number) => `${formatPrice(n, locale)} ${currency(locale)}`;
   const app = apps.find((a) => a.key === draft.app)!;
   const cities = cityOptions(locale);
@@ -151,7 +151,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     const uploaded = draft.way === 'upload';
     const link = whatsappOrder([
       `${m.head} ${number}`, '',
-      ...lines.map((l) => `• ${productName(l.product, locale)} × ${l.quantity}: ${money(l.product.price * l.quantity)}`),
+      ...lines.map((l) => `• ${productName(l.product, locale)} (${sizeLabel(l.size, locale)}) × ${l.quantity}: ${money(l.price * l.quantity)}`),
       `${m.total}: ${money(total)}`, '',
       ...(draft.name.trim() ? [`${m.name}: ${draft.name.trim()}`] : []), `${m.phone}: ${localNumber(draft.phone)}`,
       `${m.place}: ${[draft.city === OTHER_CITY && draft.area.trim() ? '' : cities.find((o) => o.value === draft.city)!.label, draft.area.trim()].filter(Boolean).join(', ')}`,
@@ -177,7 +177,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
       <form ref={form} className="st-co-grid" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <section className="st-co-sum" aria-label={c.yours}>
           <button type="button" className="st-co-bar" aria-expanded={showItems} aria-controls="co-items" onClick={() => setShowItems(!showItems)}>
-            <span className="st-co-minis">{lines.slice(0, 3).map(({ product }) => <Bottle key={product.id} slug={product.slug} sizes="40px" />)}</span>
+            <span className="st-co-minis">{lines.slice(0, 3).map(({ key, product }) => <Bottle key={key} slug={product.slug} sizes="40px" />)}</span>
             <span><b>{c.yours}</b><small>{c.delivery} {c.later}</small></span>
             <strong>{money(total)}</strong>
             <ChevronIcon />
@@ -185,10 +185,10 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
           <h2>{c.yours}</h2>
           <div id="co-items" className="st-co-items" data-open={showItems}>
             <ul>
-              {lines.map(({ product, quantity }) => (
-                <li key={product.id}>
+              {lines.map(({ key, product, size, price, quantity }) => (
+                <li key={key}>
                   <Bottle slug={product.slug} sizes="50px" />
-                  <span><b>{productName(product, locale)}</b><small>{quantity} × {money(product.price)}</small></span>
+                  <span><b>{productName(product, locale)}</b><small>{sizeLabel(size, locale)}, {quantity} × {money(price)}</small></span>
                 </li>
               ))}
             </ul>

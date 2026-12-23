@@ -72,7 +72,7 @@ export default async function HomePage({ params }: PageProps) {
           <div className="st-wrap">
             <h2 className="st-h2">{c.brandsTitle}</h2>
             <ul className="st-doors">
-              {BRANDS.map((b) => {
+              {BRANDS.slice(0, 12).map((b) => {
                 const range = STORE_ITEMS.filter((p) => p.brand === b.slug);
                 return (
                   <li key={b.slug}>
@@ -85,6 +85,7 @@ export default async function HomePage({ params }: PageProps) {
                 );
               })}
             </ul>
+            <p className="st-more-link"><Link href={`/${locale}/catalog`} className="st-btn st-btn-line">{c.seeAllBrands}</Link></p>
           </div>
         </section>
 

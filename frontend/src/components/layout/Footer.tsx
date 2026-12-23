@@ -7,8 +7,8 @@ import { WhatsAppIcon } from '@/components/store/Icons';
 import { STORE_CATEGORIES, STORE_ITEMS, WHATSAPP_CHAT } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 
-/** Steps of 5 through the 22 perfumes, so neighbours on the line come from different brands. */
-const LINE_UP = STORE_ITEMS.map((_, i) => STORE_ITEMS[(i * 5) % STORE_ITEMS.length]);
+/** A walk through the whole shop, so the bottles standing together come from different brands. */
+const LINE_UP = Array.from({ length: 24 }, (_, i) => STORE_ITEMS[Math.floor((i * STORE_ITEMS.length) / 24)]);
 
 interface FooterProps {
   locale: Locale;
