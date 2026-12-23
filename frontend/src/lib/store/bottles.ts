@@ -130,8 +130,8 @@ const SETS: Record<string, readonly [number, number, string]> = {
 };
 
 /**
- * The colour of the liquid itself, read from photos and the shop's videos wherever the glass shows it.
- * Every other bottle hides its liquid, and gets the pale gold most perfume oils have.
+ * The colour of the liquid itself, read from photos of filled sample vials, or through the glass where it shows.
+ * Every other oil looked clear in its vial, or no photo shows it, and gets the cool white of a clear mist.
  */
 const JUICE: Record<string, string> = {
   'kosmala-no4-apres-lamour': '#e6dfc4', 'xerjoff-naxos': '#dcae55', 'hawas-elixir': '#dcae62',
@@ -144,8 +144,22 @@ const JUICE: Record<string, string> = {
   'prada-paradoxe': '#efb5a2', 'rasasi-daarej': '#9887d6', 'riffs-freeze': '#bfdfe4',
   'rue-broca-hooked-intensely': '#b55a22', 'street-origins-seoul-fever': '#c0aee6', 'valentino-born-in-roma-donna': '#ec8f8c',
   'ysl-libre': '#d98722', 'ysl-m7': '#e3a82c',
+  'afnan-9am-dive': '#a3dadd', 'afnan-9pm': '#dbe292', 'afnan-9pm-elixir': '#e6cb84',
+  'afnan-9pm-night-out': '#e6dcb4', 'afnan-9pm-rebel': '#e4dca6', 'afnan-lynked-freedom': '#c9cfb2',
+  'afnan-rare-reef': '#abc8e6', 'afnan-supremacy-in-heaven': '#b2d6e8', 'afnan-turathi-blue': '#bccbec',
+  'afnan-turathi-brown': '#e0ae78', 'afnan-turathi-electric': '#b0dfe6', 'hawas-for-him': '#b0a2e4',
+  'hawas-ice': '#98bbea', 'hawas-black': '#dfdabc', 'hawas-kobra': '#e1dbc0',
+  'hawas-tropical': '#8fd8b2', 'hawas-malibu': '#9dd6e4', 'sospiro-vibrato': '#d6dab8',
+  'lattafa-asad-bourbon': '#e8d8a6', 'lattafa-art-of-universe': '#c0dae4', 'glacier-bella': '#efbcab',
+  'armaf-cdn-intense-man': '#dcdec4', 'armaf-cdn-urban-elixir': '#d8dcc2', 'armaf-odyssey-mega': '#e5dc9c',
+  'rave-now': '#e2dea6', 'hersh-lahab': '#e2ad66', 'hersh-55': '#79d0d8',
+  'golden-god-of-fire': '#e3c562', 'creed-green-irish-tweed': '#e0dc9c', 'nishane-hacivat': '#e4dfc2', 'ysl-y-edp': '#a9c8e6',
+  'jpg-le-male-elixir': '#e0b45e', 'jpg-scandal-pour-homme': '#b0b9cd', 'versace-dylan-blue': '#b3c2ee',
+  'versace-eros-edp': '#a9d9d8', 'givenchy-gentleman-boisee': '#dbc6b8', 'givenchy-gentleman-intense': '#b6c6e0',
+  'montblanc-explorer': '#cfdacb', 'boss-bottled-night': '#c4c6ea', 'ck-defy': '#bfd1ea',
+  'davidoff-cool-water': '#a6d8de',
 };
-const PALE_GOLD = '#e2cf8c';
+const CLEAR = '#cbd6db';
 
 export function bottleOf(slug: string) {
   const [width, height, mist] = BOTTLES[slug] ?? BARE[slug] ?? SETS[slug];
@@ -160,7 +174,7 @@ export function openingOf(slug: string) {
   const bare = slug in BARE;
   const [w, h, , bodyTop, capX, capY, capW, capH] = bare ? BARE[slug] : BOTTLES[slug];
   const pieces = {
-    juice: JUICE[slug] ?? PALE_GOLD,
+    juice: JUICE[slug] ?? CLEAR,
     body: { src: `/open/${slug}-body.webp`, width: w, height: h - bodyTop, top: pct(bodyTop, h) },
     cap: { src: `/open/${slug}-cap.webp`, width: capW, height: capH, box: { left: pct(capX, w), top: pct(capY, h), width: pct(capW, w) } },
   };

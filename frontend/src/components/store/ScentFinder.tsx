@@ -21,7 +21,7 @@ type Budget = 'low' | 'mid' | 'high';
 interface Answers { who?: Who; smell?: Smell; budget?: Budget }
 
 const WHO: Record<Who, string[]> = { forHim: ['men', 'unisex'], forHer: ['women', 'unisex'], forBoth: ['unisex'] };
-const BUDGET: Record<Budget, [from: number, to: number]> = { low: [0, 2000], mid: [2000, 6000], high: [6000, Infinity] };
+const BUDGET: Record<Budget, [from: number, to: number]> = { low: [0, 20000], mid: [20000, 60000], high: [60000, Infinity] };
 const FAMILY: Record<Smell, RegExp> = {
   floral: /Floral/, wood: /Boisé|Oriental|Épicé/, fresh: /Frais|Aquatique|Hespéridé/, sweet: /Gourmand/,
 };

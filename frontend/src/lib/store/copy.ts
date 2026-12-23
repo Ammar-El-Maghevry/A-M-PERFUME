@@ -14,7 +14,7 @@ const ar = {
   q1: 'لمن العطر؟', q2: 'أي رائحة تحب؟', q3: 'كم تريد أن تدفع؟',
   forHim: 'لرجل', forHer: 'لامرأة', forBoth: 'للجنسين',
   floral: 'زهور', wood: 'خشب وعود', fresh: 'انتعاش وحمضيات', sweet: 'فانيليا وحلاوة',
-  low: 'حتى 2000', mid: 'من 2000 إلى 6000', high: 'أكثر من 6000',
+  low: 'حتى 20,000', mid: 'من 20,000 إلى 60,000', high: 'أكثر من 60,000',
   favTitle: 'مفضلتي وطلباتي', favEmpty: 'لا يوجد عطر في مفضلتك بعد. المس القلب بجانب أي عطر لتحفظه هنا.', ordersTitle: 'طلباتك من هذا الهاتف', track: 'اسأل عن هذا الطلب', trackMsg: (n: string) => `السلام عليكم، أسأل عن طلبي رقم ${n}.`,
   best: 'الأقرب إلى ذوقك', also: 'قد يناسبك أيضاً', finderEmpty: 'اختر إجابة لتظهر العطور المناسبة لك.', restart: 'ابدأ من جديد',
   
@@ -51,7 +51,7 @@ const fr: StoreCopy = {
   q1: 'Pour qui ?', q2: 'Quelle odeur aimez-vous ?', q3: 'Quel budget ?',
   forHim: 'Un homme', forHer: 'Une femme', forBoth: 'Mixte',
   floral: 'Fleurs', wood: 'Bois et oud', fresh: 'Fraîcheur et agrumes', sweet: 'Vanille et douceur',
-  low: "Jusqu'à 2000", mid: 'De 2000 à 6000', high: 'Plus de 6000',
+  low: "Jusqu'à 20 000", mid: 'De 20 000 à 60 000', high: 'Plus de 60 000',
   favTitle: 'Mes favoris et commandes', favEmpty: 'Aucun favori pour le moment. Touchez le cœur près d’un parfum pour le garder ici.', ordersTitle: 'Commandes passées sur cet appareil', track: 'Suivre cette commande', trackMsg: (n) => `Bonjour, je souhaite des nouvelles de ma commande ${n}.`,
   best: 'Le plus proche de vos goûts', also: 'Peut aussi vous plaire', finderEmpty: 'Choisissez une réponse pour voir vos parfums.', restart: 'Recommencer',
   
@@ -87,7 +87,7 @@ const en: StoreCopy = {
   q1: 'Who is it for?', q2: 'What do you like to smell?', q3: 'What is your budget?',
   forHim: 'A man', forHer: 'A woman', forBoth: 'Either',
   floral: 'Flowers', wood: 'Wood and oud', fresh: 'Fresh and citrus', sweet: 'Vanilla and sweetness',
-  low: 'Up to 2000', mid: '2000 to 6000', high: 'Over 6000',
+  low: 'Up to 20,000', mid: '20,000 to 60,000', high: 'Over 60,000',
   favTitle: 'Favourites and orders', favEmpty: 'No favourites yet. Touch the heart beside a perfume to keep it here.', ordersTitle: 'Orders from this device', track: 'Ask about this order', trackMsg: (n) => `Hello, I am asking about my order ${n}.`,
   best: 'Closest to your taste', also: 'You may also like', finderEmpty: 'Pick an answer to see your perfumes.', restart: 'Start again',
   
