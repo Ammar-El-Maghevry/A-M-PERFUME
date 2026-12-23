@@ -48,7 +48,7 @@ export default async function ProductPage({ params }: PageProps) {
           <Link href={`/${locale}/catalog`}>{dict.nav.catalog}</Link>
           <Link href={`/${locale}/catalog?category=${cat.slug}`}>{categoryName(cat, locale)}</Link>
         </nav>
-        <ProductDetail product={product} locale={locale} dict={dict} />
+        <ProductDetail key={product.slug} product={product} locale={locale} dict={dict} />
         <NotesTimeline product={product} locale={locale} dict={dict} />
         <section className="st-section">
           <div className="st-wrap">

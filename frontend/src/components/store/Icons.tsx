@@ -3,11 +3,12 @@ const base = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke
 export const MenuIcon = () => <svg {...base}><path d="M3 8h18M3 16h18" /></svg>;
 export const CloseIcon = () => <svg {...base}><path d="M6 6l12 12M6 18 18 6" /></svg>;
 export const SearchIcon = () => <svg {...base}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>;
-export const UserIcon = () => <svg {...base}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></svg>;
 export const BagIcon = () => <svg {...base}><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>;
 export const HeartIcon = ({ on = false }: { on?: boolean }) => (
   <svg {...base} fill={on ? 'currentColor' : 'none'}><path d="M20.8 4.6a5.5 5.5 0 0 0-7.7 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.7 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z" /></svg>
 );
+export const HomeIcon = () => <svg {...base}><path d="M4 11.500 12 4l8 7.500V20h-5.500v-5.500h-5V20H4z" /></svg>;
+export const PerfumeIcon = () => <svg {...base}><path d="M10 3h4v3.500h-4zM8.500 6.500h7v2.500h-7zM8 9h8a2.500 2.500 0 0 1 2.500 2.500V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-7.500A2.500 2.500 0 0 1 8 9zM5.500 14h13" /></svg>;
 export const PauseIcon = () => <svg {...base}><path d="M9 6v12M15 6v12" /></svg>;
 export const PlayIcon = () => <svg {...base} fill="currentColor"><path d="M8 6l10 6-10 6z" /></svg>;
 export const CheckIcon = () => <svg {...base}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;

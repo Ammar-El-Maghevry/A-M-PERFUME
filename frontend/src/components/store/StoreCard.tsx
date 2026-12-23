@@ -1,17 +1,19 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
+import { bottleOf } from '@/lib/store/bottles';
 import type { StoreItem } from '@/lib/store/brands';
 import { brandOf, isOnSale, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
-import { formatPrice } from '@/lib/store/price';
+import { currency, formatPrice } from '@/lib/store/price';
 import { useWishlist } from '@/store/wishlistStore';
 import { Bottle } from './Bottle';
 import { BagIcon, HeartIcon, WhatsAppIcon } from './Icons';
 import { useAddToCart } from './useAddToCart';
+import { useBuyNow } from './useBuyNow';
 
 interface StoreCardProps {
   product: StoreItem;
@@ -19,51 +21,40 @@ interface StoreCardProps {
   dict: Dict;
 }
 
+/** A perfume with its price beside it, and both ways to take it: straight to checkout, or into the cart. */
 export function StoreCard({ product, locale, dict }: StoreCardProps) {
   const c = getCopy(locale);
   const add = useAddToCart();
+  const buy = useBuyNow(locale);
   const toggle = useWishlist((s) => s.toggle);
   const inWishlist = useWishlist((s) => s.ids.includes(product.id));
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   const wished = mounted && inWishlist;
   const name = productName(product, locale);
-  const brand = brandOf(product);
+  const brand = brandOf(product)!;
+  const soldOut = isOnSale(product) && product.stock < 1;
 
   return (
-    <article className="st-card">
-      <div className="st-tile">
-        <Bottle slug={product.slug} sizes="(min-width: 900px) 190px, 38vw" />
-        {product.limited && <span className="st-tag">{c.limited}</span>}
-      </div>
-      <p className="st-kicker">{brand ? (locale === 'ar' ? brand.ar : brand.name) : 'A&M'}</p>
+    <article className="st-card" style={{ '--glow': bottleOf(product.slug).mist } as CSSProperties}>
+      <div className="st-tile"><Bottle slug={product.slug} sizes="(min-width: 900px) 190px, 38vw" /></div>
+      <p className="st-kicker">{locale === 'ar' ? brand.ar : brand.name}</p>
       <h3 className="st-card-name"><Link href={`/${locale}/products/${product.slug}`}>{name}</Link></h3>
       <p className="st-card-meta">{term(product.family, locale)}</p>
-      <div className="st-card-foot">
-        {isOnSale(product) ? (
-          <>
-            <p className="st-price">{formatPrice(product.price, locale)} <span>{dict.common.currency}</span></p>
-            <button
-              type="button"
-              className="st-card-add"
-              disabled={product.stock < 1}
-              aria-label={`${product.stock < 1 ? dict.product.outOfStock : c.add}: ${name}`}
-              onClick={() => add(product)}
-            >
-              <BagIcon />
-            </button>
-          </>
-        ) : (
-          <a className="st-card-ask" href={whatsappOrder(c.waAsk(name))} target="_blank" rel="noopener noreferrer" aria-label={`${c.askWa}: ${name}`}>
-            <WhatsAppIcon />{c.askWa}
-          </a>
-        )}
-      </div>
-      {isOnSale(product) && (
-        <button type="button" className="st-card-wish" aria-pressed={wished} aria-label={`${dict.product.addToWishlist}: ${name}`} onClick={() => toggle(product.id)}>
-          <HeartIcon on={wished} />
-        </button>
+      {isOnSale(product) ? (
+        <>
+          <p className="st-price">{formatPrice(product.price, locale)} <span>{currency(locale)}</span></p>
+          <div className="st-card-foot">
+            <button type="button" className="st-card-buy" disabled={soldOut} aria-label={`${c.buyNow}: ${name}`} onClick={() => buy(product)}>{soldOut ? dict.product.outOfStock : c.buyNow}</button>
+            <button type="button" className="st-card-add" disabled={soldOut} aria-label={`${c.add}: ${name}`} onClick={() => add(product)}><BagIcon /></button>
+          </div>
+        </>
+      ) : (
+        <a className="st-card-ask" href={whatsappOrder(c.waAsk(name))} target="_blank" rel="noopener noreferrer" aria-label={`${c.askWa}: ${name}`}><WhatsAppIcon />{c.askWa}</a>
       )}
+      <button type="button" className="st-card-wish" aria-pressed={wished} aria-label={`${dict.product.addToWishlist}: ${name}`} onClick={() => toggle(product.id)}>
+        <HeartIcon on={wished} />
+      </button>
     </article>
   );
 }

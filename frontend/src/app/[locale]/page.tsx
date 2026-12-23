@@ -1,19 +1,22 @@
+import type { CSSProperties } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, productName, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
 import { BRANDS } from '@/lib/store/brands';
-import { STORE_ITEMS, WHATSAPP_CHAT, isOnSale } from '@/lib/store/content';
+import { bottleOf } from '@/lib/store/bottles';
+import { payApps } from '@/lib/store/checkout';
+import { STORE_ITEMS, WHATSAPP_CHAT, findItemBySlug } from '@/lib/store/content';
 import { getCopy, perfumeCount } from '@/lib/store/copy';
-import { formatPrice } from '@/lib/store/price';
+import { currency, formatPrice } from '@/lib/store/price';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Bottle } from '@/components/store/Bottle';
-import { LogoMark } from '@/components/store/BrandLogo';
 import { Hero } from '@/components/store/Hero';
-import { WhatsAppIcon } from '@/components/store/Icons';
+import { CheckIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { ScentFinder } from '@/components/store/ScentFinder';
 import { ShopGrid } from '@/components/store/ShopGrid';
+import { StoreCard } from '@/components/store/StoreCard';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -28,6 +31,22 @@ export default async function HomePage({ params }: PageProps) {
   const dict = getDict(locale);
   const c = getCopy(locale);
   const steps = [[c.p1, c.p1d], [c.p2, c.p2d], [c.p3, c.p3d]];
+  const sample = findItemBySlug('afnan-turathi-blue')!;
+  const price = sample.price === null ? c.askPrice : `${formatPrice(sample.price, locale)} ${currency(locale)}`;
+  const bank = payApps(locale)[0];
+  // Each step shows the very screen the shopper will meet.
+  const scenes = [
+    <div key="choose" className="st-scene-card st-scene-pick">
+      <Bottle slug={sample.slug} sizes="90px" />
+      <span><b>{productName(sample, locale)}</b><small>{price}</small><em>{c.add}</em></span>
+    </div>,
+    <div key="send" className="st-scene-card st-scene-send">
+      <small>{bank.name}</small><b dir="ltr">{bank.number}</b><small>{price}</small>
+    </div>,
+    <div key="proof" className="st-scene-card st-scene-proof">
+      <span><i /><i /><i /></span><CheckIcon />
+    </div>,
+  ];
 
   return (
     <>
@@ -45,32 +64,22 @@ export default async function HomePage({ params }: PageProps) {
             <Link href={`/${locale}/catalog?brand=afnan`} className="st-link">{c.seeAllNine}</Link>
           </div>
           <div className="st-shelf">
-            <ul>
-              {NINE.map((p) => (
-                <li key={p.id}>
-                  <Link href={`/${locale}/products/${p.slug}`}>
-                    <Bottle slug={p.slug} sizes="(min-width: 900px) 170px, 42vw" />
-                    <strong>{productName(p, locale)}</strong>
-                    <small>{isOnSale(p) ? `${formatPrice(p.price, locale)} ${dict.common.currency}` : c.askPrice}</small>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div>{NINE.map((p) => <StoreCard key={p.id} product={p} locale={locale} dict={dict} />)}</div>
           </div>
         </section>
 
         <section className="st-section" id="brands">
           <div className="st-wrap">
             <h2 className="st-h2">{c.brandsTitle}</h2>
-            <ul className="st-brands">
+            <ul className="st-doors">
               {BRANDS.map((b) => {
-                const n = STORE_ITEMS.filter((p) => p.brand === b.slug).length;
+                const range = STORE_ITEMS.filter((p) => p.brand === b.slug);
                 return (
                   <li key={b.slug}>
-                    <Link href={`/${locale}/catalog?brand=${b.slug}`}>
-                      <i><Bottle slug={b.cover} sizes="80px" /></i>
+                    <Link href={`/${locale}/catalog?brand=${b.slug}`} style={{ '--glow': bottleOf(b.cover).mist } as CSSProperties}>
+                      <i><Bottle slug={b.cover} sizes="(min-width: 900px) 170px, 30vw" /></i>
                       <strong>{locale === 'ar' ? b.ar : b.name}</strong>
-                      <small>{perfumeCount(n, locale)}</small>
+                      <small>{perfumeCount(range.length, locale)}</small>
                     </Link>
                   </li>
                 );
@@ -83,7 +92,13 @@ export default async function HomePage({ params }: PageProps) {
           <div className="st-wrap">
             <h2 className="st-h2">{c.payTitle}</h2>
             <ol className="st-steps">
-              {steps.map(([title, text], i) => <li key={title}><LogoMark level={[0.25, 0.62, 1][i]} /><h3>{title}</h3><p>{text}</p></li>)}
+              {steps.map(([title, text], i) => (
+                <li key={title}>
+                  <div className="st-scene" aria-hidden>{scenes[i]}</div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
             </ol>
           </div>
         </section>

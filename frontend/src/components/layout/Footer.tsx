@@ -1,11 +1,14 @@
 import Link from 'next/link';
-import { CATEGORIES } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
-import { categoryName, type Locale } from '@/lib/i18n';
+import { categoryName, productName, type Locale } from '@/lib/i18n';
+import { Bottle } from '@/components/store/Bottle';
 import { BrandLogo } from '@/components/store/BrandLogo';
 import { WhatsAppIcon } from '@/components/store/Icons';
-import { WHATSAPP_CHAT } from '@/lib/store/content';
+import { STORE_CATEGORIES, STORE_ITEMS, WHATSAPP_CHAT } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
+
+/** Steps of 5 through the 22 perfumes, so neighbours on the line come from different brands. */
+const LINE_UP = STORE_ITEMS.map((_, i) => STORE_ITEMS[(i * 5) % STORE_ITEMS.length]);
 
 interface FooterProps {
   locale: Locale;
@@ -17,6 +20,13 @@ export function Footer({ locale, dict }: FooterProps) {
   const home = `/${locale}`;
   return (
     <footer className="st st-footer">
+      <div className="st-lineup" role="group" aria-label={c.allPerfumes}>
+        <ul>
+          {LINE_UP.map((p) => (
+            <li key={p.id}><Link href={`${home}/products/${p.slug}`} aria-label={productName(p, locale)} tabIndex={-1}><Bottle slug={p.slug} sizes="110px" /></Link></li>
+          ))}
+        </ul>
+      </div>
       <div className="st-wrap">
         <div className="st-footer-grid">
           <div>
@@ -26,7 +36,7 @@ export function Footer({ locale, dict }: FooterProps) {
           <nav aria-label={dict.home.footerShop}>
             <h2>{dict.home.footerShop}</h2>
             <Link href={`${home}/catalog`}>{dict.nav.catalog}</Link>
-            {CATEGORIES.map((cat) => (
+            {STORE_CATEGORIES.map((cat) => (
               <Link key={cat.id} href={`${home}/catalog?category=${cat.slug}`}>{categoryName(cat, locale)}</Link>
             ))}
           </nav>

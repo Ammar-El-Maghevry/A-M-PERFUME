@@ -3,11 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { findProduct } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
+import { cartLines } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
-import { formatPrice } from '@/lib/store/price';
+import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
 import { useCartUi } from '@/store/cartUi';
 import { Bottle } from './Bottle';
@@ -28,10 +28,7 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dict }) {
     if (!open && d?.open) d.close();
   }, [open]);
 
-  const lines = items.flatMap((i) => {
-    const product = findProduct(i.productId);
-    return product ? [{ product, quantity: i.quantity }] : [];
-  });
+  const lines = cartLines(items);
   const total = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
 
   return (
@@ -57,7 +54,7 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dict }) {
                   <span className="st-thumb"><Bottle slug={product.slug} sizes="60px" /></span>
                   <div>
                     <Link href={`/${locale}/products/${product.slug}`}>{productName(product, locale)}</Link>
-                    <p className="st-price">{formatPrice(product.price * quantity, locale)} <span>{dict.common.currency}</span></p>
+                    <p className="st-price">{formatPrice(product.price * quantity, locale)} <span>{currency(locale)}</span></p>
                     <div className="st-line-actions">
                       <Quantity value={quantity} max={product.stock} onChange={(n) => updateQty(product.id, n)} locale={locale} />
                       <button type="button" className="st-link" onClick={() => remove(product.id)}>{c.remove}</button>
@@ -69,7 +66,7 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dict }) {
           )}
           {lines.length > 0 && (
             <footer className="st-drawer-foot">
-              <p><span>{dict.cart.total}</span><strong>{formatPrice(total, locale)} {dict.common.currency}</strong></p>
+              <p><span>{dict.cart.total}</span><strong>{formatPrice(total, locale)} {currency(locale)}</strong></p>
               <Link href={`/${locale}/checkout`} className="st-btn st-btn-solid">{c.checkout}</Link>
               <Link href={`/${locale}/cart`} className="st-link">{c.viewCart}</Link>
             </footer>

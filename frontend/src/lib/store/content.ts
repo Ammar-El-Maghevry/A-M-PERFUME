@@ -1,4 +1,4 @@
-import { HOUSE_PRODUCTS, WHATSAPP_NUMBER, type Product } from '@/lib/data';
+import { CATEGORIES, WHATSAPP_NUMBER, type Product } from '@/lib/data';
 import { BRANDS, BRAND_PERFUMES, type StoreItem } from './brands';
 import type { Locale } from '@/lib/i18n';
 
@@ -71,57 +71,6 @@ export function term(fr: string, locale: Locale): string {
   return t ? t[locale === 'ar' ? 0 : 1] : fr;
 }
 
-const TEXT: Record<string, { tagline: Pair; description: Pair }> = {
-  'nuit-datlas': {
-    tagline: ['رحلة عطرية في الجبال الموريتانية', 'A journey through the Moorish mountains'],
-    description: ['عطر جريء يلتقط سرّ ليل الصحراء. أرز وعنبر ولمسة مسك تترك أثراً لا يُنسى.', 'A bold scent that holds the mystery of the Saharan night. Cedar, amber and a touch of musk leave a trail to remember.'],
-  },
-  'rose-de-chinguetti': {
-    tagline: ['رقّة الواحات العتيقة', 'The delicate glow of ancient oases'],
-    description: ['باقة زهور مضيئة مستوحاة من حدائق شنقيط. تتفتح الوردة على قاعدة من المسك الناعم والأرز.', 'A luminous bouquet inspired by the gardens of Chinguetti. Centifolia rose opens over powdery musk and white cedar.'],
-  },
-  'sahara-blanc': {
-    tagline: ['صفاء أفق بلا نهاية', 'The clarity of an endless horizon'],
-    description: ['تركيبة صافية يلتقي فيها الخشب بالمسك الأبيض. ستار شفاف وجاف ومشمس، ككثيب عند الفجر.', 'A limpid composition where driftwood meets white musk. A sheer, dry, sunlit veil, like a dune at daybreak.'],
-  },
-  'oud-royal': {
-    tagline: ['الذهب الأسود لغابات آسيا', 'The black gold of Asian forests'],
-    description: ['العود، الجوهرة النفيسة، يزيده الزعفران والورد الطائفي بهاءً. حضن دافئ وعميق ومهيب.', 'Oud, the sacred jewel, lifted by saffron and Taif rose. A warm, deep and commanding embrace.'],
-  },
-  'brise-du-desert': {
-    tagline: ['نَفَس البحر فوق الكثبان', 'A sea breath over the dunes'],
-    description: ['هواء الأطلسي وهو يلامس الساحل الموريتاني. انتعاش مالح وحمضيات ونوتات خضراء لحضور مشرق.', 'Atlantic air brushing the Mauritanian coast. Salt freshness, citrus and green notes make a bright signature.'],
-  },
-  'ambre-mystique': {
-    tagline: ['لمسة من حرير وعسل', 'A caress of silk and honey'],
-    description: ['ينساب العنبر بين الفانيليا والجاوي ليكشف عطراً دافئاً يلفّك ويأسر من حولك.', 'Amber curls into vanilla and benzoin to reveal an enveloping, sensual, almost hypnotic scent.'],
-  },
-  'cedre-de-ladrar': {
-    tagline: ['قوة هادئة من خشب عتيق', 'The quiet strength of old wood'],
-    description: ['تحية لخشب الأرز وجبال آدرار. فيتيفر مدخّن وبخور وجلد ناعم لحضور أصيل.', 'An ode to cedar and the Adrar massif. Smoked vetiver, incense and soft leather draw a refined silhouette.'],
-  },
-  'fleur-de-nouakchott': {
-    tagline: ['أناقة عاصمة من رمال', 'The elegance of a capital built on sand'],
-    description: ['ياسمين هندي وياسمين تداعبهما نسمة الأطلسي. زهور خفيفة ومضيئة وعصرية.', 'Frangipani and jasmine stirred by the Atlantic breeze. An airy, luminous, contemporary floral.'],
-  },
-  'mystere-noir': {
-    tagline: ['ظلّ كثيف لليلة بلا قمر', 'The dense shadow of a moonless night'],
-    description: ['بخور أسود وعود خفيف وتبغ أشقر. عطر للمناسبات، غامض وجذّاب.', 'Black incense, light oud and blond tobacco. A scent for occasions, secret and magnetic.'],
-  },
-  'lumiere-du-sud': {
-    tagline: ['شمس الظهيرة على البشرة', 'Midday sun on the skin'],
-    description: ['ليمون صقلية وزهر النارنج والشاي الأخضر. عطر مشمس ومرح يناسب كل يوم.', 'Sicilian lemon, neroli and green tea. A sunny, cheerful scent, endlessly easy to wear.'],
-  },
-  'or-et-encens': {
-    tagline: ['عطر الاحتفالات الكبرى', 'The fragrance of sacred ceremonies'],
-    description: ['إصدار نادر ومرقّم. بخور عُمان والمرّ والزعفران حول قلب من العود الكمبودي.', 'A rare, numbered edition. Omani frankincense, myrrh and saffron around a heart of Cambodian oud.'],
-  },
-  'vanille-de-tichitt': {
-    tagline: ['حلاوة في قلب الصحراء', 'Sweetness in the heart of the desert'],
-    description: ['فانيليا بوربون تلطّف خشب الغاياك والصندل. توقيع دافئ بحلاوة رقيقة.', 'Bourbon vanilla softens guaiac and sandalwood. A warm, gently sweet signature.'],
-  },
-};
-
 const join = (items: string[], locale: Locale) => {
   const w = items.slice(0, 3).map((n) => term(n, locale)).map((n) => (locale === 'ar' ? n : n.toLowerCase()));
   if (w.length < 2) return w.join('');
@@ -130,7 +79,7 @@ const join = (items: string[], locale: Locale) => {
 };
 
 /** Brand perfumes are described only by their published notes. */
-function brandText(p: StoreItem, locale: Locale) {
+export function productText(p: StoreItem, locale: Locale): { tagline: string; description: string } {
   const { top, heart, base } = p.notes;
   const lines = {
     ar: ['يفتتح بـ', 'في القلب', 'وعلى البشرة يبقى'], fr: ['Il s’ouvre sur', 'Au cœur :', 'Sur la peau restent'], en: ['Opens with', 'At the heart:', 'What stays on the skin:'],
@@ -142,19 +91,20 @@ function brandText(p: StoreItem, locale: Locale) {
 
 export const brandOf = (p: StoreItem) => BRANDS.find((b) => b.slug === p.brand);
 
-/** Everything the shop shows: brand perfumes first, then the house's own. */
-export const STORE_ITEMS: StoreItem[] = [...BRAND_PERFUMES, ...HOUSE_PRODUCTS];
+/** Everything the shop shows. The house's first perfumes stay in data.ts only for the admin's sample orders. */
+export const STORE_ITEMS: StoreItem[] = BRAND_PERFUMES;
+/** Only categories with something in them. */
+export const STORE_CATEGORIES = CATEGORIES.filter((k) => STORE_ITEMS.some((p) => p.categorySlug === k.slug));
 export const findItem = (id: number) => STORE_ITEMS.find((p) => p.id === id);
 export const findItemBySlug = (slug: string) => STORE_ITEMS.find((p) => p.slug === slug);
 export const isOnSale = (p: StoreItem): p is Product => p.price !== null && p.stock !== null;
 
-export function productText(p: StoreItem, locale: Locale): { tagline: string; description: string } {
-  if (p.brand) return brandText(p, locale);
-  const t = TEXT[p.slug];
-  if (locale === 'fr' || !t) return { tagline: p.tagline, description: p.description };
-  const i = locale === 'ar' ? 0 : 1;
-  return { tagline: t.tagline[i], description: t.description[i] };
-}
+/** Cart lines for perfumes the shop still sells. Anything else left in an old cart is ignored. */
+export const cartLines = (items: { productId: number; quantity: number }[]) =>
+  items.flatMap((i) => {
+    const product = findItem(i.productId);
+    return product && isOnSale(product) ? [{ product, quantity: i.quantity }] : [];
+  });
 
 export function allNotes(p: StoreItem): string[] {
   return [...p.notes.top, ...p.notes.heart, ...p.notes.base];

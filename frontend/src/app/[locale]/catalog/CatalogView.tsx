@@ -1,19 +1,22 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CATEGORIES, FAMILIES } from '@/lib/data';
+import { FAMILIES } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
 import { categoryName, type Locale } from '@/lib/i18n';
 import { BRANDS } from '@/lib/store/brands';
-import { STORE_ITEMS, matchesSearch, term } from '@/lib/store/content';
+import { STORE_CATEGORIES, STORE_ITEMS, matchesSearch, term } from '@/lib/store/content';
 import { getCopy, perfumeCount } from '@/lib/store/copy';
-import { formatPrice } from '@/lib/store/price';
+import { currency, formatPrice } from '@/lib/store/price';
+import { Bottle } from '@/components/store/Bottle';
+import { LogoMark } from '@/components/store/BrandLogo';
 import { SearchIcon } from '@/components/store/Icons';
 import { StoreCard } from '@/components/store/StoreCard';
 
 type Sort = 'newest' | 'price_asc' | 'price_desc';
 
-const MAX_PRICE = 20000;
+const MIN_PRICE = 1000;
+const MAX_PRICE = 15000;
 const USED_FAMILIES = [...FAMILIES, 'Fruité'].filter((f) => STORE_ITEMS.some((p) => p.family.includes(f)));
 
 interface CatalogViewProps {
@@ -44,7 +47,7 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
       (p) =>
         (category === 'all' || p.categorySlug === category) &&
         (!families.length || families.some((f) => p.family.includes(f))) &&
-        (brand === 'all' || (p.brand ?? 'house') === brand) &&
+        (brand === 'all' || p.brand === brand) &&
         // A perfume with no price yet stays visible until the shopper narrows by price or stock.
         (priceMax === MAX_PRICE || (p.price !== null && p.price <= priceMax)) &&
         (!inStock || (p.stock ?? 0) > 0) &&
@@ -81,21 +84,22 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
 
       <div className="st-filters">
         <div className="st-wrap">
-          <fieldset className="st-chips st-chips-scroll">
-            <legend className="st-sr">{dict.catalog.category}</legend>
-            {[{ slug: 'all', label: c.all }, ...CATEGORIES.map((k) => ({ slug: k.slug as string, label: categoryName(k, locale) }))].map((k) => (
-              <label key={k.slug} className="st-chip">
-                <input type="radio" name="category" checked={category === k.slug} onChange={() => setCategory(k.slug)} />
-                <span>{k.label}</span>
+          <fieldset className="st-arches">
+            <legend className="st-sr">{c.brand}</legend>
+            {[{ slug: 'all', label: c.allBrands, cover: '' }, ...BRANDS.map((b) => ({ slug: b.slug as string, label: locale === 'ar' ? b.ar : b.name, cover: b.cover }))].map((b) => (
+              <label key={b.slug}>
+                <input type="radio" name="brand" checked={brand === b.slug} onChange={() => setBrand(b.slug)} />
+                <i>{b.cover ? <Bottle slug={b.cover} sizes="64px" /> : <LogoMark />}</i>
+                <span>{b.label}</span>
               </label>
             ))}
           </fieldset>
-          <fieldset className="st-chips st-chips-scroll st-chips-brands">
-            <legend className="st-sr">{c.brand}</legend>
-            {[{ slug: 'all', label: c.allBrands }, ...BRANDS.map((b) => ({ slug: b.slug as string, label: locale === 'ar' ? b.ar : b.name })), { slug: 'house', label: 'A&M' }].map((b) => (
-              <label key={b.slug} className="st-chip">
-                <input type="radio" name="brand" checked={brand === b.slug} onChange={() => setBrand(b.slug)} />
-                <span>{b.label}</span>
+          <fieldset className="st-chips st-chips-scroll">
+            <legend className="st-sr">{dict.catalog.category}</legend>
+            {[{ slug: 'all', label: c.all }, ...STORE_CATEGORIES.map((k) => ({ slug: k.slug as string, label: categoryName(k, locale) }))].map((k) => (
+              <label key={k.slug} className="st-chip">
+                <input type="radio" name="category" checked={category === k.slug} onChange={() => setCategory(k.slug)} />
+                <span>{k.label}</span>
               </label>
             ))}
           </fieldset>
@@ -119,11 +123,11 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
               </fieldset>
               <div className="st-more-side">
                 <label className="st-price-filter">
-                  <span>{c.upTo} {formatPrice(priceMax, locale)} {dict.common.currency}</span>
+                  <span>{c.upTo} {formatPrice(priceMax, locale)} {currency(locale)}</span>
                   <input
-                    className="st-range" type="range" min={5000} max={MAX_PRICE} step={500} value={priceMax}
+                    className="st-range" type="range" min={MIN_PRICE} max={MAX_PRICE} step={500} value={priceMax}
                     onChange={(e) => setPriceMax(+e.target.value)}
-                    style={{ '--fill': `${((priceMax - 5000) / (MAX_PRICE - 5000)) * 100}%` } as React.CSSProperties}
+                    style={{ '--fill': `${((priceMax - MIN_PRICE) / (MAX_PRICE - MIN_PRICE)) * 100}%` } as React.CSSProperties}
                   />
                 </label>
                 <label className="st-check">

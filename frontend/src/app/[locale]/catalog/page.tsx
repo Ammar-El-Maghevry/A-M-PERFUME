@@ -27,7 +27,7 @@ export default async function CatalogPage({ params, searchParams }: PageProps) {
           locale={locale}
           dict={dict}
           initialCategory={CATEGORIES.some((c) => c.slug === sp.category) ? sp.category! : 'all'}
-          initialBrand={sp.brand === 'house' || BRANDS.some((b) => b.slug === sp.brand) ? sp.brand! : 'all'}
+          initialBrand={BRANDS.some((b) => b.slug === sp.brand) ? sp.brand! : 'all'}
           focusSearch={Boolean(sp.search)}
         />
       </main>

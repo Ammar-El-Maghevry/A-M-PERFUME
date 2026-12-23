@@ -3,13 +3,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { CATEGORIES } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
 import { categoryName, locales, type Locale } from '@/lib/i18n';
 import { getCopy } from '@/lib/store/copy';
 import { BrandLogo } from '@/components/store/BrandLogo';
 import { CartDrawer } from '@/components/store/CartDrawer';
-import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from '@/components/store/Icons';
+import { BagIcon, CloseIcon, HeartIcon, HomeIcon, MenuIcon, PerfumeIcon, SearchIcon } from '@/components/store/Icons';
+import { STORE_CATEGORIES, WHATSAPP_CHAT, cartLines } from '@/lib/store/content';
 import { useCart } from '@/store/cartStore';
 import { useCartUi } from '@/store/cartUi';
 import { useWishlist } from '@/store/wishlistStore';
@@ -45,7 +45,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
   useEffect(() => setMounted(true), []);
   useEffect(() => menu.current?.close(), [pathname]);
 
-  const cartCount = mounted ? cartItems.reduce((a, i) => a + i.quantity, 0) : 0;
+  const cartCount = mounted ? cartLines(cartItems).reduce((a, i) => a + i.quantity, 0) : 0;
   const wishCount = mounted ? wishIds.length : 0;
   const home = `/${locale}`;
   const closeMenu = () => menu.current?.close();
@@ -56,7 +56,6 @@ export function Navbar({ locale, dict }: NavbarProps) {
         <div className="st-wrap st-nav-row">
           <div className="st-nav-start">
             <button type="button" className="st-icon" aria-label={c.menu} onClick={() => menu.current?.showModal()}><MenuIcon /></button>
-            <Link href={`${home}/catalog?search=1`} className="st-icon" aria-label={c.search}><SearchIcon /></Link>
           </div>
           <nav className="st-nav-links" aria-label={c.menu}>
             <Link href={`${home}/catalog`}>{dict.nav.catalog}</Link>
@@ -67,12 +66,11 @@ export function Navbar({ locale, dict }: NavbarProps) {
           <Link href={home} className="st-nav-logo" aria-label="A&M Perfume"><BrandLogo /></Link>
           <div className="st-nav-tools">
             <div className="st-nav-langs"><Languages locale={locale} /></div>
-            <Link href={`${home}/catalog?search=1`} className="st-icon st-wide-only" aria-label={c.search}><SearchIcon /></Link>
-            <Link href={`${home}/account`} className="st-icon st-wide-only" aria-label={dict.nav.account}><UserIcon /></Link>
-            <Link href={`${home}/account?tab=wishlist`} className="st-icon st-wide-only" aria-label={dict.nav.wishlist}>
+            <Link href={`${home}/catalog?search=1`} className="st-icon" aria-label={c.search}><SearchIcon /></Link>
+            <Link href={`${home}/account`} className="st-icon st-wide-only" aria-label={c.mine}>
               <HeartIcon />{wishCount > 0 && <b>{wishCount}</b>}
             </Link>
-            <button type="button" className="st-icon" aria-label={dict.nav.cart} onClick={() => openCart(true)}>
+            <button type="button" className="st-icon st-nav-cart" aria-label={dict.nav.cart} onClick={() => openCart(true)}>
               <BagIcon />{cartCount > 0 && <b key={cartCount}>{cartCount}</b>}
             </button>
           </div>
@@ -88,17 +86,27 @@ export function Navbar({ locale, dict }: NavbarProps) {
           <nav className="st-drawer-scroll st-menu">
             <Link href={`${home}/catalog`} onClick={closeMenu}>{dict.nav.catalog}</Link>
             <Link href={`${home}#brands`} onClick={closeMenu}>{c.brands}</Link>
-            {CATEGORIES.map((cat) => (
+            {STORE_CATEGORIES.map((cat) => (
               <Link key={cat.id} href={`${home}/catalog?category=${cat.slug}`} onClick={closeMenu}>{categoryName(cat, locale)}</Link>
             ))}
             <Link href={`${home}#finder`} onClick={closeMenu}>{c.finderNav}</Link>
             <hr />
-            <Link href={`${home}/account`} onClick={closeMenu} className="st-menu-small">{dict.nav.account}</Link>
-            <Link href={`${home}/account?tab=wishlist`} onClick={closeMenu} className="st-menu-small">{dict.nav.wishlist}{wishCount > 0 && ` (${wishCount})`}</Link>
+            <Link href={`${home}/account`} onClick={closeMenu} className="st-menu-small">{c.mine}{wishCount > 0 && ` (${wishCount})`}</Link>
+            <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="st-menu-small">{c.askUs}</a>
           </nav>
           <footer className="st-drawer-foot"><Languages locale={locale} /></footer>
         </div>
       </dialog>
+
+      {/* The product and checkout pages end in their own buy bar, so the tabs step aside there. */}
+      {!/\/(products|checkout)(\/|$)/.test(pathname ?? '') && (
+        <nav className="st st-dock" aria-label={c.menu}>
+          <Link href={home} aria-current={pathname === home ? 'page' : undefined}><HomeIcon />{c.home}</Link>
+          <Link href={`${home}/catalog`} aria-current={pathname === `${home}/catalog` ? 'page' : undefined}><PerfumeIcon />{c.perfumes}</Link>
+          <Link href={`${home}/account`} aria-current={pathname === `${home}/account` ? 'page' : undefined}><i><HeartIcon />{wishCount > 0 && <b key={wishCount}>{wishCount}</b>}</i>{c.mine}</Link>
+          <button type="button" onClick={() => openCart(true)}><i><BagIcon />{cartCount > 0 && <b key={cartCount}>{cartCount}</b>}</i>{dict.nav.cart}</button>
+        </nav>
+      )}
 
       <CartDrawer locale={locale} dict={dict} />
     </>

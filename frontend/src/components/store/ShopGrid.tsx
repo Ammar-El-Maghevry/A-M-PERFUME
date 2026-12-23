@@ -8,7 +8,7 @@ import { STORE_ITEMS, findItemBySlug } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { StoreCard } from './StoreCard';
 
-/** One of each house first, so the first screen shows the range. */
+/** One of each brand first, so the first screen shows the range. */
 const FIRST = ['creed-aventus', 'hawas-ice', 'afnan-9pm', 'xerjoff-naxos', 'afnan-turathi-blue', 'hawas-tropical', 'sospiro-vibrato', 'kosmala-no4-neon'].map((s) => findItemBySlug(s)!);
 type Tab = 'all' | 'men' | 'women' | 'unisex';
 

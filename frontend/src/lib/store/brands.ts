@@ -13,12 +13,34 @@ export const BRANDS: { slug: BrandSlug; name: string; ar: string; cover: string 
 
 /**
  * PRICES AND STOCK
- * Set the price in MRU and the number of bottles you have, for example:
- *   'afnan-9pm': { price: 2500, stock: 6 },
- * A perfume listed here can be added to the cart and ordered online.
+ * TRIAL VALUES: every price (in MRU) and stock number below is a placeholder until the owner sends
+ * the real ones. Change them here and the whole shop follows.
  * A perfume missing from this list shows "ask for the price" with a WhatsApp button.
  */
-export const BRAND_PRICES: Record<string, { price: number; stock: number }> = {};
+export const BRAND_PRICES: Record<string, { price: number; stock: number }> = {
+  'hawas-for-him': { price: 1900, stock: 10 },
+  'hawas-ice': { price: 2100, stock: 10 },
+  'hawas-black': { price: 2200, stock: 10 },
+  'hawas-kobra': { price: 2300, stock: 10 },
+  'hawas-tropical': { price: 2200, stock: 10 },
+  'hawas-chrome': { price: 2300, stock: 10 },
+  'hawas-elixir': { price: 2500, stock: 10 },
+  'afnan-9pm': { price: 1500, stock: 10 },
+  'afnan-9pm-rebel': { price: 1800, stock: 10 },
+  'afnan-9pm-elixir': { price: 1900, stock: 10 },
+  'afnan-9pm-night-out': { price: 2000, stock: 10 },
+  'afnan-9pm-pour-femme': { price: 1400, stock: 10 },
+  'afnan-turathi-blue': { price: 1600, stock: 10 },
+  'afnan-turathi-brown': { price: 1700, stock: 10 },
+  'afnan-turathi-electric': { price: 1800, stock: 10 },
+  'afnan-supremacy-collectors': { price: 2200, stock: 10 },
+  'afnan-lynked-freedom': { price: 2100, stock: 10 },
+  'creed-aventus': { price: 13500, stock: 10 },
+  'xerjoff-naxos': { price: 9800, stock: 10 },
+  'sospiro-vibrato': { price: 9200, stock: 10 },
+  'kosmala-no4-neon': { price: 5800, stock: 10 },
+  'kosmala-no4-apres-lamour': { price: 5800, stock: 10 },
+};
 
 type Row = [
   slug: string, brand: BrandSlug, name: string, nameAr: string, category: CategorySlug, family: string,

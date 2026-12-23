@@ -14,9 +14,9 @@ const body = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: 'A&M Perfume — Maison de Parfum',
+  title: 'A&M Perfume | Nouakchott',
   description:
-    "Maison de parfum indépendante à Nouakchott. Parfums A&M et grandes marques.",
+    "Hawas, Afnan, Creed, Xerjoff, Sospiro et Thomas Kosmala à Nouakchott. Paiement par Bankily, Masrvi ou Sedad.",
 };
 
 export function generateStaticParams() {

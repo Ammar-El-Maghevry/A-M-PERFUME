@@ -5,12 +5,12 @@ import { useEffect, useRef, useState } from 'react';
 import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
 import { CheckIcon, CopyIcon, ImageIcon, PinIcon, WhatsAppIcon } from '@/components/store/Icons';
-import { findProduct } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { checkoutCopy, newOrderNumber, payApps, shrink, type AppKey } from '@/lib/store/checkout';
-import { whatsappOrder } from '@/lib/store/content';
-import { formatPrice } from '@/lib/store/price';
+import { whatsappOrder, cartLines } from '@/lib/store/content';
+import { rememberOrder } from '@/lib/store/orders';
+import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
 
 /** The account and admin pages import their text field from here. */
@@ -68,12 +68,9 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     setMissing((m) => Object.fromEntries(Object.entries(m).filter(([k]) => !(k in change) && !(k === 'proof' && 'way' in change))));
   };
 
-  const lines = items.flatMap((i) => {
-    const product = findProduct(i.productId);
-    return product ? [{ product, quantity: i.quantity }] : [];
-  });
+  const lines = cartLines(items);
   const total = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
-  const money = (n: number) => `${formatPrice(n, locale)} ${dict.common.currency}`;
+  const money = (n: number) => `${formatPrice(n, locale)} ${currency(locale)}`;
   const app = apps.find((a) => a.key === draft.app)!;
 
   if (!ready) return <section className="st-page" />;
@@ -163,6 +160,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     ].join('\n'));
     window.open(link, '_blank', 'noopener');
     try { localStorage.removeItem(DRAFT); } catch { /* storage unavailable */ }
+    rememberOrder({ number, at: Date.now(), total, items: lines.map((l) => ({ id: l.product.id, quantity: l.quantity })) });
     setSent({ number, link, attach: !uploaded });
     clear();
     window.scrollTo(0, 0);

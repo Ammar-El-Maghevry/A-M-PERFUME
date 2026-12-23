@@ -5,12 +5,12 @@ import { useEffect, useState } from 'react';
 import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
 import { Quantity } from '@/components/store/Quantity';
-import { findProduct } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { checkoutCopy } from '@/lib/store/checkout';
+import { cartLines } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
-import { formatPrice } from '@/lib/store/price';
+import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
 
 export function CartView({ locale, dict }: { locale: Locale; dict: Dict }) {
@@ -21,12 +21,9 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dict }) {
   useEffect(() => setReady(true), []);
   if (!ready) return <section className="st-page" />;
 
-  const lines = items.flatMap((i) => {
-    const product = findProduct(i.productId);
-    return product ? [{ product, quantity: i.quantity }] : [];
-  });
+  const lines = cartLines(items);
   const total = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
-  const money = (n: number) => `${formatPrice(n, locale)} ${dict.common.currency}`;
+  const money = (n: number) => `${formatPrice(n, locale)} ${currency(locale)}`;
 
   if (!lines.length) {
     return (

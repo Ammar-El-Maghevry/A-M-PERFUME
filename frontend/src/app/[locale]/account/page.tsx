@@ -7,11 +7,10 @@ import { AccountView } from './AccountView';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ tab?: string }>;
 }
 
-export default async function AccountPage({ params, searchParams }: PageProps) {
-  const [{ locale: localeParam }, sp] = await Promise.all([params, searchParams]);
+export default async function AccountPage({ params }: PageProps) {
+  const { locale: localeParam } = await params;
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
   const dict = getDict(locale);
@@ -19,9 +18,7 @@ export default async function AccountPage({ params, searchParams }: PageProps) {
   return (
     <>
       <Navbar locale={locale} dict={dict} />
-      <main className="page">
-        <AccountView locale={locale} dict={dict} initialTab={sp.tab ?? 'orders'} />
-      </main>
+      <main className="st"><AccountView locale={locale} dict={dict} /></main>
       <Footer locale={locale} dict={dict} />
     </>
   );
