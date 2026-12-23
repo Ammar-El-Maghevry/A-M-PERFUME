@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
-import { CheckIcon, CopyIcon, ImageIcon, PinIcon, WhatsAppIcon } from '@/components/store/Icons';
+import { CheckIcon, ChevronIcon, CopyIcon, ImageIcon, PinIcon, WhatsAppIcon } from '@/components/store/Icons';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { checkoutCopy, newOrderNumber, payApps, shrink, type AppKey } from '@/lib/store/checkout';
+import { cityOptions, knownCity, OTHER_CITY } from '@/lib/store/cities';
 import { whatsappOrder, cartLines } from '@/lib/store/content';
 import { rememberOrder } from '@/lib/store/orders';
 import { currency, formatPrice } from '@/lib/store/price';
@@ -30,7 +31,7 @@ interface Draft {
 }
 
 type Upload = 'idle' | 'busy' | 'failed' | 'not-image';
-type Missing = Partial<Record<'name' | 'phone' | 'area' | 'proof', string>>;
+type Missing = Partial<Record<'phone' | 'proof', string>>;
 
 /** A number typed with +222, 00222 or spaces still counts as its last 8 digits. */
 const localNumber = (phone: string) => phone.replace(/\D/g, '').replace(/^(00)?222(?=\d{8}$)/, '');
@@ -41,12 +42,13 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
   const items = useCart((s) => s.items);
   const clear = useCart((s) => s.clear);
   const [ready, setReady] = useState(false);
-  const [draft, setDraft] = useState<Draft>({ name: '', phone: '', city: c.cityDefault, area: '', map: '', app: 'BANKILY', way: 'upload', proof: '' });
+  const [draft, setDraft] = useState<Draft>({ name: '', phone: '', city: knownCity(), area: '', map: '', app: 'BANKILY', way: 'upload', proof: '' });
   const [missing, setMissing] = useState<Missing>({});
   const [upload, setUpload] = useState<Upload>('idle');
   const [place, setPlace] = useState<'idle' | 'busy' | 'failed'>('idle');
   const [copied, setCopied] = useState('');
   const [sent, setSent] = useState<{ number: string; link: string; attach: boolean } | null>(null);
+  const [showItems, setShowItems] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
   // The phone may drop this page while the customer is in the banking app, so keep what they typed.
@@ -54,7 +56,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     try {
       const account = JSON.parse(localStorage.getItem('amAccount') ?? '{}');
       const saved = JSON.parse(localStorage.getItem(DRAFT) ?? '{}');
-      setDraft((d) => ({ ...d, name: account.fullName ?? '', phone: account.phone ?? '', ...saved }));
+      setDraft((d) => ({ ...d, name: account.fullName ?? '', phone: account.phone ?? '', ...saved, city: knownCity(saved.city) }));
     } catch { /* storage unavailable */ }
     setReady(true);
   }, []);
@@ -72,6 +74,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
   const total = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
   const money = (n: number) => `${formatPrice(n, locale)} ${currency(locale)}`;
   const app = apps.find((a) => a.key === draft.app)!;
+  const cities = cityOptions(locale);
 
   if (!ready) return <section className="st-page" />;
 
@@ -130,16 +133,14 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     try {
       const res = await fetch('/api/proof', { method: 'POST', body });
       if (!res.ok) throw new Error(String(res.status));
-      set({ proof: (await res.json()).url });
+      set({ proof: (await res.json()).url, way: 'upload' });
       setUpload('idle');
     } catch { setUpload('failed'); }
   };
 
   const submit = () => {
     const gaps: Missing = {};
-    if (!draft.name.trim()) gaps.name = c.needName;
     if (!/^\d{8}$/.test(localNumber(draft.phone))) gaps.phone = c.needPhone;
-    if (!draft.area.trim() && !draft.map) gaps.area = c.needArea;
     if (draft.way === 'upload' && !draft.proof) gaps.proof = c.needProof;
     setMissing(gaps);
     const first = Object.keys(gaps)[0];
@@ -152,8 +153,8 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
       `${m.head} ${number}`, '',
       ...lines.map((l) => `• ${productName(l.product, locale)} × ${l.quantity}: ${money(l.product.price * l.quantity)}`),
       `${m.total}: ${money(total)}`, '',
-      `${m.name}: ${draft.name.trim()}`, `${m.phone}: ${localNumber(draft.phone)}`,
-      `${m.place}: ${[draft.city, draft.area].map((s) => s.trim()).filter(Boolean).join(', ')}`,
+      ...(draft.name.trim() ? [`${m.name}: ${draft.name.trim()}`] : []), `${m.phone}: ${localNumber(draft.phone)}`,
+      `${m.place}: ${[draft.city === OTHER_CITY && draft.area.trim() ? '' : cities.find((o) => o.value === draft.city)!.label, draft.area.trim()].filter(Boolean).join(', ')}`,
       ...(draft.map ? [`${m.map}: ${draft.map}`] : []), '',
       `${m.paid}: ${app.name} (${app.number.replace(/ /g, '')})`,
       uploaded ? `${m.proof}: ${draft.proof}` : m.later,
@@ -166,104 +167,116 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     window.scrollTo(0, 0);
   };
 
-  const field = (key: 'name' | 'phone' | 'city' | 'area', label: string, extra: React.InputHTMLAttributes<HTMLInputElement> = {}) => {
-    const error = key === 'city' ? undefined : missing[key];
-    return (
-      <label className={key === 'area' ? 'st-field st-wide' : 'st-field'}>
-        {label}
-        <input data-field={key} value={draft[key]} onChange={(e) => set({ [key]: e.target.value })} aria-invalid={!!error} aria-describedby={error ? `${key}-error` : undefined} {...extra} />
-        {error && <span id={`${key}-error`} className="st-error" role="alert">{error}</span>}
-      </label>
-    );
-  };
+  const uploading = upload === 'busy';
+  const proofError = upload === 'failed' ? c.uploadFail : upload === 'not-image' ? c.notImage : missing.proof;
+  const optional = <small>({c.optional})</small>;
 
   return (
-    <section className="st-page">
-      <div className="st-wrap">
-        <h1>{c.title}</h1>
-        <div className="st-split">
-          <form ref={form} noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
-            <div className="st-block">
-              <h2>{c.you}</h2>
-              <div className="st-fields">
-                {field('name', c.name, { autoComplete: 'name' })}
-                {field('phone', c.phone, { type: 'tel', inputMode: 'tel', autoComplete: 'tel', dir: 'ltr' })}
-                {field('city', c.city, { autoComplete: 'address-level2' })}
-                {field('area', c.area, { placeholder: c.areaHint })}
-                <div className="st-wide" aria-live="polite">
-                  {draft.map ? <p className="st-locate" style={{ textDecoration: 'none' }}><CheckIcon />{c.located}</p> : (
-                    <button type="button" className="st-locate" disabled={place === 'busy'} onClick={locate}><PinIcon />{place === 'busy' ? c.locating : c.locate}</button>
-                  )}
-                  {place === 'failed' && <p className="st-error">{c.locateFail}</p>}
-                </div>
-              </div>
-            </div>
+    <section className="st-page st-co">
+      <h1>{c.title}</h1>
+      <form ref={form} className="st-co-grid" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
+        <section className="st-co-sum" aria-label={c.yours}>
+          <button type="button" className="st-co-bar" aria-expanded={showItems} aria-controls="co-items" onClick={() => setShowItems(!showItems)}>
+            <span className="st-co-minis">{lines.slice(0, 3).map(({ product }) => <Bottle key={product.id} slug={product.slug} sizes="40px" />)}</span>
+            <span><b>{c.yours}</b><small>{c.delivery} {c.later}</small></span>
+            <strong>{money(total)}</strong>
+            <ChevronIcon />
+          </button>
+          <h2>{c.yours}</h2>
+          <div id="co-items" className="st-co-items" data-open={showItems}>
+            <ul>
+              {lines.map(({ product, quantity }) => (
+                <li key={product.id}>
+                  <Bottle slug={product.slug} sizes="50px" />
+                  <span><b>{productName(product, locale)}</b><small>{quantity} × {money(product.price)}</small></span>
+                </li>
+              ))}
+            </ul>
+            <p><span>{c.delivery}</span><span>{c.later}</span></p>
+            <p className="st-co-total"><span>{c.total}</span><span>{money(total)}</span></p>
+          </div>
+        </section>
 
-            <div className="st-block">
-              <h2>{c.pay}</h2>
-              <p className="st-muted">{c.payHint}</p>
-              <fieldset className="st-apps">
+        <div className="st-co-main">
+          <section>
+            <h2>{c.you}</h2>
+            <div className="st-co-fields">
+              <label data-bad={!!missing.phone}>
+                <span>{c.phone}</span>
+                <input data-field="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required value={draft.phone} onChange={(e) => set({ phone: e.target.value })} aria-invalid={!!missing.phone} aria-describedby={missing.phone ? 'phone-error' : undefined} />
+                {missing.phone && <em id="phone-error" role="alert">{missing.phone}</em>}
+              </label>
+              <label>
+                <span>{c.name} {optional}</span>
+                <input data-field="name" autoComplete="name" value={draft.name} onChange={(e) => set({ name: e.target.value })} />
+              </label>
+              <label>
+                <span>{c.city}</span>
+                <select data-field="city" value={draft.city} onChange={(e) => set({ city: e.target.value })}>
+                  {cities.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+                </select>
+                <ChevronIcon />
+              </label>
+              <button type="button" disabled={place === 'busy'} aria-pressed={!!draft.map} onClick={() => (draft.map ? set({ map: '' }) : locate())}>
+                <span>{c.map} {optional}</span>
+                <b aria-live="polite">{draft.map ? <CheckIcon /> : <PinIcon />}{place === 'busy' ? c.locating : draft.map ? c.located : c.locate}</b>
+              </button>
+              <label className="st-co-wide">
+                <span>{c.area} {optional}</span>
+                <input data-field="area" autoComplete="address-line1" placeholder={c.areaHint} value={draft.area} onChange={(e) => set({ area: e.target.value })} />
+              </label>
+            </div>
+            {place === 'failed' && <p className="st-co-note st-error" role="alert">{c.locateFail}</p>}
+          </section>
+
+          <section>
+            <h2>{c.pay}</h2>
+            <div className="st-co-pay">
+              <fieldset>
                 <legend className="st-sr">{c.app}</legend>
                 {apps.map((a) => (
                   <label key={a.key}><input type="radio" name="app" checked={a.key === draft.app} onChange={() => set({ app: a.key })} /><span>{a.name}</span></label>
                 ))}
               </fieldset>
-              <div className="st-transfer">
-                <div>
-                  <p key={app.key} className="st-swap"><small>{c.to(app.name)}</small><strong dir="ltr">{app.number}</strong></p>
-                  <button type="button" onClick={() => copy('number', app.number.replace(/ /g, ''))}>{copied === 'number' ? <CheckIcon /> : <CopyIcon />}{copied === 'number' ? c.copied : c.copy}</button>
-                </div>
-                <div>
-                  <p><small>{c.amount}</small><strong>{money(total)}</strong></p>
-                  <button type="button" onClick={() => copy('amount', String(total))}>{copied === 'amount' ? <CheckIcon /> : <CopyIcon />}{copied === 'amount' ? c.copied : c.copy}</button>
-                </div>
+              <div className="st-co-transfer">
+                <button type="button" aria-label={`${c.copy}: ${c.to(app.name)} ${app.number}`} onClick={() => copy('number', app.number.replace(/ /g, ''))}>
+                  <span><small aria-live="polite">{copied === 'number' ? c.copied : c.to(app.name)}</small><strong dir="ltr" key={app.key} className="st-swap">{app.number}</strong></span>
+                  {copied === 'number' ? <CheckIcon /> : <CopyIcon />}
+                </button>
+                <button type="button" aria-label={`${c.copy}: ${c.amount} ${money(total)}`} onClick={() => copy('amount', String(total))}>
+                  <span><small aria-live="polite">{copied === 'amount' ? c.copied : c.amount}</small><strong>{money(total)}</strong></span>
+                  {copied === 'amount' ? <CheckIcon /> : <CopyIcon />}
+                </button>
               </div>
             </div>
+          </section>
 
-            <div className="st-block">
-              <h2>{c.proof}</h2>
-              <div className="st-ways" role="radiogroup" aria-label={c.proof}>
-                <div className="st-way" onClick={() => draft.way !== 'upload' && set({ way: 'upload' })}>
-                  <input id="way-upload" type="radio" name="way" checked={draft.way === 'upload'} onChange={() => set({ way: 'upload' })} />
-                  <label htmlFor="way-upload"><strong>{c.upload}</strong><p>{c.uploadHint}</p></label>
-                  {draft.way === 'upload' && (
-                    <div className="st-upload" aria-live="polite">
-                      {draft.proof && <img src={draft.proof} alt={c.uploaded} />}
-                      <span>{draft.proof ? <CheckIcon /> : <ImageIcon />}{upload === 'busy' ? c.uploading : draft.proof ? c.change : c.choose}</span>
-                      <small className="st-muted">{c.proofUse}</small>
-                      <input data-field="proof" type="file" accept="image/*" aria-label={c.choose} disabled={upload === 'busy'} onChange={(e) => { attach(e.target.files?.[0]); e.target.value = ''; }} />
-                    </div>
-                  )}
-                  {draft.way === 'upload' && (upload === 'failed' || upload === 'not-image' || missing.proof) && (
-                    <p className="st-error" role="alert" style={{ gridColumn: '1 / -1', color: '#9b2c17' }}>{upload === 'failed' ? c.uploadFail : upload === 'not-image' ? c.notImage : missing.proof}</p>
-                  )}
-                </div>
-                <div className="st-way" onClick={() => draft.way !== 'whatsapp' && set({ way: 'whatsapp' })}>
-                  <input id="way-whatsapp" type="radio" name="way" checked={draft.way === 'whatsapp'} onChange={() => set({ way: 'whatsapp' })} />
-                  <label htmlFor="way-whatsapp"><strong>{c.viaWa}</strong><p>{c.viaWaHint}</p></label>
-                </div>
-              </div>
+          <section>
+            <h2>{c.proof}</h2>
+            <div className="st-co-ways">
+              <label data-on={draft.way === 'upload' && !!draft.proof} data-bad={!!proofError}>
+                {draft.proof ? <img src={draft.proof} alt="" /> : <ImageIcon />}
+                <span aria-live="polite">{uploading ? c.uploading : draft.proof ? c.uploaded : c.choose}</span>
+                {/* With an image already uploaded, coming back from the WhatsApp option only selects it again. */}
+                <input
+                  data-field="proof" type="file" accept="image/*" aria-label={draft.proof ? c.change : c.choose} aria-describedby="proof-note" disabled={uploading}
+                  onClick={(e) => { if (draft.proof && draft.way !== 'upload') { e.preventDefault(); set({ way: 'upload' }); } }}
+                  onChange={(e) => { attach(e.target.files?.[0]); e.target.value = ''; }}
+                />
+              </label>
+              <button type="button" aria-pressed={draft.way === 'whatsapp'} data-on={draft.way === 'whatsapp'} onClick={() => { setUpload((u) => (u === 'busy' ? u : 'idle')); set({ way: draft.way === 'whatsapp' ? 'upload' : 'whatsapp' }); }}>
+                <WhatsAppIcon /><span>{c.viaWa}</span>
+              </button>
             </div>
-
-            <button type="submit" className="st-btn st-btn-solid st-submit" disabled={upload === 'busy'}><WhatsAppIcon />{c.submit}</button>
-            <p className="st-muted" style={{ textAlign: 'center', marginTop: 10 }}>{c.submitHint}</p>
-          </form>
-
-          <aside className="st-sum">
-            <h2>{c.yours}</h2>
-            <ul className="st-lines">
-              {lines.map(({ product, quantity }) => (
-                <li key={product.id}>
-                  <span className="st-thumb"><Bottle slug={product.slug} sizes="60px" /></span>
-                  <div><strong>{productName(product, locale)}</strong><p className="st-muted">{quantity} × {money(product.price)}</p></div>
-                </li>
-              ))}
-            </ul>
-            <p className="st-sum-row"><span>{c.delivery}</span><span>{c.later}</span></p>
-            <p className="st-sum-row st-sum-total"><span>{c.total}</span><span>{money(total)}</span></p>
-          </aside>
+            <p id="proof-note" className={proofError ? 'st-co-note st-error' : 'st-co-note'} role={proofError ? 'alert' : undefined}>{proofError ?? (draft.way === 'whatsapp' ? c.viaWaHint : c.proofUse)}</p>
+          </section>
         </div>
-      </div>
+
+        <div className="st-co-go">
+          <button type="submit" className="st-btn st-btn-solid" disabled={uploading}><WhatsAppIcon />{c.submit}</button>
+          <p className="st-co-note">{c.submitHint}</p>
+        </div>
+      </form>
     </section>
   );
 }

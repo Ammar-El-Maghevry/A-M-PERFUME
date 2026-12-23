@@ -11,6 +11,7 @@ export const HomeIcon = () => <svg {...base}><path d="M4 11.500 12 4l8 7.500V20h
 export const PerfumeIcon = () => <svg {...base}><path d="M10 3h4v3.500h-4zM8.500 6.500h7v2.500h-7zM8 9h8a2.500 2.500 0 0 1 2.500 2.500V19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-7.500A2.500 2.500 0 0 1 8 9zM5.500 14h13" /></svg>;
 export const PauseIcon = () => <svg {...base}><path d="M9 6v12M15 6v12" /></svg>;
 export const PlayIcon = () => <svg {...base} fill="currentColor"><path d="M8 6l10 6-10 6z" /></svg>;
+export const ChevronIcon = () => <svg {...base}><path d="m7 10 5 5 5-5" /></svg>;
 export const CheckIcon = () => <svg {...base}><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
 export const CopyIcon = () => <svg {...base}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h8" /></svg>;
 export const PinIcon = () => <svg {...base}><path d="M12 21c4.5-4.7 7-8.300 7-11.200A7 7 0 0 0 5 9.800C5 12.700 7.500 16.300 12 21z" /><circle cx="12" cy="10" r="2.500" /></svg>;
