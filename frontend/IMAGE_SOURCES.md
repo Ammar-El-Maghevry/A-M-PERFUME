@@ -1,6 +1,7 @@
 # Brand perfume photos
 
-Files in `public/perfumes/`. The photos belong to the brands or shops below.
+Files in `public/cut/`. The photos belong to the brands or shops below. Backgrounds were removed and edges cleaned.
+`hawas-tropical` is retouched: fruit hid the lower part of the bottle, so that part was rebuilt from the Hawas Ice bottle, which has the same shape.
 
 | Files | Source |
 | --- | --- |

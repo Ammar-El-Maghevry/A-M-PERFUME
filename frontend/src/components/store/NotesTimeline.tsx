@@ -6,6 +6,7 @@ import type { Locale } from '@/lib/i18n';
 import type { StoreItem } from '@/lib/store/brands';
 import { term } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
+import { LogoMark } from './BrandLogo';
 
 const bell = (t: number, centre: number, width: number) => Math.exp(-(((t - centre) / width) ** 2));
 
@@ -41,6 +42,7 @@ export function NotesTimeline({ product, locale, dict }: { product: StoreItem; l
         <div className="st-layers">
           {layers.map((l) => (
             <div key={l.key} className="st-layer" style={{ '--level': l.level.toFixed(3) } as CSSProperties}>
+              <LogoMark level={l.level} />
               <h3>{l.label}</h3>
               <ul>{l.notes.map((n) => <li key={n}>{term(n, locale)}</li>)}</ul>
             </div>

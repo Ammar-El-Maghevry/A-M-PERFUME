@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { IBM_Plex_Sans_Arabic, Reem_Kufi } from 'next/font/google';
+import { Amiri, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import { LegacyFonts } from '@/components/layout/LegacyFonts';
 import '@/styles/globals.css';
 import '@/styles/store.css';
 import { isLocale, locales, dir, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
 
-const display = Reem_Kufi({ subsets: ['arabic', 'latin'], variable: '--st-display', display: 'swap' });
+const display = Amiri({ subsets: ['arabic', 'latin'], weight: '400', variable: '--st-display', display: 'swap' });
 const body = IBM_Plex_Sans_Arabic({
   subsets: ['arabic', 'latin'], weight: ['400', '500'], variable: '--st-body', display: 'swap',
 });

@@ -18,7 +18,7 @@ export default async function CartPage({ params }: PageProps) {
   return (
     <>
       <Navbar locale={locale} dict={dict} />
-      <main className="page">
+      <main className="st">
         <CartView locale={locale} dict={dict} />
       </main>
       <Footer locale={locale} dict={dict} />

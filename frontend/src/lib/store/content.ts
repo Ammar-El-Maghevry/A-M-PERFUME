@@ -1,4 +1,4 @@
-import { HOUSE_PRODUCTS, type Product } from '@/lib/data';
+import { HOUSE_PRODUCTS, WHATSAPP_NUMBER, type Product } from '@/lib/data';
 import { BRANDS, BRAND_PERFUMES, type StoreItem } from './brands';
 import type { Locale } from '@/lib/i18n';
 
@@ -141,7 +141,6 @@ function brandText(p: StoreItem, locale: Locale) {
 }
 
 export const brandOf = (p: StoreItem) => BRANDS.find((b) => b.slug === p.brand);
-export const photoOf = (p: StoreItem) => p.image ?? `/bottles/${p.slug}.webp`;
 
 /** Everything the shop shows: brand perfumes first, then the house's own. */
 export const STORE_ITEMS: StoreItem[] = [...BRAND_PERFUMES, ...HOUSE_PRODUCTS];
@@ -185,7 +184,5 @@ export function relatedProducts(p: StoreItem, all: StoreItem[], n = 4): StoreIte
   return all.filter((o) => o.id !== p.id).sort((a, b) => score(b) - score(a)).slice(0, n);
 }
 
-export const WHATSAPP_CHAT = 'https://wa.me/message/RKG2ZIH3O7XHL1';
-const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '+22238120404').replace(/\D/g, '');
-export const whatsappOrder = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+export const WHATSAPP_CHAT = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const whatsappOrder = (message: string) => `${WHATSAPP_CHAT}?text=${encodeURIComponent(message)}`;

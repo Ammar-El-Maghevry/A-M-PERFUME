@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, FAMILIES } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
-import { categoryName, formatPrice, type Locale } from '@/lib/i18n';
+import { categoryName, type Locale } from '@/lib/i18n';
 import { BRANDS } from '@/lib/store/brands';
 import { STORE_ITEMS, matchesSearch, term } from '@/lib/store/content';
-import { getCopy } from '@/lib/store/copy';
+import { getCopy, perfumeCount } from '@/lib/store/copy';
+import { formatPrice } from '@/lib/store/price';
 import { SearchIcon } from '@/components/store/Icons';
 import { StoreCard } from '@/components/store/StoreCard';
 
@@ -138,7 +139,7 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
       <section className="st-results">
         <div className="st-wrap">
           <div className="st-results-bar">
-            <p role="status">{shown.length} {shown.length === 1 ? c.perfume : c.perfumes}</p>
+            <p role="status">{perfumeCount(shown.length, locale)}</p>
             {dirty ? <button type="button" className="st-link" onClick={reset}>{dict.catalog.clearAll}</button> : null}
             <label className="st-sort">
               <span>{dict.catalog.sort}</span>

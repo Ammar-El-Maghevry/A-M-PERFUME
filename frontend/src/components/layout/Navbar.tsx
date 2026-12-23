@@ -7,6 +7,7 @@ import { CATEGORIES } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
 import { categoryName, locales, type Locale } from '@/lib/i18n';
 import { getCopy } from '@/lib/store/copy';
+import { BrandLogo } from '@/components/store/BrandLogo';
 import { CartDrawer } from '@/components/store/CartDrawer';
 import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from '@/components/store/Icons';
 import { useCart } from '@/store/cartStore';
@@ -53,21 +54,20 @@ export function Navbar({ locale, dict }: NavbarProps) {
     <>
       <header className="st st-nav">
         <div className="st-wrap st-nav-row">
-          <button type="button" className="st-icon st-nav-menu" aria-label={c.menu} onClick={() => menu.current?.showModal()}>
-            <MenuIcon />
-          </button>
-          <Link href={home} className="st-logo" aria-label="A&M Perfume">A&amp;M<span>Perfume</span></Link>
+          <div className="st-nav-start">
+            <button type="button" className="st-icon" aria-label={c.menu} onClick={() => menu.current?.showModal()}><MenuIcon /></button>
+            <Link href={`${home}/catalog?search=1`} className="st-icon" aria-label={c.search}><SearchIcon /></Link>
+          </div>
           <nav className="st-nav-links" aria-label={c.menu}>
             <Link href={`${home}/catalog`}>{dict.nav.catalog}</Link>
             <Link href={`${home}#brands`}>{c.brands}</Link>
             <Link href={`${home}/catalog?category=women`}>{c.women}</Link>
             <Link href={`${home}/catalog?category=men`}>{c.men}</Link>
-            <Link href={`${home}/catalog?category=limited`}>{c.limited}</Link>
-            <Link href={`${home}#finder`}>{c.finderNav}</Link>
           </nav>
+          <Link href={home} className="st-nav-logo" aria-label="A&M Perfume"><BrandLogo /></Link>
           <div className="st-nav-tools">
             <div className="st-nav-langs"><Languages locale={locale} /></div>
-            <Link href={`${home}/catalog?search=1`} className="st-icon" aria-label={c.search}><SearchIcon /></Link>
+            <Link href={`${home}/catalog?search=1`} className="st-icon st-wide-only" aria-label={c.search}><SearchIcon /></Link>
             <Link href={`${home}/account`} className="st-icon st-wide-only" aria-label={dict.nav.account}><UserIcon /></Link>
             <Link href={`${home}/account?tab=wishlist`} className="st-icon st-wide-only" aria-label={dict.nav.wishlist}>
               <HeartIcon />{wishCount > 0 && <b>{wishCount}</b>}
@@ -80,9 +80,9 @@ export function Navbar({ locale, dict }: NavbarProps) {
       </header>
 
       <dialog ref={menu} className="st st-drawer st-drawer-start" aria-label={c.menu} onClick={(e) => e.target === e.currentTarget && closeMenu()}>
-        <div className="st-drawer-body st-drawer-dark">
+        <div className="st-drawer-body">
           <header className="st-drawer-head">
-            <Link href={home} className="st-logo" onClick={closeMenu}>A&amp;M<span>Perfume</span></Link>
+            <Link href={home} aria-label="A&M Perfume" onClick={closeMenu}><BrandLogo /></Link>
             <button type="button" className="st-icon" aria-label={c.close} onClick={closeMenu}><CloseIcon /></button>
           </header>
           <nav className="st-drawer-scroll st-menu">

@@ -1,8 +1,9 @@
 'use client';
 
+import { formatPrice } from '@/lib/store/price';
 import Link from 'next/link';
 import { CATEGORIES, type Product } from '@/lib/data';
-import { categoryName, productName, formatPrice, type Locale } from '@/lib/i18n';
+import { categoryName, productName, type Locale } from '@/lib/i18n';
 import type { Dict } from '@/lib/dict';
 import { useWishlist } from '@/store/wishlistStore';
 import { ProductImage } from './ProductImage';

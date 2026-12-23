@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import { CATEGORIES } from '@/lib/data';
 import { categoryName, isLocale, productName, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
-import { STORE_ITEMS, findItemBySlug, photoOf, productText, relatedProducts } from '@/lib/store/content';
+import { STORE_ITEMS, findItemBySlug, productText, relatedProducts } from '@/lib/store/content';
+import { bottleOf } from '@/lib/store/bottles';
 import { getCopy } from '@/lib/store/copy';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   const product = findItemBySlug(slug);
   if (!product || !isLocale(locale)) return {};
-  return { title: `${productName(product, locale)} | A&M Perfume`, description: productText(product, locale).description, openGraph: { images: [photoOf(product)] } };
+  return { title: `${productName(product, locale)} | A&M Perfume`, description: productText(product, locale).description, openGraph: { images: [bottleOf(product.slug).src] } };
 }
 
 export default async function ProductPage({ params }: PageProps) {

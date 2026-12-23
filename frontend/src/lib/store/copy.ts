@@ -1,26 +1,22 @@
 import type { Locale } from '@/lib/i18n';
-
 const ar = {
+  heroTitle: 'عطرك على بُعد رشّة', heroSub: 'هوس وأفنان وكريد وزيرجوف وغيرها. ادفع من هاتفك ويصلك عطرك في نواكشوط.',
+  press: 'اضغط البخّاخ للعطر التالي', pressLabel: 'رشّة، ثم العطر التالي', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', prev: 'العطر السابق', next: 'العطر التالي',
+  buyNow: 'اشترِ الآن', shopTitle: 'اختر عطرك', unisex: 'للجنسين', allPerfumes: 'الكل', seeAllShop: 'كل العطور',
+  payTitle: 'تختار، تحوّل، ويصلك', p1: 'اختر عطرك', p1d: 'أضفه إلى السلة واكتب اسمك ورقمك. لا تحتاج إلى حساب.',
+  p2: 'حوّل المبلغ', p2d: 'من بنكيلي أو مصرفي أو سداد إلى الرقم الذي يظهر لك.', p3: 'أرسل صورة التحويل', p3d: 'ارفعها في الموقع أو أرسلها على واتساب، ونؤكد طلبك.',
   women: 'نسائي', men: 'رجالي', limited: 'إصدار محدود', home: 'الرئيسية', menu: 'القائمة', close: 'إغلاق', search: 'بحث', language: 'اللغة',
-  brands: 'الماركات', brandsTitle: 'تسوّق حسب الماركة', nineTitle: 'مجموعة 9 PM كاملة', nineSub: 'خمسة عطور من أفنان للمساء، من الأصلي إلى Night Out.', house: 'عطور A&M', askPrice: 'السعر عند الطلب', brand: 'الماركة', seeAllNine: 'كل عطور أفنان',
+  brands: 'الماركات', brandsTitle: 'تسوّق حسب الماركة', nineTitle: 'مجموعة \u20669 PM\u2069 كاملة', nineSub: 'خمسة عطور من أفنان للمساء، من الأصلي إلى Night Out.', house: 'عطور A&M', askPrice: 'السعر عند الطلب', brand: 'الماركة', seeAllNine: 'كل عطور أفنان',
   waAsk: (name: string) => `السلام عليكم، كم سعر ${name}؟ وهل هو متوفر؟`, askWa: 'اسأل عن السعر',
-  finderNav: 'اختر عطرك', skip: 'انتقل إلى المحتوى',
-  heroHint: 'اسحب لتدوير القارورة', spray: 'رشّة', details: 'تفاصيل العطر', choose: 'اختر عطراً',
-  newest: 'عطور A&M الخاصة',
+  finderNav: 'أي عطر يشبهك؟',
+  details: 'تفاصيل العطر', choose: 'اختر عطراً',
   finderTitle: 'أي عطر يشبهك؟', finderSub: 'أجب عن ثلاثة أسئلة وسترى العطور الأقرب إلى ذوقك.',
   q1: 'متى ستضعه؟', q2: 'أي رائحة تحب؟', q3: 'كم تريده أن ينتشر؟',
   day: 'كل يوم', evening: 'السهرات', ceremony: 'الأعراس والمناسبات',
   floral: 'زهور', wood: 'خشب وعود', fresh: 'انتعاش وحمضيات', sweet: 'فانيليا وحلاوة',
   light: 'قريب من البشرة', medium: 'معتدل', strong: 'يملأ المكان',
   best: 'الأقرب إلى ذوقك', also: 'قد يناسبك أيضاً', finderEmpty: 'اختر إجابة لتظهر العطور المناسبة لك.', restart: 'ابدأ من جديد',
-  limitedTitle: 'مئتا نسخة، ولا نسخة بعدها', limitedCta: 'اكتشف الإصدار', copies: 'عدد النسخ',
-  storyTitle: 'ذاكرة الصحراء في قارورة',
-  universes: 'تسوّق حسب الفئة', perfumes: 'عطور', perfume: 'عطر',
-  serviceTitle: 'كيف تطلب؟',
-  s1: 'اختر عطرك', s1d: 'أضفه إلى السلة دون الحاجة إلى حساب.',
-  s2: 'ادفع من هاتفك', s2d: 'حوّل عبر بنكيلي أو سداد أو مصرفي وأرفق صورة التحويل.',
-  s3: 'نتحقق خلال 24 ساعة', s3d: 'يراجع فريقنا الدفع ثم يؤكد طلبك.',
-  s4: 'يصلك خلال 48 ساعة', s4d: 'التوصيل داخل نواكشوط إلى الموقع الذي تحدده.',
+  
   faqTitle: 'أسئلة متكررة', askUs: 'اسألنا على واتساب',
   faq: [
     ['هل أحتاج إلى حساب لأطلب؟', 'لا. يكفي الاسم ورقم الهاتف والمدينة.'],
@@ -33,36 +29,30 @@ const ar = {
   add: 'أضف إلى السلة', added: 'أُضيف إلى سلتك', cartTitle: 'سلتك', cartEmpty: 'سلتك فارغة. اختر عطراً لتبدأ.', viewCart: 'عرض السلة', checkout: 'إتمام الطلب', remove: 'إزالة',
   less: 'إنقاص', more: 'زيادة', qty: 'الكمية',
   left: (n: number) => `بقيت ${n} قطع فقط`,
-  viewer: 'مجسم ثلاثي الأبعاد للقارورة', front: 'الأمام', side: 'الجانب', back: 'الخلف',
   evolves: 'كيف يتغير على بشرتك', evolvesSub: 'حرّك المؤشر لترى ما الذي ستشمّه مع مرور الوقت.', now: 'عند الرش', after: 'بعد', hour: 'ساعة', min: 'دقيقة',
   idealFor: 'مثالي لـ', season: 'أفضل الفصول', whatsapp: 'اطلب عبر واتساب',
   waMsg: (name: string, qty: number) => `السلام عليكم، أريد طلب ${name} (الكمية: ${qty}).`,
-  recent: 'شاهدته مؤخراً', delivery: 'التوصيل', payment: 'الدفع', contact: 'تواصل معنا', helpOrder: 'كيف تطلب', admin: 'دخول الإدارة', rights: 'نواكشوط، موريتانيا',
+  recent: 'شاهدته مؤخراً', delivery: 'التوصيل', payment: 'الدفع', contact: 'تواصل معنا', admin: 'دخول الإدارة', rights: 'نواكشوط، موريتانيا',
 };
-
 export type StoreCopy = typeof ar;
-
 const fr: StoreCopy = {
+  heroTitle: 'Votre parfum, à une pression près', heroSub: 'Hawas, Afnan, Creed, Xerjoff et d’autres. Payez depuis votre téléphone, recevez à Nouakchott.',
+  press: 'Pressez la poire pour le parfum suivant', pressLabel: 'Vaporiser, puis parfum suivant', pause: 'Arrêter le mouvement', play: 'Reprendre le mouvement', prev: 'Parfum précédent', next: 'Parfum suivant',
+  buyNow: 'Acheter', shopTitle: 'Choisissez votre parfum', unisex: 'Mixte', allPerfumes: 'Tous', seeAllShop: 'Tous les parfums',
+  payTitle: 'Choisissez, transférez, recevez', p1: 'Choisissez votre parfum', p1d: 'Ajoutez-le au panier, puis votre nom et votre numéro. Aucun compte requis.',
+  p2: 'Transférez le montant', p2d: 'Depuis Bankily, Masrvi ou Sedad, vers le numéro affiché.', p3: 'Envoyez la capture', p3d: 'Sur le site ou sur WhatsApp, et nous confirmons la commande.',
   women: 'Femme', men: 'Homme', limited: 'Édition limitée', home: 'Accueil', menu: 'Menu', close: 'Fermer', search: 'Rechercher', language: 'Langue',
   brands: 'Marques', brandsTitle: 'Acheter par marque', nineTitle: 'Toute la collection 9 PM', nineSub: "Cinq parfums du soir signés Afnan, de l'original à Night Out.", house: 'Parfums A&M', askPrice: 'Prix sur demande', brand: 'Marque', seeAllNine: 'Tous les parfums Afnan',
   waAsk: (name) => `Bonjour, quel est le prix de ${name} ? Est-il disponible ?`, askWa: 'Demander le prix',
-  finderNav: 'Trouver mon parfum', skip: 'Aller au contenu',
-  heroHint: 'Glissez pour tourner le flacon', spray: 'Vaporiser', details: 'Voir le parfum', choose: 'Choisir un parfum',
-  newest: 'Les parfums A&M',
+  finderNav: 'Trouver mon parfum', 
+  details: 'Voir le parfum', choose: 'Choisir un parfum',
   finderTitle: 'Quel parfum vous ressemble ?', finderSub: 'Répondez à trois questions pour voir les parfums les plus proches de vos goûts.',
   q1: 'Quand le porterez-vous ?', q2: 'Quelle odeur aimez-vous ?', q3: 'Quelle présence ?',
   day: 'Tous les jours', evening: 'En soirée', ceremony: 'Mariages et fêtes',
   floral: 'Fleurs', wood: 'Bois et oud', fresh: 'Fraîcheur et agrumes', sweet: 'Vanille et douceur',
   light: 'Près de la peau', medium: 'Modérée', strong: 'Remplit la pièce',
   best: 'Le plus proche de vos goûts', also: 'Peut aussi vous plaire', finderEmpty: 'Choisissez une réponse pour voir vos parfums.', restart: 'Recommencer',
-  limitedTitle: 'Deux cents flacons, pas un de plus', limitedCta: "Découvrir l'édition", copies: 'Exemplaires',
-  storyTitle: 'La mémoire du désert, en flacon',
-  universes: 'Acheter par catégorie', perfumes: 'parfums', perfume: 'parfum',
-  serviceTitle: 'Comment commander ?',
-  s1: 'Choisissez', s1d: 'Ajoutez au panier, sans créer de compte.',
-  s2: 'Payez par téléphone', s2d: 'Bankily, Sedad ou Masrvi, puis joignez la capture du transfert.',
-  s3: 'Vérification sous 24 h', s3d: 'Notre équipe contrôle le paiement et confirme la commande.',
-  s4: 'Livré sous 48 h', s4d: "À Nouakchott, à l'adresse de votre choix.",
+  
   faqTitle: 'Questions fréquentes', askUs: 'Nous écrire sur WhatsApp',
   faq: [
     ['Faut-il un compte pour commander ?', 'Non. Un nom, un téléphone et une ville suffisent.'],
@@ -75,34 +65,29 @@ const fr: StoreCopy = {
   add: 'Ajouter au panier', added: 'Ajouté au panier', cartTitle: 'Votre panier', cartEmpty: 'Votre panier est vide. Choisissez un parfum pour commencer.', viewCart: 'Voir le panier', checkout: 'Commander', remove: 'Retirer',
   less: 'Diminuer', more: 'Augmenter', qty: 'Quantité',
   left: (n) => `Plus que ${n} flacons`,
-  viewer: 'Flacon en 3D', front: 'Face', side: 'Profil', back: 'Dos',
   evolves: 'Son évolution sur la peau', evolvesSub: 'Déplacez le curseur pour voir ce que vous sentirez au fil des heures.', now: 'À la vaporisation', after: 'Après', hour: 'h', min: 'min',
   idealFor: 'Idéal pour', season: 'Saisons', whatsapp: 'Commander sur WhatsApp',
   waMsg: (name, qty) => `Bonjour, je souhaite commander ${name} (quantité : ${qty}).`,
-  recent: 'Vus récemment', delivery: 'Livraison', payment: 'Paiement', contact: 'Contact', helpOrder: 'Comment commander', admin: 'Accès administration', rights: 'Nouakchott, Mauritanie',
+  recent: 'Vus récemment', delivery: 'Livraison', payment: 'Paiement', contact: 'Contact', admin: 'Accès administration', rights: 'Nouakchott, Mauritanie',
 };
-
 const en: StoreCopy = {
+  heroTitle: 'One press from your perfume', heroSub: 'Hawas, Afnan, Creed, Xerjoff and more. Pay from your phone and receive it in Nouakchott.',
+  press: 'Press the bulb for the next perfume', pressLabel: 'Spray, then next perfume', pause: 'Pause motion', play: 'Resume motion', prev: 'Previous perfume', next: 'Next perfume',
+  buyNow: 'Buy now', shopTitle: 'Choose your perfume', unisex: 'Unisex', allPerfumes: 'All', seeAllShop: 'All perfumes',
+  payTitle: 'Choose, transfer, receive', p1: 'Choose your perfume', p1d: 'Add it to your cart, then your name and number. No account needed.',
+  p2: 'Transfer the amount', p2d: 'From Bankily, Masrvi or Sedad, to the number shown.', p3: 'Send the screenshot', p3d: 'Upload it here or send it on WhatsApp, and we confirm your order.',
   women: 'Women', men: 'Men', limited: 'Limited edition', home: 'Home', menu: 'Menu', close: 'Close', search: 'Search', language: 'Language',
   brands: 'Brands', brandsTitle: 'Shop by brand', nineTitle: 'The full 9 PM collection', nineSub: 'Five evening perfumes by Afnan, from the original to Night Out.', house: 'A&M perfumes', askPrice: 'Price on request', brand: 'Brand', seeAllNine: 'All Afnan perfumes',
   waAsk: (name) => `Hello, how much is ${name}? Is it available?`, askWa: 'Ask for the price',
-  finderNav: 'Find my perfume', skip: 'Skip to content',
-  heroHint: 'Drag to turn the bottle', spray: 'Spray', details: 'See the perfume', choose: 'Choose a perfume',
-  newest: 'Perfumes by A&M',
+  finderNav: 'Find my perfume', 
+  details: 'See the perfume', choose: 'Choose a perfume',
   finderTitle: 'Which perfume is you?', finderSub: 'Answer three questions to see the perfumes closest to your taste.',
   q1: 'When will you wear it?', q2: 'What do you like to smell?', q3: 'How far should it carry?',
   day: 'Every day', evening: 'Evenings', ceremony: 'Weddings and occasions',
   floral: 'Flowers', wood: 'Wood and oud', fresh: 'Fresh and citrus', sweet: 'Vanilla and sweetness',
   light: 'Close to the skin', medium: 'Moderate', strong: 'Fills the room',
   best: 'Closest to your taste', also: 'You may also like', finderEmpty: 'Pick an answer to see your perfumes.', restart: 'Start again',
-  limitedTitle: 'Two hundred bottles, and no more', limitedCta: 'See the edition', copies: 'Bottles made',
-  storyTitle: 'The memory of the desert, bottled',
-  universes: 'Shop by category', perfumes: 'perfumes', perfume: 'perfume',
-  serviceTitle: 'How ordering works',
-  s1: 'Choose', s1d: 'Add to your cart. No account needed.',
-  s2: 'Pay by phone', s2d: 'Use Bankily, Sedad or Masrvi, then attach the transfer screenshot.',
-  s3: 'Checked within 24 hours', s3d: 'Our team verifies the payment and confirms your order.',
-  s4: 'Delivered within 48 hours', s4d: 'In Nouakchott, to the location you choose.',
+  
   faqTitle: 'Common questions', askUs: 'Ask us on WhatsApp',
   faq: [
     ['Do I need an account to order?', 'No. A name, phone number and city are enough.'],
@@ -115,12 +100,18 @@ const en: StoreCopy = {
   add: 'Add to cart', added: 'Added to your cart', cartTitle: 'Your cart', cartEmpty: 'Your cart is empty. Choose a perfume to begin.', viewCart: 'View cart', checkout: 'Checkout', remove: 'Remove',
   less: 'Decrease', more: 'Increase', qty: 'Quantity',
   left: (n) => `Only ${n} left`,
-  viewer: '3D bottle', front: 'Front', side: 'Side', back: 'Back',
   evolves: 'How it changes on your skin', evolvesSub: 'Move the slider to see what you will smell as time passes.', now: 'On spraying', after: 'After', hour: 'h', min: 'min',
   idealFor: 'Ideal for', season: 'Best seasons', whatsapp: 'Order on WhatsApp',
   waMsg: (name, qty) => `Hello, I would like to order ${name} (quantity: ${qty}).`,
-  recent: 'Recently viewed', delivery: 'Delivery', payment: 'Payment', contact: 'Contact', helpOrder: 'How ordering works', admin: 'Admin sign-in', rights: 'Nouakchott, Mauritania',
+  recent: 'Recently viewed', delivery: 'Delivery', payment: 'Payment', contact: 'Contact', admin: 'Admin sign-in', rights: 'Nouakchott, Mauritania',
 };
-
 const COPY: Record<Locale, StoreCopy> = { ar, fr, en };
 export const getCopy = (l: Locale): StoreCopy => COPY[l];
+
+/** "3 perfumes", with the form Arabic needs for each number. */
+export function perfumeCount(n: number, locale: Locale) {
+  if (locale !== 'ar') return `${n} ${locale === 'fr' ? 'parfum' : 'perfume'}${n === 1 ? '' : 's'}`;
+  if (n === 1) return 'عطر واحد';
+  if (n === 2) return 'عطران';
+  return `${n} ${n % 100 >= 3 && n % 100 <= 10 ? 'عطور' : n % 100 >= 11 ? 'عطراً' : 'عطر'}`;
+}

@@ -1,13 +1,15 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { Dict } from '@/lib/dict';
-import { formatPrice, productName, type Locale } from '@/lib/i18n';
+import { productName, type Locale } from '@/lib/i18n';
 import type { StoreItem } from '@/lib/store/brands';
-import { STORE_ITEMS, allNotes, isOnSale, photoOf, productText, term } from '@/lib/store/content';
+import { STORE_ITEMS, allNotes, isOnSale, productText, term } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
+import { formatPrice } from '@/lib/store/price';
+import { Bottle } from './Bottle';
+import { LogoMark } from './BrandLogo';
 
 type When = 'day' | 'evening' | 'ceremony';
 type Smell = 'floral' | 'wood' | 'fresh' | 'sweet';
@@ -85,11 +87,11 @@ export function ScentFinder({ locale, dict }: { locale: Locale; dict: Dict }) {
         </div>
         <div className="st-finder-out" aria-live="polite">
           {!started ? (
-            <p className="st-finder-empty">{c.finderEmpty}</p>
+            <div className="st-finder-empty"><LogoMark level={0.12} /><p>{c.finderEmpty}</p></div>
           ) : (
             <>
               <Link key={results[0].id} href={`/${locale}/products/${results[0].slug}`} className="st-match st-swap">
-                <Image src={photoOf(results[0])} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" />
+                <Bottle slug={results[0].slug} sizes="260px" />
                 <span className="st-match-text">
                   <small>{c.best}</small>
                   <strong>{productName(results[0], locale)}</strong>
@@ -101,7 +103,7 @@ export function ScentFinder({ locale, dict }: { locale: Locale; dict: Dict }) {
                 {results.slice(1).map((p) => (
                   <li key={p.id}>
                     <Link href={`/${locale}/products/${p.slug}`}>
-                      <Image src={photoOf(p)} alt="" width={72} height={90} />
+                      <span className="st-thumb"><Bottle slug={p.slug} sizes="60px" /></span>
                       <span><strong>{productName(p, locale)}</strong><small>{term(p.family, locale)}</small><small>{isOnSale(p) ? `${formatPrice(p.price, locale)} ${dict.common.currency}` : c.askPrice}</small></span>
                     </Link>
                   </li>

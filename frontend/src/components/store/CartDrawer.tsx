@@ -1,16 +1,16 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { findProduct } from '@/lib/data';
 import type { Dict } from '@/lib/dict';
-import { formatPrice, productName, type Locale } from '@/lib/i18n';
-import { photoOf } from '@/lib/store/content';
+import { productName, type Locale } from '@/lib/i18n';
 import { getCopy } from '@/lib/store/copy';
+import { formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
 import { useCartUi } from '@/store/cartUi';
+import { Bottle } from './Bottle';
 import { CloseIcon } from './Icons';
 import { Quantity } from './Quantity';
 
@@ -54,7 +54,7 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dict }) {
             <ul className="st-lines st-drawer-scroll">
               {lines.map(({ product, quantity }) => (
                 <li key={product.id}>
-                  <Image src={photoOf(product)} alt="" width={76} height={95} />
+                  <span className="st-thumb"><Bottle slug={product.slug} sizes="60px" /></span>
                   <div>
                     <Link href={`/${locale}/products/${product.slug}`}>{productName(product, locale)}</Link>
                     <p className="st-price">{formatPrice(product.price * quantity, locale)} <span>{dict.common.currency}</span></p>

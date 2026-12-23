@@ -28,6 +28,7 @@ type Row = [
 const EDP = 'Eau de Parfum';
 const EXTRAIT = 'Extrait de Parfum';
 
+// \u2066 and \u2069 keep "9 PM" in the right order inside Arabic text.
 const ROWS: Row[] = [
   ['hawas-for-him', 'rasasi', 'Hawas for Him', 'هوس للرجال', 'men', 'Frais Aquatique', EDP, '100ml', 'midnight', 'Pomme, Bergamote, Citron, Cannelle', 'Fleur d’Oranger, Cardamome, Prune', 'Ambre Gris, Musc, Patchouli, Bois Flotté'],
   ['hawas-ice', 'rasasi', 'Hawas Ice', 'هوس آيس', 'men', 'Frais Aquatique', EDP, '100ml', 'water', 'Pomme Glacée, Bergamote, Citron, Badiane', 'Fleur d’Oranger, Prune, Cardamome', 'Mousse de Chêne, Bois Flotté, Ambre, Musc'],
@@ -36,11 +37,11 @@ const ROWS: Row[] = [
   ['hawas-tropical', 'rasasi', 'Hawas Tropical', 'هوس تروبيكال', 'men', 'Frais Fruité', EDP, '100ml', 'water', 'Eau de Coco, Gingembre, Feuille de Figuier', 'Noix de Coco, Figue, Menthe', 'Fève Tonka, Santal, Musc'],
   ['hawas-chrome', 'rasasi', 'Hawas Chrome', 'هوس كروم', 'men', 'Frais Fruité', EDP, '100ml', 'noir', 'Pêche, Orange, Fruits Jaunes', 'Fruit de la Passion, Mangue, Notes Marines', 'Musc, Ambre, Vanille'],
   ['hawas-elixir', 'rasasi', 'Hawas Elixir', 'هوس إليكسير', 'unisex', 'Oriental Gourmand', EDP, '100ml', 'amber', 'Menthe, Bergamote, Armoise', 'Chocolat Noir, Lavande, Benjoin', 'Vanille, Fève Tonka, Musc Blanc'],
-  ['afnan-9pm', 'afnan', '9 PM', '9 PM', 'unisex', 'Oriental Gourmand', EDP, '100ml', 'noir', 'Pomme, Cannelle, Lavandin, Bergamote', 'Fleur d’Oranger, Muguet', 'Vanille, Fève Tonka, Ambre, Patchouli'],
-  ['afnan-9pm-rebel', 'afnan', '9 PM Rebel', '9 PM ريبل', 'unisex', 'Boisé Fruité', EDP, '100ml', 'rose', 'Mandarine, Ananas, Pomme', 'Cèdre, Mousse de Chêne, Vanille', 'Caramel, Bois Sec, Ambre Gris, Musc'],
-  ['afnan-9pm-elixir', 'afnan', '9 PM Elixir', '9 PM إليكسير', 'unisex', 'Oriental Épicé', EXTRAIT, '100ml', 'oud', 'Muscade, Élémi, Cardamome', 'Piment, Lavandin, Cuir', 'Ciste, Labdanum, Patchouli, Vanille'],
-  ['afnan-9pm-night-out', 'afnan', '9 PM Night Out', '9 PM نايت آوت', 'unisex', 'Oriental Fruité', EXTRAIT, '100ml', 'noir', 'Fruit du Dragon, Bergamote, Cognac, Lavande, Pomme', 'Cardamome, Daim, Caramel, Cèdre', 'Fève Tonka, Akigalawood, Ambrofix, Patchouli'],
-  ['afnan-9pm-pour-femme', 'afnan', '9 PM Pour Femme', '9 PM للنساء', 'women', 'Floral Fruité', EDP, '100ml', 'midnight', 'Framboise, Pomme, Violette, Orange', 'Rose, Pivoine, Iris, Jasmin', 'Cèdre, Cyprès, Pin, Ambre'],
+  ['afnan-9pm', 'afnan', '9 PM', '\u20669 PM\u2069', 'unisex', 'Oriental Gourmand', EDP, '100ml', 'noir', 'Pomme, Cannelle, Lavandin, Bergamote', 'Fleur d’Oranger, Muguet', 'Vanille, Fève Tonka, Ambre, Patchouli'],
+  ['afnan-9pm-rebel', 'afnan', '9 PM Rebel', '\u20669 PM\u2069 ريبل', 'unisex', 'Boisé Fruité', EDP, '100ml', 'rose', 'Mandarine, Ananas, Pomme', 'Cèdre, Mousse de Chêne, Vanille', 'Caramel, Bois Sec, Ambre Gris, Musc'],
+  ['afnan-9pm-elixir', 'afnan', '9 PM Elixir', '\u20669 PM\u2069 إليكسير', 'unisex', 'Oriental Épicé', EXTRAIT, '100ml', 'oud', 'Muscade, Élémi, Cardamome', 'Piment, Lavandin, Cuir', 'Ciste, Labdanum, Patchouli, Vanille'],
+  ['afnan-9pm-night-out', 'afnan', '9 PM Night Out', '\u20669 PM\u2069 نايت آوت', 'unisex', 'Oriental Fruité', EXTRAIT, '100ml', 'noir', 'Fruit du Dragon, Bergamote, Cognac, Lavande, Pomme', 'Cardamome, Daim, Caramel, Cèdre', 'Fève Tonka, Akigalawood, Ambrofix, Patchouli'],
+  ['afnan-9pm-pour-femme', 'afnan', '9 PM Pour Femme', '\u20669 PM\u2069 للنساء', 'women', 'Floral Fruité', EDP, '100ml', 'midnight', 'Framboise, Pomme, Violette, Orange', 'Rose, Pivoine, Iris, Jasmin', 'Cèdre, Cyprès, Pin, Ambre'],
   ['afnan-turathi-blue', 'afnan', 'Turathi Blue', 'تراثي بلو', 'men', 'Hespéridé Boisé', EDP, '90ml', 'midnight', 'Bergamote, Mandarine', 'Ambre, Notes Boisées', 'Musc, Patchouli, Épices'],
   ['afnan-turathi-brown', 'afnan', 'Turathi Brown', 'تراثي براون', 'men', 'Boisé Épicé', EDP, '', 'oud', 'Patchouli, Ambre, Notes Boisées', 'Épices, Vanille', 'Notes Balsamiques, Rose, Notes Marines'],
   ['afnan-turathi-electric', 'afnan', 'Turathi Electric', 'تراثي إلكتريك', 'unisex', 'Frais Fruité', EDP, '90ml', 'water', 'Bergamote, Pamplemousse, Poire, Mandarine', 'Pomme, Cèdre, Fleur d’Oranger', 'Vanille, Ambre, Musc, Ambroxan'],
@@ -63,7 +64,7 @@ export const BRAND_PERFUMES: StoreItem[] = ROWS.map(
     const notes: FragranceNotes = { top: split(top), heart: split(heart), base: split(base) };
     const set = BRAND_PRICES[slug];
     return {
-      id: 101 + i, slug, sku: `BR-${String(101 + i)}`, brand, image: `/perfumes/${slug}.webp`, categorySlug,
+      id: 101 + i, slug, sku: `BR-${String(101 + i)}`, brand, image: `/cut/${slug}.webp`, categorySlug,
       nameFr: name, nameAr, nameEn: name, tagline: '', description: '', family, concentration, size,
       longevity: '', sillage: '', seasons: [], occasions: [], notes, hue, accent: '',
       price: set?.price ?? null, stock: set?.stock ?? null,

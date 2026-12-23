@@ -11,8 +11,8 @@ interface ProductImageProps {
 export function ProductImage({ product, ratio = '4/5', size = 'md' }: ProductImageProps) {
   if (product.image) {
     return (
-      <div style={{ aspectRatio: ratio, position: 'relative', overflow: 'hidden' }}>
-        <Image src={product.image} alt="" fill sizes="200px" style={{ objectFit: 'cover' }} />
+      <div style={{ aspectRatio: ratio, position: 'relative', overflow: 'hidden', background: '#f8e9df' }}>
+        <Image src={product.image} alt="" fill sizes="200px" style={{ objectFit: 'contain', padding: 6 }} />
       </div>
     );
   }
