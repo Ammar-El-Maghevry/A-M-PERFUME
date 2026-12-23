@@ -238,14 +238,14 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 
 /* Companies: lit doorways. On a phone they stand in three rows that slide sideways. */
 .st-doors-section { scroll-margin-top: 20px; }
-.st-doors { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: 22.5vw; gap: 18px 12px; margin-top: 24px !important; padding: 0 20px !important; overflow-x: auto; scrollbar-width: none; }
+.st-doors { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: 28vw; gap: 18px 12px; margin-top: 24px !important; padding: 0 20px !important; overflow-x: auto; scrollbar-width: none; }
 .st-doors a { display: block; width: 100%; text-align: center; }
-.st-doors i { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 999px 999px 10px 10px; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 70%) var(--tile); overflow: hidden; transition: background-color 300ms; }
-.st-doors i::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 4%; height: 7%; background: radial-gradient(closest-side, rgb(60 30 12 / 0.34), transparent); }
-.st-doors .st-bottle { position: absolute; z-index: 1; inset: auto 14% 7%; width: 72%; height: 72%; object-fit: contain; object-position: bottom; transition: transform 500ms var(--ease); }
+.st-doors i { display: grid; place-items: center; aspect-ratio: 6 / 5; padding: 12%; border-radius: 14px; background: var(--tile); font-style: normal; transition: background-color 300ms; }
+.st-doors i img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.st-doors i span { font-weight: 500; font-size: clamp(14px, 4vw, 18px); line-height: 1.2; }
 .st-doors strong { display: block; margin-top: 8px; font-weight: 500; font-size: 15px; line-height: 1.4; }
 .st-doors small { color: var(--soft); font-size: 13px; }
-@media (hover: hover) { .st-doors a:hover i { background-color: var(--deep); } .st-doors a:hover .st-bottle { transform: translateY(-3%) scale(1.06); } }
+@media (hover: hover) { .st-doors a:hover i { background-color: var(--deep); } }
 @media (min-width: 900px) { .st-doors { width: min(1240px, 100% - 40px); margin-inline: auto !important; padding: 0 !important; grid-template-rows: none; grid-auto-flow: row; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 30px 16px; overflow: visible; } }
 
 /* Offers, then one shelf for each company */

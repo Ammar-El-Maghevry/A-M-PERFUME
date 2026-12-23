@@ -1,16 +1,15 @@
 'use client';
 
-import type { CSSProperties } from 'react';
 import type { Dict } from '@/lib/dict';
 import type { Locale } from '@/lib/i18n';
-import { bottleOf } from '@/lib/store/bottles';
 import { BRANDS } from '@/lib/store/brands';
 import { OFFERS, STORE_ITEMS, families, familyOf, lowestPrice } from '@/lib/store/content';
 import { getCopy, perfumeCount } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
-import { Bottle } from './Bottle';
 import { Shelf } from './Shelf';
 
+/** Companies whose own logo is in public/logo. The others show their name. */
+const LOGOS = new Set<string>(['afnan', 'arabiyat', 'armaf', 'armani', 'boss', 'calvin-klein', 'chanel', 'creed', 'davidoff', 'dolce-gabbana', 'gaultier', 'givenchy', 'goldfield', 'jaguar', 'khadlaj', 'kosmala', 'montblanc', 'nishane', 'prada', 'rasasi', 'rayhaan', 'riiffs', 'valentino', 'versace', 'xerjoff', 'ysl']);
 const LOOKS = ['st-night', '', 'st-offers', ''];
 
 /** Every company, then the offers, then a shelf for each company. A company's door leads to its shelf. */
@@ -29,8 +28,9 @@ export function BrandShop({ locale, dict }: { locale: Locale; dict: Dict }) {
         <ul className="st-doors">
           {BRANDS.map((b) => (
             <li key={b.slug}>
-              <a href={`#${familyOf(b.slug, lists)}`} style={{ '--glow': bottleOf(b.cover).mist } as CSSProperties}>
-                <i><Bottle slug={b.cover} sizes="(min-width: 900px) 110px, 24vw" /></i>
+              <a href={`#${familyOf(b.slug, lists)}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <i>{LOGOS.has(b.slug) ? <img src={`/logo/${b.slug}.webp`} alt="" loading="lazy" decoding="async" /> : <span lang="en" dir="ltr">{b.name}</span>}</i>
                 <strong>{locale === 'ar' ? b.ar : b.name}</strong>
                 <small>{perfumeCount(STORE_ITEMS.filter((p) => p.brand === b.slug).length, locale)}</small>
               </a>

@@ -113,16 +113,17 @@ export const STORE_ITEMS: StoreItem[] = BRAND_PERFUMES;
 /** Only categories with something in them. */
 export const STORE_CATEGORIES = CATEGORIES.filter((k) => STORE_ITEMS.some((p) => p.categorySlug === k.slug));
 /** The niche houses' perfumes, and the other perfumes the owner wants first. They open the home page. */
-export const NICHE = ['xerjoff-naxos', 'creed-green-irish-tweed', 'sospiro-vibrato', 'xerjoff-erba-pura', 'nishane-hacivat', 'goldfield-ingenious-ginger', 'kosmala-no4-apres-lamour'].map(pick);
-export const PICKS = ['jpg-le-male-elixir', 'afnan-turathi-blue', 'afnan-supremacy-collectors', 'afnan-lynked-freedom'].map(pick);
+export const NICHE = ['goldfield-ingenious-ginger', 'xerjoff-naxos', 'creed-green-irish-tweed', 'sospiro-vibrato', 'xerjoff-erba-pura', 'nishane-hacivat', 'kosmala-no4-apres-lamour'].map(pick);
+export const PICKS = ['ysl-myslf-le-parfum', 'jpg-le-male-elixir', 'afnan-turathi-blue', 'afnan-supremacy-collectors', 'afnan-lynked-freedom', 'goldfield-ingenious-ginger', 'bleu-de-chanel', 'hawas-ice'].map(pick);
 /** The owner's own list of what sells most. */
 export const BEST = [
   'sospiro-vibrato', 'hawas-ice', 'afnan-supremacy-collectors', 'afnan-lynked-freedom', 'afnan-9pm-rebel', 'lattafa-musamam-black-intense',
-  'ysl-y-edp', 'armani-stronger-with-you-intensely', 'armani-stronger-with-you-parfum', 'afnan-rare-reef', 'dg-light-blue-pour-homme',
+  'ysl-myslf-le-parfum', 'ysl-y-edp', 'armani-stronger-with-you-intensely', 'armani-stronger-with-you-parfum', 'afnan-rare-reef', 'dg-light-blue-pour-homme',
 ].map(pick);
 /** The most luxurious ones, chosen by the owner, with Creed first. */
 export const LUXURY = [
-  'creed-green-irish-tweed', 'sospiro-vibrato', 'nishane-hacivat', 'kosmala-no4-apres-lamour', 'ysl-myslf-le-parfum', 'armani-stronger-with-you-parfum',
+  'creed-green-irish-tweed', 'sospiro-vibrato', 'nishane-hacivat', 'xerjoff-naxos', 'goldfield-ingenious-ginger', 'xerjoff-erba-pura', 'kosmala-no4-apres-lamour', 'ysl-myslf-le-parfum',
+  'armani-stronger-with-you-parfum', 'bleu-de-chanel', 'arabiyat-marwa', 'hersh-55', 'khadlaj-island-dreams', 'rue-broca-hooked-intensely', 'armaf-cdn-intense-man', 'armaf-cdn-urban-elixir',
 ].map(pick);
 
 /** Prices that came down, then the gift boxes. */

@@ -16,7 +16,8 @@ import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
 /** A chosen perfume between the niche ones, while there are any left. */
-const RING = NICHE.flatMap((p, i) => (PICKS[i] ? [PICKS[i], p] : [p]));
+const FIRST = PICKS.filter((p) => !NICHE.includes(p)).slice(0, 5);
+const RING = NICHE.flatMap((p, i) => (FIRST[i] ? [FIRST[i], p] : [p]));
 const N = RING.length;
 /** How long an opened perfume stays before the next one comes, in milliseconds. */
 const STAY = 3600;
