@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
@@ -8,6 +9,7 @@ import type { StoreItem } from '@/lib/store/brands';
 import { brandOf, isOnSale, productText, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
+import { BrandMark } from '@/components/store/BrandMark';
 import { Gallery } from '@/components/store/Gallery';
 import { BagIcon, HeartIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from '@/components/store/OpenBottle';
@@ -75,7 +77,7 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
       </Gallery>
 
       <div className="st-buy">
-        <p className="st-kicker">{locale === 'ar' ? brand.ar : brand.name}</p>
+        <Link href={`/${locale}/brands/${brand.slug}`} className="st-buy-brand" aria-label={c.brandAll(locale === 'ar' ? brand.ar : brand.name)}><BrandMark slug={brand.slug} eager /></Link>
         <h1>{name}</h1>
         {sale ? (
           <>

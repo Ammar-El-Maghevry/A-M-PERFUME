@@ -1,14 +1,16 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, productName, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
+import { BRANDS, type StoreItem } from '@/lib/store/brands';
 import { payApps } from '@/lib/store/checkout';
-import { BEST, LUXURY, NICHE, PICKS, WHATSAPP_CHAT, findItemBySlug } from '@/lib/store/content';
+import { ARAB, BEST, COLLECTION, DESIGNER, LUXURY, NICHE, NINE, OFFERS, PICKS, STORE_ITEMS, WHATSAPP_CHAT, findItemBySlug, lowestPrice } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Bottle } from '@/components/store/Bottle';
-import { BrandShop } from '@/components/store/BrandShop';
+import { BrandDoors } from '@/components/store/BrandDoors';
 import { Hero } from '@/components/store/Hero';
 import { CheckIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { ScentFinder } from '@/components/store/ScentFinder';
@@ -43,11 +45,23 @@ export default async function HomePage({ params }: PageProps) {
     </div>,
   ];
 
+  const shelf = (id: string, look: string, items: StoreItem[], title: string, lead: string, all?: string) => (
+    <section id={id} className={look}>
+      <Shelf slugs={items.map((p) => p.slug)} locale={locale} dict={dict} title={title} lead={lead} all={all && `/${locale}${all}`} />
+    </section>
+  );
+
   return (
     <>
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <Hero locale={locale} dict={dict} />
+
+        {shelf('offers', 'st-section st-offers', OFFERS, c.offersTitle, c.offersSub(`${formatPrice(lowestPrice(STORE_ITEMS), locale)} ${currency(locale)}`))}
+        {shelf('niche', 'st-night', NICHE, c.nicheTitle, c.nicheSub, '/brands#niche')}
+        {shelf('designer', 'st-section', DESIGNER, c.designerTitle, c.designerSub, '/brands#designer')}
+        {shelf('arab', 'st-section st-offers', ARAB, c.arabTitle, c.arabSub, '/brands#arab')}
+        {shelf('best', 'st-night', BEST, c.bestTitle, c.bestSub)}
 
         <section className="st-section" id="shop">
           <div className="st-wrap">
@@ -56,19 +70,18 @@ export default async function HomePage({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="st-night" id="niche">
-          <Shelf slugs={NICHE.map((p) => p.slug)} locale={locale} dict={dict} title={c.nicheTitle} lead={c.nicheSub} />
+        {shelf('collection', 'st-section st-offers', COLLECTION, c.oursTitle, c.oursSub, '/catalog')}
+        {shelf('luxury', 'st-night', LUXURY, c.luxuryTitle, c.luxurySub)}
+
+        <section className="st-section" id="brands">
+          <div className="st-wrap st-shelf-head">
+            <div><h2 className="st-h2">{c.brandsTitle}</h2><p className="st-lead">{c.brandsLead}</p></div>
+            <div><Link href={`/${locale}/brands`} className="st-shelf-all" aria-label={c.allBrandsPage}>{c.seeAll}</Link></div>
+          </div>
+          <BrandDoors brands={BRANDS} locale={locale} rail />
         </section>
 
-        <section className="st-section" id="best">
-          <Shelf slugs={BEST.map((p) => p.slug)} locale={locale} dict={dict} title={c.bestTitle} lead={c.bestSub} />
-        </section>
-
-        <section className="st-night" id="luxury">
-          <Shelf slugs={LUXURY.map((p) => p.slug)} locale={locale} dict={dict} title={c.luxuryTitle} lead={c.luxurySub} />
-        </section>
-
-        <BrandShop locale={locale} dict={dict} />
+        {shelf('nine', 'st-night', NINE, c.nineTitle, c.nineSub, '/brands/afnan')}
 
         <section className="st-pay" id="order">
           <div className="st-wrap">

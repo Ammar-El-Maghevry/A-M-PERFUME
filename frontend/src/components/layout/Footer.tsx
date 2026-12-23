@@ -4,11 +4,8 @@ import { categoryName, productName, type Locale } from '@/lib/i18n';
 import { Bottle } from '@/components/store/Bottle';
 import { BrandLogo } from '@/components/store/BrandLogo';
 import { WhatsAppIcon } from '@/components/store/Icons';
-import { STORE_CATEGORIES, STORE_ITEMS, WHATSAPP_CHAT } from '@/lib/store/content';
+import { EVERYTHING, STORE_CATEGORIES, WHATSAPP_CHAT } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
-
-/** A walk through the whole shop, so the bottles standing together come from different brands. */
-const LINE_UP = Array.from({ length: 24 }, (_, i) => STORE_ITEMS[Math.floor((i * STORE_ITEMS.length) / 24)]);
 
 interface FooterProps {
   locale: Locale;
@@ -22,8 +19,8 @@ export function Footer({ locale, dict }: FooterProps) {
     <footer className="st st-footer">
       <div className="st-lineup" role="group" aria-label={c.allPerfumes}>
         <ul>
-          {LINE_UP.map((p) => (
-            <li key={p.id}><Link href={`${home}/products/${p.slug}`} aria-label={productName(p, locale)} tabIndex={-1}><Bottle slug={p.slug} sizes="64px" /></Link></li>
+          {EVERYTHING.map((p) => (
+            <li key={p.id}><Link href={`${home}/products/${p.slug}`} aria-label={productName(p, locale)} prefetch={false} tabIndex={-1}><Bottle slug={p.slug} sizes="64px" /></Link></li>
           ))}
         </ul>
       </div>

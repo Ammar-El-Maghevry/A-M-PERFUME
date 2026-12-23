@@ -9,6 +9,7 @@ import { bottleOf } from '@/lib/store/bottles';
 import { getCopy } from '@/lib/store/copy';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { BrandBox } from '@/components/store/BrandBox';
 import { NotesTimeline } from '@/components/store/NotesTimeline';
 import { RecentlyViewed } from '@/components/store/RecentlyViewed';
 import { StoreCard } from '@/components/store/StoreCard';
@@ -50,6 +51,7 @@ export default async function ProductPage({ params }: PageProps) {
         </nav>
         <ProductDetail key={product.slug} product={product} locale={locale} dict={dict} />
         {allNotes(product).length > 0 && <NotesTimeline product={product} locale={locale} dict={dict} />}
+        <BrandBox product={product} locale={locale} />
         <section className="st-section">
           <div className="st-wrap">
             <h2 className="st-h2">{dict.product.related}</h2>

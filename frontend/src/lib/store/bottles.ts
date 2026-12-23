@@ -1,3 +1,4 @@
+import { fileOf } from './files';
 /**
  * One row per perfume, in pixels of its picture in public/cut. public/open holds the same bottle
  * in two pieces, `-body` and `-cap`, and the sprayer heads found under the caps.
@@ -51,7 +52,7 @@ const BOTTLES: Record<string, Row> = {
   'creed-green-irish-tweed': [437, 780, '#343233', 197, 141, 0, 156, 201, 200, 218, 109, 'creed-black'],
   'davidoff-cool-water': [337, 860, '#0e779f', 212, 90, 0, 158, 216, 215, 168, 101, 'kosmala-black'],
   'dg-light-blue-pour-homme': [534, 860, '#e7e3c9', 233, 149, 0, 235, 238, 237, 267, 107, 'kosmala-chrome'],
-  'dg-the-one-men': [455, 720, '#c89649', 134, 20, 0, 418, 135, 134, 225, 91, 'turathi-gold'],
+  'dg-the-one-men': [523, 860, '#a8621a', 170, 19, 0, 487, 171, 170, 262, 105, 'turathi-chrome'],
   'fa-liquid-brun': [310, 806, '#975940', 160, 49, 0, 226, 164, 163, 155, 130, 'kosmala-gold'],
   'fa-ravine-ginger': [346, 860, '#a76727', 249, 0, 0, 346, 249, 249, 173, 104, 'kosmala-gold'],
   'fa-vulcan-feu': [270, 793, '#53b2c0', 191, 38, 0, 191, 199, 198, 134, 97, 'kosmala-gold'],
@@ -99,6 +100,7 @@ const BOTTLES: Record<string, Row> = {
   'prada-paradoxe': [760, 660, '#e9bbb1', 178, 233, 0, 290, 179, 178, 375, 99, 'kosmala-chrome'],
   'rasasi-daarej': [435, 620, '#8076b4', 153, 138, 0, 162, 160, 159, 219, 104, 'kosmala-chrome'],
   'rave-now': [448, 716, '#2e3334', 151, 40, 0, 371, 152, 151, 226, 108, 'kosmala-black'],
+  'rayhaan-vantage': [594, 860, '#c4500f', 234, 160, 0, 278, 233, 232, 297, 160, 'kosmala-gold'],
   'rayhaan-elixir': [550, 788, '#b69b7c', 194, 159, 0, 237, 207, 206, 275, 148, 'kosmala-gold'],
   'riffs-freeze': [510, 860, '#82bfd3', 290, 8, 0, 502, 291, 290, 255, 128, 'kosmala-chrome'],
   'rue-broca-hooked-intensely': [396, 860, '#98431c', 177, 97, 0, 215, 187, 186, 204, 103, 'kosmala-black'],
@@ -158,13 +160,13 @@ const JUICE: Record<string, string> = {
   'jpg-le-male-elixir': '#e0b45e', 'jpg-scandal-pour-homme': '#b0b9cd', 'versace-dylan-blue': '#b3c2ee',
   'versace-eros-edp': '#a9d9d8', 'givenchy-gentleman-boisee': '#dbc6b8', 'givenchy-gentleman-intense': '#b6c6e0',
   'montblanc-explorer': '#cfdacb', 'boss-bottled-night': '#c4c6ea', 'ck-defy': '#bfd1ea',
-  'davidoff-cool-water': '#a6d8de', 'lattafa-maahir': '#ecc64f',
+  'davidoff-cool-water': '#a6d8de', 'lattafa-maahir': '#ecc64f', 'rayhaan-vantage': '#c8691f',
 };
 const CLEAR = '#cbd6db';
 
 export function bottleOf(slug: string) {
   const [width, height, mist] = BOTTLES[slug] ?? BARE[slug] ?? SETS[slug];
-  return { src: `/cut/${slug}.webp`, width, height, mist };
+  return { src: `/cut/${fileOf(slug)}.webp`, width, height, mist };
 }
 
 const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(2)}%`;
@@ -176,8 +178,8 @@ export function openingOf(slug: string) {
   const [w, h, , bodyTop, capX, capY, capW, capH] = bare ? BARE[slug] : BOTTLES[slug];
   const pieces = {
     juice: JUICE[slug] ?? CLEAR,
-    body: { src: `/open/${slug}-body.webp`, width: w, height: h - bodyTop, top: pct(bodyTop, h) },
-    cap: { src: `/open/${slug}-cap.webp`, width: capW, height: capH, box: { left: pct(capX, w), top: pct(capY, h), width: pct(capW, w) } },
+    body: { src: `/open/${fileOf(slug)}-body.webp`, width: w, height: h - bodyTop, top: pct(bodyTop, h) },
+    cap: { src: `/open/${fileOf(slug)}-cap.webp`, width: capW, height: capH, box: { left: pct(capX, w), top: pct(capY, h), width: pct(capW, w) } },
   };
   if (bare) return { ...pieces, nozzle: { x: BARE[slug][8] / w, y: (capY + capH * 0.32) / h }, span: 1, cover: null };
 

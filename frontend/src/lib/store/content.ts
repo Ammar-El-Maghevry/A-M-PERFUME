@@ -1,6 +1,7 @@
 import { CATEGORIES, WHATSAPP_NUMBER, type Product } from '@/lib/data';
 import { BRANDS, BRAND_PERFUMES, type Size, type StoreItem } from './brands';
 import type { Locale } from '@/lib/i18n';
+import { kindOf } from './houses';
 import type { CartItem } from '@/store/cartStore';
 
 /** Arabic and English for the product fields that data.ts only stores in French. */
@@ -126,34 +127,25 @@ export const LUXURY = [
   'armani-stronger-with-you-parfum', 'bleu-de-chanel', 'arabiyat-marwa', 'hersh-55', 'khadlaj-island-dreams', 'rue-broca-hooked-intensely', 'armaf-cdn-intense-man', 'armaf-cdn-urban-elixir',
 ].map(pick);
 
-/** Prices that came down, then the gift boxes. */
-export const OFFERS = [...STORE_ITEMS.filter((p) => p.offers.some(([, , was]) => was)), ...STORE_ITEMS.filter((p) => p.offers[0]?.[0] === 'set')];
+/** Prices that came down, what the owner put on offer, then the gift boxes. */
+export const OFFERS = [...new Set([
+  ...STORE_ITEMS.filter((p) => p.offers.some(([, , was]) => was)), ...['rayhaan-vantage', 'rayhaan-elixir'].map(pick), ...STORE_ITEMS.filter((p) => p.offers[0]?.[0] === 'set'),
+])];
 export const lowestPrice = (items: StoreItem[]) => Math.min(...items.flatMap((p) => p.offers.map(([, price]) => price)));
 
-const NICHE_HOUSES = new Set<string | undefined>(NICHE.map((p) => p.brand));
-const NINE = STORE_ITEMS.filter((p) => /^afnan-9/.test(p.slug));
-const ofBrand = (slug: string) => STORE_ITEMS.filter((p) => p.brand === slug && !NINE.includes(p));
+export const NINE = STORE_ITEMS.filter((p) => /^afnan-9/.test(p.slug));
+export const ofBrand = (slug: string) => STORE_ITEMS.filter((p) => p.brand === slug);
 
-export interface Family { id: string; title: string; brand?: string; items: StoreItem[] }
-
-/** One list for each company. Houses with a single perfume share a list, and the niche houses have theirs above. */
-export function families(locale: Locale): Family[] {
-  const say = { ar: 0, fr: 1, en: 2 }[locale];
-  const houses = BRANDS.filter((b) => !NICHE_HOUSES.has(b.slug)).map((b) => ({ ...b, items: ofBrand(b.slug) }));
-  const own = houses.filter((h) => h.items.length > 1)
-    .map((h) => ({ id: h.slug, brand: h.slug, title: h.slug === 'afnan' ? ['عطور أفنان الأخرى', 'Le reste d’Afnan', 'More from Afnan'][say] : [`عطور ${h.ar}`, h.name, h.name][say], items: h.items }));
-  const single = houses.filter((h) => h.items.length === 1);
-  const arab = new Set<string>(['rayhaan', 'alhambra', 'arabiyat', 'rue-broca', 'khadlaj', 'riiffs', 'rave', 'street-origins']);
-  return [
-    { id: 'nine', brand: 'afnan', title: ['مجموعة \u20669 PM\u2069 كاملة', 'Toute la collection 9 PM', 'The full 9 PM collection'][say], items: NINE },
-    ...own,
-    { id: 'world', title: ['شركات عالمية أخرى', 'Autres maisons internationales', 'More international houses'][say], items: single.filter((h) => !arab.has(h.slug)).flatMap((h) => h.items) },
-    { id: 'arab', title: ['شركات عربية أخرى', 'Autres maisons orientales', 'More Arabian houses'][say], items: single.filter((h) => arab.has(h.slug)).flatMap((h) => h.items) },
-  ];
+/** One perfume from each company in turn, so the same company never fills a list. */
+function mixed(items: StoreItem[]): StoreItem[] {
+  const byBrand = BRANDS.map((b) => items.filter((p) => p.brand === b.slug));
+  return Array.from({ length: Math.max(...byBrand.map((l) => l.length)) }, (_, i) => byBrand.flatMap((l) => l[i] ?? [])).flat();
 }
-/** Where a company's perfumes are on the home page. */
-export const familyOf = (brand: string, list: Family[]) =>
-  (NICHE_HOUSES.has(brand) ? 'niche' : (list.find((f) => f.id === brand) ?? list.find((f) => f.items.some((p) => p.brand === brand)))!.id);
+export const EVERYTHING = mixed(STORE_ITEMS);
+export const DESIGNER = EVERYTHING.filter((p) => kindOf(p.brand!) === 'designer').slice(0, 16);
+export const ARAB = EVERYTHING.filter((p) => kindOf(p.brand!) === 'arab').slice(0, 16);
+/** The cover perfume of every company. */
+export const COLLECTION = BRANDS.map((b) => pick(b.cover));
 export const findItem = (id: number) => STORE_ITEMS.find((p) => p.id === id);
 export const findItemBySlug = (slug: string) => STORE_ITEMS.find((p) => p.slug === slug);
 export type SaleItem = StoreItem & Product;

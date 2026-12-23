@@ -236,19 +236,63 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-shelf .st-card { scroll-snap-align: start; }
 @media (min-width: 1240px) { .st-shelf > div { gap: 24px; } }
 
-/* Companies: lit doorways. On a phone they stand in three rows that slide sideways. */
-.st-doors-section { scroll-margin-top: 20px; }
-.st-doors { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: 28vw; gap: 18px 12px; margin-top: 24px !important; padding: 0 20px !important; overflow-x: auto; scrollbar-width: none; }
+/* Companies: a lit doorway for each, with its own logo inside */
+.st-mark { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.st-mark-light .st-mark, .st-night .st-doors .st-mark { filter: brightness(0) invert(0.95) sepia(0.18); }
+.st-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; margin-top: 24px !important; padding: 0 20px !important; }
 .st-doors a { display: block; width: 100%; text-align: center; }
-.st-doors i { display: grid; place-items: center; aspect-ratio: 6 / 5; padding: 12%; border-radius: 14px; background: var(--tile); font-style: normal; transition: background-color 300ms; }
-.st-doors i img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.st-doors i span { font-weight: 500; font-size: clamp(14px, 4vw, 18px); line-height: 1.2; }
+.st-doors i { display: grid; place-items: center; aspect-ratio: 1; padding: 24% 16% 14%; border-radius: 999px 999px 14px 14px; background: var(--tile); transition: background-color 300ms; }
 .st-doors strong { display: block; margin-top: 8px; font-weight: 500; font-size: 15px; line-height: 1.4; }
 .st-doors small { color: var(--soft); font-size: 13px; }
+.st-night .st-doors i { background: radial-gradient(circle at 50% 100%, #3a2a20, transparent 75%) #1b1512; }
 @media (hover: hover) { .st-doors a:hover i { background-color: var(--deep); } }
-@media (min-width: 900px) { .st-doors { width: min(1240px, 100% - 40px); margin-inline: auto !important; padding: 0 !important; grid-template-rows: none; grid-auto-flow: row; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 30px 16px; overflow: visible; } }
+@media (max-width: 899px) { .st-doors-rail { grid-template: repeat(3, auto) / none; grid-auto-flow: column; grid-auto-columns: 28vw; overflow-x: auto; scrollbar-width: none; } .st-houses-more .st-doors-rail { grid-template-rows: auto; } }
+@media (min-width: 900px) { .st-doors { width: min(1240px, 100% - 40px); margin-inline: auto !important; padding: 0 !important; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 34px 20px; } }
+.st-houses-head { padding-block: clamp(26px, 4vw, 56px) clamp(24px, 3vw, 44px); }
+.st-houses-head h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.25; }
+.st-houses { padding-block: clamp(48px, 6vw, 84px); scroll-margin-top: 60px; }
+.st-houses-more { background: var(--deep); --tile: #fdf1ea; }
 
-/* Offers, then one shelf for each company */
+/* A company's own page: its logo over its bottles, standing at the edge of the dark */
+.st-maison { background: radial-gradient(90% 60% at 50% 100%, #6b4a37, #2c2019 45%, transparent 80%) var(--ink); color: var(--paper); --soft: #cbb9ac; text-align: center; overflow: hidden; }
+.st-maison .st-crumbs { color: var(--soft); text-align: start; }
+.st-maison .st-crumbs a:hover { color: var(--paper); }
+.st-maison :focus-visible { outline-color: var(--paper); }
+.st-maison-text { display: grid; justify-items: center; padding-top: clamp(10px, 2vw, 26px); }
+.st-maison .st-mark-light { width: min(250px, 62vw); height: clamp(84px, 11vw, 130px); }
+.st-maison h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.4; margin-top: 12px; }
+.st-maison-text > p { max-width: 56ch; text-wrap: pretty; }
+.st-maison-text > .st-maison-place { color: var(--soft); margin-bottom: 12px; }
+.st-maison-place span, .st-maison-count span { border-inline-start: 1px solid #6a574c; margin-inline-start: 14px; padding-inline-start: 14px; }
+.st-maison-text > .st-maison-count { margin-top: 14px; font-weight: 500; }
+.st-maison-row { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 2.4vw, 34px); width: min(1000px, 100%); margin: clamp(26px, 4vw, 48px) auto 0; padding-inline: 14px; }
+.st-maison-row span { flex: 0 1 auto; min-width: 0; }
+.st-maison-row .st-bottle { max-width: 100%; height: clamp(120px, 20vw, 250px); object-fit: contain; object-position: bottom; }
+.st-maison-row [data-cover] .st-bottle { height: clamp(176px, 27vw, 340px); }
+@media (max-width: 899px) { .st-maison-row[data-n='5'] > :is(:first-child, :last-child) { display: none; } }
+.st-maison-list + .st-maison-list { padding-top: 0; }
+
+/* The company, on a perfume's page */
+.st-house { display: grid; gap: 22px; align-items: center; padding: 22px; border-radius: 24px; background: var(--deep); margin-top: clamp(40px, 6vw, 80px); }
+.st-house-mark { display: grid; place-items: center; height: 170px; padding: 34px 40px 24px; border-radius: 85px 85px 16px 16px; background: var(--paper); }
+.st-house h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.4; }
+.st-house-text { max-width: 62ch; }
+.st-house-facts { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-block: 16px 20px !important; }
+.st-house-facts dt { color: var(--soft); font-size: 14px; line-height: 1.5; }
+.st-house-facts dd { font-weight: 500; }
+@media (min-width: 900px) { .st-house { grid-template-columns: 300px 1fr; gap: 48px; padding: 36px 40px; } .st-house-mark { height: 260px; border-radius: 130px 130px 18px 18px; padding: 60px 44px 40px; } }
+.st-buy-brand { display: inline-block; width: 120px; height: 54px; }
+.st-buy-brand .st-mark { object-position: left center; }
+[dir='rtl'] .st-buy-brand .st-mark { object-position: right center; }
+
+/* Under each perfume: the 100 ml price and the 10 ml price */
+.st-card-prices { margin-top: auto !important; padding-top: 6px !important; }
+.st-card-prices li { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; white-space: nowrap; }
+.st-card-prices small { color: var(--soft); font-size: 14px; }
+.st-card .st-card-prices .st-price { font-size: clamp(16px, 4.4vw, 19px); margin: 0; padding: 0; }
+.st-card-prices li + li .st-price { font-weight: 400; }
+
+/* Shelves */
 .st-offers { background: var(--deep); --tile: #fdf1ea; --line: #d9bfaf; }
 .st-shelf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 20px; }
 .st-shelf-head > div:last-child { display: flex; align-items: center; gap: 8px; }
@@ -265,10 +309,8 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 }
 .st-shelf { --col: min(64vw, 270px); }
 .st-shelf[data-waiting] { height: calc(var(--col) * 1.2 + 200px); }
-@media (max-width: 899px) { .st-families .st-shelf { --col: 43vw; margin-top: 20px; } .st-families .st-shelf > div { gap: 12px; } }
+@media (max-width: 899px) { .st-shelf { --col: 44vw; } .st-shelf > div { gap: 12px; } }
 @media (min-width: 1240px) { .st-shelf { --col: 229px; } .st-shelf[data-waiting] { height: 483px; } }
-.st-families > section { padding-block: clamp(44px, 5vw, 76px); scroll-margin-top: 56px; }
-.st-families .st-h2 { font-size: clamp(28px, 3.4vw, 42px); }
 :is(.st-price, .st-buy-price) s { font-size: 0.76em; font-weight: 400; color: var(--soft); margin-inline-end: 6px; text-decoration-thickness: 1.5px; }
 
 /* How to pay: each step shows the screen the shopper will meet */
@@ -354,14 +396,14 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-arches { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; margin-inline: -20px !important; padding: 4px 20px 14px !important; }
 .st-arches label { position: relative; flex: none; width: 80px; text-align: center; cursor: pointer; }
 .st-arches input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.st-arches i { display: grid; place-items: end center; height: 92px; padding: 14px 10px 8px; border-radius: 40px 40px 10px 10px; background: var(--tile); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 200ms, background-color 200ms; }
-.st-arches .st-bottle { max-width: 100%; height: 66px; object-fit: contain; }
+.st-arches i { display: grid; place-items: center; height: 92px; padding: 18px 10px 8px; border-radius: 40px 40px 10px 10px; background: var(--tile); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 200ms, background-color 200ms; }
+.st-arches .st-mark { height: 44px; align-self: center; }
 .st-arches i > svg { width: 48px; align-self: center; }
 .st-arches span { display: block; margin-top: 7px; font-size: 14px; line-height: 1.35; color: var(--soft); }
 .st-arches input:checked + i { box-shadow: inset 0 0 0 2.5px var(--ink); background: var(--deep); }
 .st-arches input:checked ~ span { color: var(--ink); font-weight: 500; }
 .st-arches input:focus-visible + i { outline: 2px solid var(--ink); outline-offset: 3px; }
-@media (min-width: 900px) { .st-arches { gap: 18px; } .st-arches label { width: 104px; } .st-arches i { height: 122px; border-radius: 52px 52px 12px 12px; } .st-arches .st-bottle { height: 92px; } }
+@media (min-width: 900px) { .st-arches { gap: 18px; } .st-arches label { width: 104px; } .st-arches i { height: 122px; border-radius: 52px 52px 12px 12px; } .st-arches .st-mark { height: 58px; } }
 .st-more summary { cursor: pointer; width: max-content; padding: 14px 0 4px; font-weight: 500; }
 .st-more-panel { display: grid; gap: 24px; padding-bottom: 14px; }
 .st-more-side { display: grid; gap: 10px; align-content: start; }

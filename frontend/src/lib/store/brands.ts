@@ -1,3 +1,4 @@
+import { fileOf } from './files';
 import type { CategorySlug, FragranceNotes, Hue, Product } from '@/lib/data';
 
 export const BRANDS = [
@@ -61,6 +62,7 @@ const PRICES: Record<string, Offer[]> = {
   'afnan-9-collection': [['set', 28000]],
   'afnan-summer-collection': [['set', 28000]],
   'rayhaan-elixir': [['full', 28500], ['10ml', 4000], ['5ml', 2500]],
+  'rayhaan-vantage': [['100ml', 28500], ['10ml', 4000], ['5ml', 2500]],
   'fa-liquid-brun': [['full', 26000], ['10ml', 4000], ['5ml', 2500]],
   'fa-vulcan-feu': [['full', 26000], ['10ml', 4000], ['5ml', 2500]],
   'fa-ravine-ginger': [['100ml', 30000], ['10ml', 4000], ['5ml', 2500]],
@@ -77,7 +79,7 @@ const PRICES: Record<string, Offer[]> = {
   'lattafa-dynasty': [['100ml', 20000], ['10ml', 4000], ['5ml', 2500]],
   'glacier-bella': [['full', 20000], ['10ml', 4000], ['5ml', 2500]],
   'arabiyat-marwa': [['100ml', 28000], ['10ml', 4000], ['5ml', 2500]],
-  'armaf-cdn-intense-man': [['200ml', 35000], ['100ml', 20000], ['10ml', 3500], ['5ml', 2000]],
+  'armaf-cdn-intense-man': [['100ml', 20000], ['200ml', 35000], ['10ml', 3500], ['5ml', 2000]],
   'armaf-cdn-urban-elixir': [['full', 22000], ['10ml', 4000], ['5ml', 2500]],
   'armaf-odyssey-homme': [['full', 18000], ['10ml', 3000], ['5ml', 2000]],
   'armaf-odyssey-mega': [['full', 22000], ['10ml', 3500], ['5ml', 2500]],
@@ -114,7 +116,7 @@ const PRICES: Record<string, Offer[]> = {
   'versace-eros-edp': [['100ml', 40000], ['10ml', 4500], ['5ml', 3000]],
   'dg-light-blue-pour-homme': [['200ml', 50000], ['75ml', 25000], ['10ml', 4500], ['5ml', 2500]],
   'dg-light-blue-set': [['set', 60000]],
-  'dg-the-one-men': [['150ml', 45000], ['100ml', 40000], ['10ml', 5000], ['5ml', 3000]],
+  'dg-the-one-men': [['100ml', 40000], ['150ml', 50000], ['10ml', 5000], ['5ml', 3000]],
   'givenchy-gentleman-reserve-privee': [['full', 48000], ['10ml', 5500], ['5ml', 3000]],
   'givenchy-gentleman-boisee': [['full', 45000], ['10ml', 5500], ['5ml', 3000]],
   'givenchy-gentleman-intense': [['full', 42000], ['10ml', 4500], ['5ml', 3000]],
@@ -251,7 +253,7 @@ const ROWS: (Row | null)[] = [
   ['versace-eros-edp', 'versace', 'Eros Eau de Parfum', 'إيروس أو دو بارفان', 'men', 'Boisé Aromatique', EDP, 'water', 'Citron, Mandarine, Menthe, Pomme', 'Géranium, Sauge, Ambre', 'Cèdre, Vétiver, Patchouli, Santal, Vanille'],
   ['dg-light-blue-pour-homme', 'dolce-gabbana', 'Light Blue Pour Homme', 'لايت بلو للرجال', 'men', 'Hespéridé Aromatique', EDT, 'water', 'Bergamote, Mandarine, Pamplemousse, Genièvre', 'Romarin, Poivre de Sichuan, Bois de Rose', 'Encens, Mousse de Chêne, Musc'],
   ['dg-light-blue-set', 'dolce-gabbana', 'Light Blue Gift Set', 'طقم هدية لايت بلو', 'men', 'Coffret', EDT, 'water', 'Bergamote, Mandarine, Pamplemousse, Genièvre', 'Romarin, Poivre de Sichuan, Bois de Rose', 'Encens, Mousse de Chêne, Musc'],
-  ['dg-the-one-men', 'dolce-gabbana', 'The One for Men', 'ذا ون للرجال', 'men', 'Oriental Épicé', EDT, 'amber', 'Pamplemousse, Coriandre, Basilic', 'Cardamome, Gingembre, Néroli', 'Cèdre, Ambre, Tabac'],
+  ['dg-the-one-men', 'dolce-gabbana', 'The One for Men Eau de Parfum', 'ذا وان أو دو بارفان', 'men', 'Oriental Épicé', EDP, 'amber', 'Pamplemousse, Coriandre, Basilic', 'Cardamome, Gingembre, Fleur d’Oranger', 'Ambre, Cèdre, Tabac'],
   ['givenchy-gentleman-reserve-privee', 'givenchy', 'Gentleman Réserve Privée', 'جنتلمان ريزيرف بريفيه', 'men', 'Boisé Ambré', EDP, 'amber', 'Bergamote, Whisky', 'Châtaigne, Iris, Benjoin', 'Cèdre, Vétiver'],
   ['givenchy-gentleman-boisee', 'givenchy', 'Gentleman Boisée', 'جنتلمان بوازيه', 'men', 'Boisé Épicé', EDP, 'noir', 'Poivre Noir, Coriandre, Géranium', 'Iris, Cèdre, Cacao', 'Santal, Notes Boisées, Patchouli'],
   ['givenchy-gentleman-intense', 'givenchy', 'Gentleman Eau de Toilette Intense', 'جنتلمان أو دو تواليت إنتنس', 'men', 'Boisé Aromatique', EDT, 'midnight', 'Bergamote, Cardamome, Basilic', 'Cyprès, Iris', 'Cèdre, Coumarine'],
@@ -268,6 +270,7 @@ const ROWS: (Row | null)[] = [
   ['jaguar-classic-black', 'jaguar', 'Classic Black', 'كلاسيك بلاك', 'men', 'Boisé Épicé', EDT, 'noir', 'Pomme, Mandarine, Orange Amère', 'Cardamome, Muscade, Thé', 'Santal, Cèdre, Musc, Vétiver'],
   // New perfumes go at the end: a perfume's id is its place in this list, and saved carts remember it.
   ['lattafa-maahir', 'lattafa', 'Maahir', 'ماهر', 'unisex', 'Floral Fruité', EDP, 'amber', 'Fruits Rouges, Pêche, Bergamote', 'Jasmin, Pivoine', 'Santal, Vanille, Musc'],
+  ['rayhaan-vantage', 'rayhaan', 'Rayhaan Vantage', 'ريحان فانتج', 'unisex', 'Boisé Épicé', EDP, 'amber', 'Cardamome, Genièvre, Bergamote', 'Encens, Myrrhe', 'Cèdre, Patchouli, Vanille'],
 ];
 
 const split = (s: string) => (s ? s.split(', ') : []);
@@ -281,7 +284,7 @@ export const BRAND_PERFUMES: StoreItem[] = ROWS.flatMap((row, i) => {
   const notes: FragranceNotes = { top: split(top), heart: split(heart), base: split(base) };
   const offers = PRICES[slug] ?? [];
   return [{
-    id: 101 + i, slug, sku: `BR-${String(101 + i)}`, brand, image: `/cut/${slug}.webp`, categorySlug,
+    id: 101 + i, slug, sku: `BR-${String(101 + i)}`, brand, image: `/cut/${fileOf(slug)}.webp`, categorySlug,
     nameFr: name, nameAr, nameEn: name, tagline: '', description: '', family, concentration, size: offers[0]?.[0] ?? '',
     longevity: '', sillage: '', seasons: [], occasions: [], notes, hue, accent: '',
     price: offers[0]?.[1] ?? null, stock: offers.length ? STOCK : null, offers,

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { bottleOf } from '@/lib/store/bottles';
-import { NICHE, PICKS, brandOf, isOnSale, term, whatsappOrder } from '@/lib/store/content';
+import { brandOf, findItemBySlug, isOnSale, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { Bottle } from './Bottle';
@@ -15,9 +15,11 @@ import { CAP_OFF, OpenBottle, type OpenBottleHandle } from './OpenBottle';
 import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
-/** A chosen perfume between the niche ones, while there are any left. */
-const FIRST = PICKS.filter((p) => !NICHE.includes(p)).slice(0, 5);
-const RING = NICHE.flatMap((p, i) => (FIRST[i] ? [FIRST[i], p] : [p]));
+/** Creed opens in the middle, with the next one to its right and the last one, Naxos, to its left. */
+const RING = [
+  'creed-green-irish-tweed', 'goldfield-ingenious-ginger', 'ysl-myslf-le-parfum', 'sospiro-vibrato', 'jpg-le-male-elixir', 'nishane-hacivat',
+  'afnan-turathi-blue', 'xerjoff-erba-pura', 'afnan-supremacy-collectors', 'kosmala-no4-apres-lamour', 'afnan-lynked-freedom', 'xerjoff-naxos',
+].map((slug) => findItemBySlug(slug)!);
 const N = RING.length;
 /** How long an opened perfume stays before the next one comes, in milliseconds. */
 const STAY = 3600;

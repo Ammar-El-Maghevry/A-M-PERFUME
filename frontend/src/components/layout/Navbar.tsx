@@ -59,7 +59,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
           </div>
           <nav className="st-nav-links" aria-label={c.menu}>
             <Link href={`${home}/catalog`}>{dict.nav.catalog}</Link>
-            <Link href={`${home}#brands`}>{c.brands}</Link>
+            <Link href={`/${locale}/brands`}>{c.brands}</Link>
             <Link href={`${home}/catalog?category=women`}>{c.women}</Link>
             <Link href={`${home}/catalog?category=men`}>{c.men}</Link>
           </nav>
@@ -85,7 +85,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
           </header>
           <nav className="st-drawer-scroll st-menu">
             <Link href={`${home}/catalog`} onClick={closeMenu}>{dict.nav.catalog}</Link>
-            <Link href={`${home}#brands`} onClick={closeMenu}>{c.brands}</Link>
+            <Link href={`/${locale}/brands`} onClick={closeMenu}>{c.brands}</Link>
             {STORE_CATEGORIES.map((cat) => (
               <Link key={cat.id} href={`${home}/catalog?category=${cat.slug}`} onClick={closeMenu}>{categoryName(cat, locale)}</Link>
             ))}

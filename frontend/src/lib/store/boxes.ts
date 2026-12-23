@@ -1,3 +1,5 @@
+import { fileOf } from './files';
+
 /** Photo of each perfume with its own box, `/box/<slug>.webp`: width and height. A perfume without one here has no photo of its real box yet. */
 const BOX: Record<string, readonly [number, number]> = {
   'afnan-9am-dive': [696, 860],
@@ -32,7 +34,9 @@ const BOX: Record<string, readonly [number, number]> = {
   'creed-green-irish-tweed': [634, 650],
   'davidoff-cool-water': [713, 860],
   'dg-light-blue-pour-homme': [852, 860],
-  'dg-the-one-men': [600, 502],
+  'dg-the-one-men': [860, 703],
+  'hersh-55': [835, 860],
+  'rayhaan-vantage': [860, 723],
   'fa-liquid-brun': [719, 732],
   'fa-ravine-ginger': [821, 860],
   'fa-vulcan-feu': [802, 860],
@@ -100,7 +104,7 @@ const TURN: Record<string, string> = {
 
 export function boxOf(slug: string) {
   const size = BOX[slug];
-  return size ? { src: `/box/${slug}.webp`, width: size[0], height: size[1] } : null;
+  return size ? { src: `/box/${fileOf(slug)}.webp`, width: size[0], height: size[1] } : null;
 }
 
 export function turnOf(slug: string) {

@@ -8,8 +8,8 @@ import { BRANDS } from '@/lib/store/brands';
 import { STORE_CATEGORIES, STORE_ITEMS, matchesSearch, term } from '@/lib/store/content';
 import { getCopy, perfumeCount } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
-import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
+import { BrandMark } from '@/components/store/BrandMark';
 import { SearchIcon } from '@/components/store/Icons';
 import { StoreCard } from '@/components/store/StoreCard';
 
@@ -91,10 +91,10 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
         <div className="st-wrap">
           <fieldset className="st-arches">
             <legend className="st-sr">{c.brand}</legend>
-            {[{ slug: 'all', label: c.allBrands, cover: '' }, ...BRANDS.map((b) => ({ slug: b.slug as string, label: locale === 'ar' ? b.ar : b.name, cover: b.cover }))].map((b) => (
+            {[{ slug: 'all', label: c.allBrands, mark: false }, ...BRANDS.map((b) => ({ slug: b.slug as string, label: locale === 'ar' ? b.ar : b.name, mark: true }))].map((b) => (
               <label key={b.slug}>
                 <input type="radio" name="brand" checked={brand === b.slug} onChange={() => setBrand(b.slug)} />
-                <i>{b.cover ? <Bottle slug={b.cover} sizes="64px" /> : <LogoMark />}</i>
+                <i>{b.mark ? <BrandMark slug={b.slug} /> : <LogoMark />}</i>
                 <span>{b.label}</span>
               </label>
             ))}
