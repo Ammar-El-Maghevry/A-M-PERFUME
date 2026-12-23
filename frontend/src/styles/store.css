@@ -263,7 +263,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-maison h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.4; margin-top: 12px; }
 .st-maison-text > p { max-width: 56ch; text-wrap: pretty; }
 .st-maison-text > .st-maison-place { color: var(--soft); margin-bottom: 12px; }
-.st-maison-place span, .st-maison-count span { border-inline-start: 1px solid #6a574c; margin-inline-start: 14px; padding-inline-start: 14px; }
+.st-maison-place span, .st-maison-count span { display: inline-block; border-inline-start: 1px solid #6a574c; margin-inline-start: 14px; padding-inline-start: 14px; }
 .st-maison-text > .st-maison-count { margin-top: 14px; font-weight: 500; }
 .st-maison-row { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 2.4vw, 34px); width: min(1000px, 100%); margin: clamp(26px, 4vw, 48px) auto 0; padding-inline: 14px; }
 .st-maison-row span { flex: 0 1 auto; min-width: 0; }
