@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation';
+import { CATEGORIES } from '@/lib/data';
+import { BRANDS } from '@/lib/store/brands';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
 import { Navbar } from '@/components/layout/Navbar';
@@ -7,7 +9,7 @@ import { CatalogView } from './CatalogView';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; brand?: string; search?: string }>;
 }
 
 export default async function CatalogPage({ params, searchParams }: PageProps) {
@@ -19,8 +21,15 @@ export default async function CatalogPage({ params, searchParams }: PageProps) {
   return (
     <>
       <Navbar locale={locale} dict={dict} />
-      <main className="page">
-        <CatalogView locale={locale} dict={dict} initialCategory={sp.category ?? 'all'} />
+      <main className="st">
+        <CatalogView
+          key={`${sp.category}-${sp.brand}-${sp.search}`}
+          locale={locale}
+          dict={dict}
+          initialCategory={CATEGORIES.some((c) => c.slug === sp.category) ? sp.category! : 'all'}
+          initialBrand={sp.brand === 'house' || BRANDS.some((b) => b.slug === sp.brand) ? sp.brand! : 'all'}
+          focusSearch={Boolean(sp.search)}
+        />
       </main>
       <Footer locale={locale} dict={dict} />
     </>

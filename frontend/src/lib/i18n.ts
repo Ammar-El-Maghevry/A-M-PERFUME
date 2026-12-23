@@ -12,7 +12,7 @@ export function dir(locale: Locale): 'ltr' | 'rtl' {
   return locale === 'ar' ? 'rtl' : 'ltr';
 }
 
-export function productName(p: Product, lang: Locale): string {
+export function productName(p: Pick<Product, 'nameFr' | 'nameAr' | 'nameEn'>, lang: Locale): string {
   return lang === 'ar' ? p.nameAr : lang === 'en' ? p.nameEn : p.nameFr;
 }
 

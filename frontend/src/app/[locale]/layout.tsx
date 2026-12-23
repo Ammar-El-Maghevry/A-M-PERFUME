@@ -1,14 +1,22 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
+import { IBM_Plex_Sans_Arabic, Reem_Kufi } from 'next/font/google';
+import { LegacyFonts } from '@/components/layout/LegacyFonts';
 import '@/styles/globals.css';
+import '@/styles/store.css';
 import { isLocale, locales, dir, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
+
+const display = Reem_Kufi({ subsets: ['arabic', 'latin'], variable: '--st-display', display: 'swap' });
+const body = IBM_Plex_Sans_Arabic({
+  subsets: ['arabic', 'latin'], weight: ['400', '500'], variable: '--st-body', display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'A&M Perfume — Maison de Parfum',
   description:
-    "Maison de parfum indépendante à Nouakchott. Douze fragrances rares, composées entre l'Atlantique et l'Adrar.",
+    "Maison de parfum indépendante à Nouakchott. Parfums A&M et grandes marques.",
 };
 
 export function generateStaticParams() {
@@ -27,15 +35,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const d = getDict(locale);
 
   return (
-    <html lang={locale} dir={dir(locale)}>
+    <html lang={locale} dir={dir(locale)} className={`${display.variable} ${body.variable}`}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Tajawal:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
+        <LegacyFonts />
       </head>
       <body dir={d.dir}>{children}</body>
     </html>

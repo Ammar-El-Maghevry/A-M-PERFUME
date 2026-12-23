@@ -1,3 +1,5 @@
+import { PRICED_BRAND_PERFUMES, type BrandSlug } from './store/brands';
+
 export type CategorySlug = 'women' | 'men' | 'unisex' | 'oriental' | 'limited';
 
 export interface Category {
@@ -41,6 +43,9 @@ export interface Product {
   hue: Hue;
   accent: string;
   limited?: boolean;
+  brand?: BrandSlug;
+  /** Real photo. Without one, the storefront uses the rendered bottle. */
+  image?: string;
 }
 
 export const CATEGORIES: Category[] = [
@@ -56,7 +61,7 @@ export const FAMILIES = [
   'Épicé', 'Gourmand', 'Aquatique', 'Musqué', 'Aromatique',
 ];
 
-export const PRODUCTS: Product[] = [
+export const HOUSE_PRODUCTS: Product[] = [
   {
     id: 1, slug: 'nuit-datlas', sku: 'AMP-001', categorySlug: 'men',
     nameFr: "Nuit d'Atlas", nameAr: 'ليل الأطلس', nameEn: 'Atlas Night',
@@ -202,6 +207,8 @@ export const PRODUCTS: Product[] = [
     hue: 'vanilla', accent: '#a78f64',
   },
 ];
+
+export const PRODUCTS: Product[] = [...HOUSE_PRODUCTS, ...PRICED_BRAND_PERFUMES];
 
 export const HUE_BG: Record<Hue, string> = {
   midnight: 'linear-gradient(180deg, #1f1c1a 0%, #2d2925 100%)',

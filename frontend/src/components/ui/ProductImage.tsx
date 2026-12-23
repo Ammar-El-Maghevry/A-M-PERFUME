@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { HUE_BG, HUE_BOTTLE, type Product } from '@/lib/data';
 import { BottleSVG } from './BottleSVG';
 
@@ -8,6 +9,13 @@ interface ProductImageProps {
 }
 
 export function ProductImage({ product, ratio = '4/5', size = 'md' }: ProductImageProps) {
+  if (product.image) {
+    return (
+      <div style={{ aspectRatio: ratio, position: 'relative', overflow: 'hidden' }}>
+        <Image src={product.image} alt="" fill sizes="200px" style={{ objectFit: 'cover' }} />
+      </div>
+    );
+  }
   const bg = HUE_BG[product.hue];
   return (
     <div style={{ aspectRatio: ratio, background: bg, position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
