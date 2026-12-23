@@ -70,7 +70,7 @@ const TERMS: Record<string, Pair> = {
   'Caramel Salé': ['كراميل مملح', 'Salted caramel'], 'Cerise Noire': ['كرز أسود', 'Black cherry'], 'Châtaigne': ['كستناء', 'Chestnut'], 'Clou de Girofle': ['قرنفل', 'Clove'],
   'Coffret': ['مجموعة', 'Gift set'], 'Coriandre': ['كزبرة', 'Coriander'], 'Cumin': ['كمون', 'Cumin'], 'Dattes': ['تمر', 'Dates'],
   'Davana': ['دافانا', 'Davana'], 'Feuille de Violette': ['ورق البنفسج', 'Violet leaf'], 'Fleur de Tilleul': ['زهر الزيزفون', 'Linden blossom'], 'Fleurs': ['زهور', 'Flowers'],
-  'Floral Boisé': ['زهري خشبي', 'Woody floral'], 'Floral Gourmand': ['زهري حلو', 'Sweet floral'], 'Fruits': ['فواكه', 'Fruits'], 'Fruits Confits': ['فواكه مسكّرة', 'Candied fruits'],
+  'Floral Boisé': ['زهري خشبي', 'Woody floral'], 'Floral Gourmand': ['زهري حلو', 'Sweet floral'], 'Fruits': ['فواكه', 'Fruits'], 'Fruits Rouges': ['فواكه حمراء', 'Red berries'], 'Fruits Confits': ['فواكه مسكّرة', 'Candied fruits'],
   'Fruits Tropicaux': ['فواكه استوائية', 'Tropical fruits'], 'Genêt': ['رتم', 'Broom'], 'Géranium': ['إبرة الراعي', 'Geranium'], 'Hespéridé Épicé': ['حمضي متبّل', 'Spicy citrus'],
   'Hibiscus': ['كركديه', 'Hibiscus'], 'Héliotrope': ['هيليوتروب', 'Heliotrope'], 'Litchi': ['ليتشي', 'Lychee'], 'Mirabelle': ['برقوق ميرابيل', 'Mirabelle plum'],
   'Notes Aquatiques': ['نوتات مائية', 'Aquatic notes'], 'Notes Poudrées': ['نوتات بودرية', 'Powdery notes'], 'Orchidée': ['أوركيد', 'Orchid'], 'Papaye': ['بابايا', 'Papaya'],
@@ -106,10 +106,53 @@ export function productText(p: StoreItem, locale: Locale): { tagline: string; de
 
 export const brandOf = (p: StoreItem) => BRANDS.find((b) => b.slug === p.brand);
 
+const pick = (slug: string) => BRAND_PERFUMES.find((p) => p.slug === slug)!;
+
 /** Everything the shop shows. The house's first perfumes stay in data.ts only for the admin's sample orders. */
 export const STORE_ITEMS: StoreItem[] = BRAND_PERFUMES;
 /** Only categories with something in them. */
 export const STORE_CATEGORIES = CATEGORIES.filter((k) => STORE_ITEMS.some((p) => p.categorySlug === k.slug));
+/** The niche houses' perfumes, and the other perfumes the owner wants first. They open the home page. */
+export const NICHE = ['xerjoff-naxos', 'creed-green-irish-tweed', 'sospiro-vibrato', 'xerjoff-erba-pura', 'nishane-hacivat', 'goldfield-ingenious-ginger', 'kosmala-no4-apres-lamour'].map(pick);
+export const PICKS = ['jpg-le-male-elixir', 'afnan-turathi-blue', 'afnan-supremacy-collectors', 'afnan-lynked-freedom'].map(pick);
+/** The owner's own list of what sells most. */
+export const BEST = [
+  'sospiro-vibrato', 'hawas-ice', 'afnan-supremacy-collectors', 'afnan-lynked-freedom', 'afnan-9pm-rebel', 'lattafa-musamam-black-intense',
+  'ysl-y-edp', 'armani-stronger-with-you-intensely', 'armani-stronger-with-you-parfum', 'afnan-rare-reef', 'dg-light-blue-pour-homme',
+].map(pick);
+/** The most luxurious ones, chosen by the owner, with Creed first. */
+export const LUXURY = [
+  'creed-green-irish-tweed', 'sospiro-vibrato', 'nishane-hacivat', 'kosmala-no4-apres-lamour', 'ysl-myslf-le-parfum', 'armani-stronger-with-you-parfum',
+].map(pick);
+
+/** Prices that came down, then the gift boxes. */
+export const OFFERS = [...STORE_ITEMS.filter((p) => p.offers.some(([, , was]) => was)), ...STORE_ITEMS.filter((p) => p.offers[0]?.[0] === 'set')];
+export const lowestPrice = (items: StoreItem[]) => Math.min(...items.flatMap((p) => p.offers.map(([, price]) => price)));
+
+const NICHE_HOUSES = new Set<string | undefined>(NICHE.map((p) => p.brand));
+const NINE = STORE_ITEMS.filter((p) => /^afnan-9/.test(p.slug));
+const ofBrand = (slug: string) => STORE_ITEMS.filter((p) => p.brand === slug && !NINE.includes(p));
+
+export interface Family { id: string; title: string; brand?: string; items: StoreItem[] }
+
+/** One list for each company. Houses with a single perfume share a list, and the niche houses have theirs above. */
+export function families(locale: Locale): Family[] {
+  const say = { ar: 0, fr: 1, en: 2 }[locale];
+  const houses = BRANDS.filter((b) => !NICHE_HOUSES.has(b.slug)).map((b) => ({ ...b, items: ofBrand(b.slug) }));
+  const own = houses.filter((h) => h.items.length > 1)
+    .map((h) => ({ id: h.slug, brand: h.slug, title: h.slug === 'afnan' ? ['عطور أفنان الأخرى', 'Le reste d’Afnan', 'More from Afnan'][say] : [`عطور ${h.ar}`, h.name, h.name][say], items: h.items }));
+  const single = houses.filter((h) => h.items.length === 1);
+  const arab = new Set<string>(['rayhaan', 'alhambra', 'arabiyat', 'rue-broca', 'khadlaj', 'riiffs', 'rave', 'street-origins']);
+  return [
+    { id: 'nine', brand: 'afnan', title: ['مجموعة \u20669 PM\u2069 كاملة', 'Toute la collection 9 PM', 'The full 9 PM collection'][say], items: NINE },
+    ...own,
+    { id: 'world', title: ['شركات عالمية أخرى', 'Autres maisons internationales', 'More international houses'][say], items: single.filter((h) => !arab.has(h.slug)).flatMap((h) => h.items) },
+    { id: 'arab', title: ['شركات عربية أخرى', 'Autres maisons orientales', 'More Arabian houses'][say], items: single.filter((h) => arab.has(h.slug)).flatMap((h) => h.items) },
+  ];
+}
+/** Where a company's perfumes are on the home page. */
+export const familyOf = (brand: string, list: Family[]) =>
+  (NICHE_HOUSES.has(brand) ? 'niche' : (list.find((f) => f.id === brand) ?? list.find((f) => f.items.some((p) => p.brand === brand)))!.id);
 export const findItem = (id: number) => STORE_ITEMS.find((p) => p.id === id);
 export const findItemBySlug = (slug: string) => STORE_ITEMS.find((p) => p.slug === slug);
 export type SaleItem = StoreItem & Product;

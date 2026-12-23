@@ -8,10 +8,11 @@ import { bottleOf } from '@/lib/store/bottles';
 import type { StoreItem } from '@/lib/store/brands';
 import { brandOf, isOnSale, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
-import { currency, formatPrice } from '@/lib/store/price';
+import { formatPrice } from '@/lib/store/price';
 import { useWishlist } from '@/store/wishlistStore';
 import { Bottle } from './Bottle';
 import { BagIcon, HeartIcon, WhatsAppIcon } from './Icons';
+import { Price } from './Price';
 import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
@@ -44,7 +45,7 @@ export function StoreCard({ product, locale, dict }: StoreCardProps) {
       <p className="st-card-meta">{term(product.family, locale)}</p>
       {isOnSale(product) ? (
         <>
-          <p className="st-price">{formatPrice(product.price, locale)} <span>{currency(locale)}</span></p>
+          <p className="st-price"><Price offer={product.offers[0]} locale={locale} /></p>
           <p className="st-card-meta">{sizeLabel(product.offers[0][0], locale)}{small && `${locale === 'ar' ? '، ' : ', '}${c.sizeFor(sizeLabel(small[0], locale), formatPrice(small[1], locale))}`}</p>
           <div className="st-card-foot">
             <button type="button" className="st-card-buy" disabled={soldOut} aria-label={`${c.buyNow}: ${name}`} onClick={() => buy(product)}>{soldOut ? dict.product.outOfStock : c.buyNow}</button>

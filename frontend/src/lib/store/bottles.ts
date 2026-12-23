@@ -90,6 +90,7 @@ const BOTTLES: Record<string, Row> = {
   'lattafa-jasoor': [307, 828, '#c2af76', 540, 0, 0, 307, 544, 543, 154, 111, 'kosmala-black'],
   'lattafa-khamrah': [498, 807, '#cf8131', 328, 10, 0, 477, 329, 328, 249, 120, 'kosmala-gold'],
   'lattafa-khamrah-qahwa': [522, 860, '#cca534', 360, 9, 0, 505, 364, 363, 261, 125, 'kosmala-gold'],
+  'lattafa-maahir': [306, 860, '#e0b93f', 245, 10, 0, 224, 249, 249, 138, 92, 'kosmala-gold'],
   'lattafa-musamam-black-intense': [273, 620, '#55595e', 275, 0, 0, 273, 402, 277, 136, 93, 'kosmala-black'],
   'lattafa-qaed-al-fursan': [516, 721, '#8c7e65', 194, 162, 0, 197, 211, 211, 258, 129, 'kosmala-gold'],
   'lattafa-yara': [374, 860, '#d7c8c8', 195, 12, 0, 346, 204, 203, 185, 131, 'kosmala-chrome'],
@@ -157,7 +158,7 @@ const JUICE: Record<string, string> = {
   'jpg-le-male-elixir': '#e0b45e', 'jpg-scandal-pour-homme': '#b0b9cd', 'versace-dylan-blue': '#b3c2ee',
   'versace-eros-edp': '#a9d9d8', 'givenchy-gentleman-boisee': '#dbc6b8', 'givenchy-gentleman-intense': '#b6c6e0',
   'montblanc-explorer': '#cfdacb', 'boss-bottled-night': '#c4c6ea', 'ck-defy': '#bfd1ea',
-  'davidoff-cool-water': '#a6d8de',
+  'davidoff-cool-water': '#a6d8de', 'lattafa-maahir': '#ecc64f',
 };
 const CLEAR = '#cbd6db';
 

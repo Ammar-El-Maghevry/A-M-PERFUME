@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { bottleOf } from '@/lib/store/bottles';
-import { brandOf, findItemBySlug, isOnSale, term, whatsappOrder } from '@/lib/store/content';
+import { NICHE, PICKS, brandOf, isOnSale, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { Bottle } from './Bottle';
@@ -15,10 +15,9 @@ import { CAP_OFF, OpenBottle, type OpenBottleHandle } from './OpenBottle';
 import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
-const PICKS = [
-  'hawas-ice', 'xerjoff-naxos', 'afnan-9pm', 'afnan-turathi-blue', 'sospiro-vibrato', 'creed-green-irish-tweed', 'hawas-elixir', 'afnan-9pm-rebel',
-].map((slug) => findItemBySlug(slug)!);
-const N = PICKS.length;
+/** A chosen perfume between the niche ones, while there are any left. */
+const RING = NICHE.flatMap((p, i) => (PICKS[i] ? [PICKS[i], p] : [p]));
+const N = RING.length;
 /** How long an opened perfume stays before the next one comes, in milliseconds. */
 const STAY = 3600;
 
@@ -26,7 +25,8 @@ const STAY = 3600;
 const stepsTo = (i: number, turn: number) => ((((i - turn + N / 2) % N) + N) % N) - N / 2;
 
 function place(steps: number): CSSProperties {
-  const angle = (steps / N) * Math.PI * 2;
+  // An eighth of a turn apart however many there are. Past the back they are out of sight.
+  const angle = (Math.max(-4, Math.min(4, steps)) * Math.PI) / 4;
   const far = Math.abs(steps);
   return {
     '--x': Math.sin(angle).toFixed(4), '--z': (Math.cos(angle) - 1).toFixed(4),
@@ -50,7 +50,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
   const dragged = useRef(false);
 
   const active = ((turn % N) + N) % N;
-  const product = PICKS[active];
+  const product = RING[active];
   const name = productName(product, locale);
   const brand = brandOf(product)!;
 
@@ -130,7 +130,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
         onPointerUp={drop}
         onPointerCancel={() => { dragFrom.current = null; }}
       >
-        {PICKS.map((p, i) => {
+        {RING.map((p, i) => {
           const steps = stepsTo(i, turn);
           const { width, height } = bottleOf(p.slug);
           const isFront = steps === 0;
@@ -176,7 +176,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
           <button type="button" className="st-icon" aria-label={auto ? c.pause : c.play} onClick={() => play(!auto)}>{auto ? <PauseIcon /> : <PlayIcon />}</button>
         </p>
         <ul>
-          {PICKS.map((p, i) => (
+          {RING.map((p, i) => (
             <li key={p.id}>
               <button type="button" aria-label={productName(p, locale)} aria-current={i === active || undefined} onClick={() => go(stepsTo(i, turn))}>
                 <Bottle slug={p.slug} sizes="48px" />

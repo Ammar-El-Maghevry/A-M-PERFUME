@@ -1,8 +1,8 @@
 import type { CategorySlug, FragranceNotes, Hue, Product } from '@/lib/data';
 
 export const BRANDS = [
-  { slug: 'rasasi', name: 'Rasasi', ar: 'الرصاصي', cover: 'hawas-ice' },
   { slug: 'afnan', name: 'Afnan', ar: 'أفنان', cover: 'afnan-turathi-blue' },
+  { slug: 'rasasi', name: 'Rasasi', ar: 'الرصاصي', cover: 'hawas-ice' },
   { slug: 'lattafa', name: 'Lattafa', ar: 'لطافة', cover: 'lattafa-khamrah' },
   { slug: 'ysl', name: 'Yves Saint Laurent', ar: 'إيف سان لوران', cover: 'ysl-libre' },
   { slug: 'gaultier', name: 'Jean Paul Gaultier', ar: 'جان بول غوتييه', cover: 'jpg-le-male-elixir' },
@@ -42,7 +42,8 @@ export type BrandSlug = (typeof BRANDS)[number]['slug'];
 
 /** "100ml", "10ml"... `full` is the whole bottle when its volume is not confirmed yet, `set` a gift box. */
 export type Size = `${number}ml` | 'full' | 'set';
-export type Offer = readonly [size: Size, price: number];
+/** `was` is the price this size was really sold at before. It shows crossed out beside the new one, so never make one up. */
+export type Offer = readonly [size: Size, price: number, was?: number];
 
 /**
  * PRICES, in MRU, exactly as spoken in the shop's own videos (the owner confirmed they are in new ouguiya).
@@ -265,6 +266,8 @@ const ROWS: (Row | null)[] = [
   ['ck-in2u-him', 'calvin-klein', 'CK IN2U Him', '\u2066CK IN2U\u2069 للرجال', 'men', 'Hespéridé Boisé', EDT, 'water', 'Agrumes', 'Piment, Shiso, Cacao', 'Cèdre, Vétiver, Musc'],
   ['davidoff-cool-water', 'davidoff', 'Cool Water', 'كول ووتر', 'men', 'Frais Aquatique', EDT, 'water', 'Menthe, Lavande, Coriandre, Romarin', 'Géranium, Néroli, Jasmin, Santal', 'Cèdre, Musc, Ambre, Tabac'],
   ['jaguar-classic-black', 'jaguar', 'Classic Black', 'كلاسيك بلاك', 'men', 'Boisé Épicé', EDT, 'noir', 'Pomme, Mandarine, Orange Amère', 'Cardamome, Muscade, Thé', 'Santal, Cèdre, Musc, Vétiver'],
+  // New perfumes go at the end: a perfume's id is its place in this list, and saved carts remember it.
+  ['lattafa-maahir', 'lattafa', 'Maahir', 'ماهر', 'unisex', 'Floral Fruité', EDP, 'amber', 'Fruits Rouges, Pêche, Bergamote', 'Jasmin, Pivoine', 'Santal, Vanille, Musc'],
 ];
 
 const split = (s: string) => (s ? s.split(', ') : []);

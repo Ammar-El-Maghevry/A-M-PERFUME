@@ -223,29 +223,53 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-card-ask { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; }
 .st-card-ask:hover { text-decoration: underline; text-underline-offset: 6px; }
 
-/* 9 PM: the evening collection, so the page turns to night here */
-.st-nine { --tile: #1b1512; --deep: #241c17; --soft: #cbb9ac; background: radial-gradient(120% 70% at 50% 100%, #2c2019, transparent) var(--ink); color: var(--paper); padding-block: clamp(56px, 7vw, 100px) clamp(48px, 6vw, 84px); overflow: hidden; }
-.st-nine .st-tile { background: radial-gradient(circle at 50% 46%, #f5e1d4, #b48d74 26%, #4a372c 58%, transparent 78%) #1b1512; }
-.st-nine .st-card:hover .st-tile { background-color: #241c17; }
-.st-nine .st-card-buy { background: var(--paper); color: var(--ink); }
-.st-nine .st-card-add { box-shadow: inset 0 0 0 1.5px var(--paper); }
-.st-nine :focus-visible { outline-color: var(--paper); }
-@media (hover: hover) { .st-nine .st-card-buy:hover { background: #fff; } .st-nine .st-card-add:hover { background: var(--paper); color: var(--ink); } }
+/* Evening shelves: the page turns to night */
+.st-night { --tile: #1b1512; --deep: #241c17; --soft: #cbb9ac; background: radial-gradient(120% 70% at 50% 100%, #2c2019, transparent) var(--ink); color: var(--paper); padding-block: clamp(56px, 7vw, 100px) clamp(48px, 6vw, 84px); overflow: hidden; }
+.st-night .st-tile { background: radial-gradient(circle at 50% 46%, #f5e1d4, #b48d74 26%, #4a372c 58%, transparent 78%) #1b1512; }
+.st-night .st-card:hover .st-tile { background-color: #241c17; }
+.st-night .st-card-buy { background: var(--paper); color: var(--ink); }
+.st-night .st-card-add { box-shadow: inset 0 0 0 1.5px var(--paper); }
+.st-night :focus-visible { outline-color: var(--paper); }
+@media (hover: hover) { .st-night .st-card-buy:hover { background: #fff; } .st-night .st-card-add:hover { background: var(--paper); color: var(--ink); } }
 .st-shelf { margin-top: 28px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; }
-.st-shelf > div { display: grid; grid-auto-flow: column; grid-auto-columns: min(64vw, 270px); gap: 16px; width: max-content; padding-inline: max(20px, (100vw - 1240px) / 2); }
+.st-shelf > div { display: grid; grid-auto-flow: column; grid-auto-columns: var(--col); gap: 16px; width: max-content; padding-inline: max(20px, (100vw - 1240px) / 2); }
 .st-shelf .st-card { scroll-snap-align: start; }
-@media (min-width: 1240px) { .st-shelf > div { grid-auto-columns: 229px; gap: 24px; } }
+@media (min-width: 1240px) { .st-shelf > div { gap: 24px; } }
 
-/* Brands: six lit doorways */
-.st-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 12px; margin-top: 28px !important; }
-.st-doors a { display: block; text-align: center; }
-.st-doors i { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 999px 999px 10px 10px; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 70%) var(--tile); overflow: hidden; transition: background-color 300ms; }
+/* Companies: lit doorways. On a phone they stand in three rows that slide sideways. */
+.st-doors-section { scroll-margin-top: 20px; }
+.st-doors { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: 22.5vw; gap: 18px 12px; margin-top: 24px !important; padding: 0 20px !important; overflow-x: auto; scrollbar-width: none; }
+.st-doors a { display: block; width: 100%; text-align: center; }
+.st-doors i { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 999px 999px 10px 10px; background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 70%) var(--tile); overflow: hidden; transition: background-color 300ms; }
 .st-doors i::after { content: ''; position: absolute; left: 18%; right: 18%; bottom: 4%; height: 7%; background: radial-gradient(closest-side, rgb(60 30 12 / 0.34), transparent); }
-.st-doors .st-bottle { position: absolute; z-index: 1; inset: auto 14% 7%; width: 72%; height: 70%; object-fit: contain; object-position: bottom; transition: transform 500ms var(--ease); }
-.st-doors strong { display: block; margin-top: 10px; font: 400 clamp(18px, 1.9vw, 25px)/1.35 var(--st-display), serif; }
-.st-doors small { color: var(--soft); font-size: 14px; }
+.st-doors .st-bottle { position: absolute; z-index: 1; inset: auto 14% 7%; width: 72%; height: 72%; object-fit: contain; object-position: bottom; transition: transform 500ms var(--ease); }
+.st-doors strong { display: block; margin-top: 8px; font-weight: 500; font-size: 15px; line-height: 1.4; }
+.st-doors small { color: var(--soft); font-size: 13px; }
 @media (hover: hover) { .st-doors a:hover i { background-color: var(--deep); } .st-doors a:hover .st-bottle { transform: translateY(-3%) scale(1.06); } }
-@media (min-width: 900px) { .st-doors { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; } }
+@media (min-width: 900px) { .st-doors { width: min(1240px, 100% - 40px); margin-inline: auto !important; padding: 0 !important; grid-template-rows: none; grid-auto-flow: row; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 30px 16px; overflow: visible; } }
+
+/* Offers, then one shelf for each company */
+.st-offers { background: var(--deep); --tile: #fdf1ea; --line: #d9bfaf; }
+.st-shelf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 20px; }
+.st-shelf-head > div:last-child { display: flex; align-items: center; gap: 8px; }
+.st-shelf-all { min-height: 32px; display: inline-flex; align-items: center; white-space: nowrap; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+.st-shelf-step { display: none; }
+@media (min-width: 900px) and (hover: hover) {
+  .st-shelf-step { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px currentColor; transition: opacity 200ms, transform 180ms var(--ease); }
+  .st-shelf-step:disabled { opacity: 0.25; }
+  .st-shelf-step:active { transform: scale(0.92); }
+  .st-shelf-step svg { transform: rotate(90deg); }
+  .st-shelf-step:last-child svg { transform: rotate(-90deg); }
+  [dir='rtl'] .st-shelf-step svg { transform: rotate(-90deg); }
+  [dir='rtl'] .st-shelf-step:last-child svg { transform: rotate(90deg); }
+}
+.st-shelf { --col: min(64vw, 270px); }
+.st-shelf[data-waiting] { height: calc(var(--col) * 1.2 + 200px); }
+@media (max-width: 899px) { .st-families .st-shelf { --col: 43vw; margin-top: 20px; } .st-families .st-shelf > div { gap: 12px; } }
+@media (min-width: 1240px) { .st-shelf { --col: 229px; } .st-shelf[data-waiting] { height: 483px; } }
+.st-families > section { padding-block: clamp(44px, 5vw, 76px); scroll-margin-top: 56px; }
+.st-families .st-h2 { font-size: clamp(28px, 3.4vw, 42px); }
+:is(.st-price, .st-buy-price) s { font-size: 0.76em; font-weight: 400; color: var(--soft); margin-inline-end: 6px; text-decoration-thickness: 1.5px; }
 
 /* How to pay: each step shows the screen the shopper will meet */
 .st-pay { background: var(--deep); padding-block: clamp(60px, 8vw, 110px); }
@@ -356,12 +380,38 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-crumbs a { padding: 6px 0; }
 .st-crumbs a:hover { color: var(--ink); text-decoration: underline; }
 .st-crumbs a + a::before { content: '/'; display: inline-block; padding-inline: 10px; opacity: 0.5; }
-.st-stand { position: relative; container-type: size; height: min(45svh, 520px); margin-inline: 20px; display: grid; place-items: end center; padding-bottom: 44px; background: radial-gradient(circle at 50% 54%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 68%) var(--tile); border-radius: 60px 60px 18px 18px; overflow: hidden; }
+.st-gallery { margin-inline: 20px; }
+.st-stand { position: relative; height: min(45svh, 520px); background: radial-gradient(circle at 50% 54%, color-mix(in srgb, var(--glow) 34%, transparent), transparent 68%) var(--tile); border-radius: 60px 60px 18px 18px; overflow: hidden; }
 .st-stand > svg { position: absolute; top: 50%; left: 50%; width: 118%; transform: translate(-50%, -50%); color: var(--deep); }
 /* The bottle and the cap beside it always fit together, however wide the cap is. */
-.st-stand > .st-ob { z-index: 2; height: min(82cqh, 94cqw / (var(--ratio) * var(--span))); margin-inline-end: 0; translate: calc((1 - var(--span)) * 50%) 0; animation: st-stand 1000ms var(--ease); }
+.st-slides { position: absolute; z-index: 1; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.st-slides::-webkit-scrollbar { display: none; }
+.st-slide { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; container-type: size; overflow: hidden; display: grid; place-items: end center; padding-bottom: var(--floor, 44px); }
+.st-slide-box { place-items: center; padding: 26px; background: var(--tile); }
+/* The photos have white paper behind them; multiplied, only the box stays. */
+.st-slide-box img { width: auto; height: auto; max-width: min(100%, 560px); max-height: 100cqh; object-fit: contain; mix-blend-mode: multiply; }
+.st-slide-turn { place-items: center; padding: 0; background: radial-gradient(circle at 50% 46%, #fff8f3, transparent 70%) var(--tile); }
+.st-slide-turn p { position: absolute; bottom: 8px; font-size: 14px; color: var(--soft); pointer-events: none; }
+.st-turn { width: 100%; height: 100%; display: grid; place-items: center; perspective: 1300px; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.st-turn:active { cursor: grabbing; }
+.st-turn:focus-visible { outline-offset: -6px; }
+.st-turn-box { --w: min(78cqw, 150cqh, 560px); --h: calc(var(--w) / 2.77); --d: calc(var(--h) * 0.776); position: relative; width: var(--w); height: var(--h); transform-style: preserve-3d; will-change: transform; pointer-events: none; }
+.st-turn-box > * { position: absolute; top: 50%; left: 50%; max-width: none; translate: -50% -50%; backface-visibility: hidden; }
+.st-turn-box > :is([data-face='front'], [data-face='back']) { width: var(--w); height: var(--h); transform: translateZ(calc(var(--d) / 2)); }
+.st-turn-box > [data-face='back'] { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.st-turn-box > :is([data-face='left'], [data-face='right']) { width: calc(var(--d) + 1px); height: var(--h); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.st-turn-box > [data-face='right'] { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)) scaleX(-1); backface-visibility: visible; }
+.st-turn-box > :is([data-face='top'], [data-face='bottom']) { width: var(--w); height: calc(var(--d) + 1px); background: linear-gradient(rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.24)) var(--lid); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.st-turn-box > [data-face='bottom'] { transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+.st-turn-box > [data-face='floor'] { width: calc(var(--w) * 1.25); height: calc(var(--d) * 2.1); background: radial-gradient(closest-side, rgb(60 30 12 / 0.42), rgb(60 30 12 / 0.2) 55%, transparent); transform: rotateX(90deg) translateZ(calc(var(--h) / -2 - 4px)); backface-visibility: visible; }
+.st-thumbs { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+.st-thumbs button { min-height: 48px; display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 6px; border-radius: 14px; font-size: 14px; color: var(--soft); background: none; box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: box-shadow 200ms, color 200ms; }
+[dir='rtl'] .st-thumbs button { padding: 4px 6px 4px 14px; }
+.st-thumbs img { width: 40px; height: 40px; object-fit: contain; mix-blend-mode: multiply; }
+.st-thumbs [aria-pressed='true'] { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.st-slide > .st-ob { z-index: 2; height: min(82cqh, 94cqw / (var(--ratio) * var(--span))); margin-inline-end: 0; translate: calc((1 - var(--span)) * 50%) 0; animation: st-stand 1000ms var(--ease); }
 .st-stand-press { position: absolute; z-index: 3; inset: 0; display: grid; align-items: end; justify-items: center; padding-bottom: 8px; font-size: 14px; color: var(--soft); cursor: pointer; border-radius: inherit; }
-.st-stand::before { content: ''; position: absolute; z-index: 1; bottom: 26px; left: 22%; right: 22%; height: 34px; background: radial-gradient(closest-side, rgb(60 30 12 / 0.4), transparent); }
+.st-slide-bottle::before { content: ''; position: absolute; z-index: 1; bottom: calc(var(--floor, 44px) - 18px); left: 22%; right: 22%; height: 34px; background: radial-gradient(closest-side, rgb(60 30 12 / 0.4), transparent); }
 .st-buy { padding: 26px 20px 56px; }
 .st-buy h1 { font-size: clamp(40px, 4.6vw, 62px); line-height: 1.35; }
 .st-buy-price { font-size: 29px; font-weight: 500; margin-top: 10px; line-height: 1.4; }
@@ -388,8 +438,8 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-specs dt { color: var(--soft); }
 @media (min-width: 900px) {
   .st-product { display: grid; grid-template-columns: 1.1fr 1fr; width: min(1240px, 100% - 40px); margin-inline: auto; align-items: start; }
-  .st-stand { position: sticky; top: 88px; height: min(700px, 100svh - 130px); margin: 0; padding-bottom: 60px; }
-  .st-stand::before { bottom: 42px; }
+  .st-gallery { --floor: 60px; position: sticky; top: 88px; margin: 0; }
+  .st-stand { height: min(660px, 100svh - 190px); }
   .st-buy { padding: 10px 0 70px; padding-inline-start: clamp(36px, 5vw, 80px); }
 }
 @media (hover: hover) { .st-arches { scrollbar-width: thin !important; scrollbar-color: #cdb5a6 transparent; padding-bottom: 10px !important; } }

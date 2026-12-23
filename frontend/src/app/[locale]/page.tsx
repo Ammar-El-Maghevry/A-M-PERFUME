@@ -1,28 +1,23 @@
-import type { CSSProperties } from 'react';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, productName, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
-import { BRANDS } from '@/lib/store/brands';
-import { bottleOf } from '@/lib/store/bottles';
 import { payApps } from '@/lib/store/checkout';
-import { STORE_ITEMS, WHATSAPP_CHAT, findItemBySlug } from '@/lib/store/content';
-import { getCopy, perfumeCount } from '@/lib/store/copy';
+import { BEST, LUXURY, NICHE, PICKS, WHATSAPP_CHAT, findItemBySlug } from '@/lib/store/content';
+import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Bottle } from '@/components/store/Bottle';
+import { BrandShop } from '@/components/store/BrandShop';
 import { Hero } from '@/components/store/Hero';
 import { CheckIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { ScentFinder } from '@/components/store/ScentFinder';
-import { ShopGrid } from '@/components/store/ShopGrid';
+import { Shelf } from '@/components/store/Shelf';
 import { StoreCard } from '@/components/store/StoreCard';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
 }
-
-const NINE = STORE_ITEMS.filter((p) => p.slug.startsWith('afnan-9pm'));
 
 export default async function HomePage({ params }: PageProps) {
   const { locale: localeParam } = await params;
@@ -53,41 +48,27 @@ export default async function HomePage({ params }: PageProps) {
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <Hero locale={locale} dict={dict} />
-        <ShopGrid locale={locale} dict={dict} />
 
-        <section className="st-nine">
-          <div className="st-wrap st-head">
-            <div>
-              <h2 className="st-h2">{c.nineTitle}</h2>
-              <p className="st-lead">{c.nineSub}</p>
-            </div>
-            <Link href={`/${locale}/catalog?brand=afnan`} className="st-link">{c.seeAllNine}</Link>
-          </div>
-          <div className="st-shelf">
-            <div>{NINE.map((p) => <StoreCard key={p.id} product={p} locale={locale} dict={dict} />)}</div>
-          </div>
-        </section>
-
-        <section className="st-section" id="brands">
+        <section className="st-section" id="shop">
           <div className="st-wrap">
-            <h2 className="st-h2">{c.brandsTitle}</h2>
-            <ul className="st-doors">
-              {BRANDS.slice(0, 12).map((b) => {
-                const range = STORE_ITEMS.filter((p) => p.brand === b.slug);
-                return (
-                  <li key={b.slug}>
-                    <Link href={`/${locale}/catalog?brand=${b.slug}`} style={{ '--glow': bottleOf(b.cover).mist } as CSSProperties}>
-                      <i><Bottle slug={b.cover} sizes="(min-width: 900px) 170px, 30vw" /></i>
-                      <strong>{locale === 'ar' ? b.ar : b.name}</strong>
-                      <small>{perfumeCount(range.length, locale)}</small>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="st-more-link"><Link href={`/${locale}/catalog`} className="st-btn st-btn-line">{c.seeAllBrands}</Link></p>
+            <h2 className="st-h2">{c.picksTitle}</h2>
+            <div className="st-grid">{PICKS.map((p) => <StoreCard key={p.id} product={p} locale={locale} dict={dict} />)}</div>
           </div>
         </section>
+
+        <section className="st-night" id="niche">
+          <Shelf slugs={NICHE.map((p) => p.slug)} locale={locale} dict={dict} title={c.nicheTitle} lead={c.nicheSub} />
+        </section>
+
+        <section className="st-section" id="best">
+          <Shelf slugs={BEST.map((p) => p.slug)} locale={locale} dict={dict} title={c.bestTitle} lead={c.bestSub} />
+        </section>
+
+        <section className="st-night" id="luxury">
+          <Shelf slugs={LUXURY.map((p) => p.slug)} locale={locale} dict={dict} title={c.luxuryTitle} lead={c.luxurySub} />
+        </section>
+
+        <BrandShop locale={locale} dict={dict} />
 
         <section className="st-pay" id="order">
           <div className="st-wrap">
