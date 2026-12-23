@@ -527,10 +527,10 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 /* Footer: the logo exactly as it is drawn, with its WhatsApp number */
 .st-footer { background: var(--deep); padding-block: 0 26px; }
 /* Every perfume standing on one black line: the page ends as it began, with the bottles */
-.st-lineup { padding-top: 34px; background: linear-gradient(var(--paper), var(--tile)); border-bottom: var(--stroke) solid var(--ink); overflow-x: auto; scrollbar-width: none; margin-bottom: 52px; }
+.st-lineup { padding-top: 34px; background: linear-gradient(var(--paper), var(--tile)); overflow-x: auto; scrollbar-width: none; margin-bottom: 46px; }
 .st-lineup ul { display: flex; align-items: flex-end; width: max-content; min-width: 100%; justify-content: center; padding-inline: 20px; }
-.st-lineup a { display: block; padding-inline: 5px; }
-.st-lineup .st-bottle { height: clamp(116px, 13vw, 168px); transform-origin: 50% 100%; transition: transform 500ms var(--ease); }
+.st-lineup a { display: block; padding-inline: clamp(4px, 0.5vw, 8px); }
+.st-lineup .st-bottle { height: clamp(68px, 6.6vw, 94px); transform-origin: 50% 100%; transition: transform 500ms var(--ease); }
 @media (hover: hover) { .st-lineup a:hover .st-bottle { transform: scale(1.12); } }
 .st-footer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
 .st-footer-grid > :first-child { grid-column: 1 / -1; display: grid; justify-items: center; gap: 14px; }

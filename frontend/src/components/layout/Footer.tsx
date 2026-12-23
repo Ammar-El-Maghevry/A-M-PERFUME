@@ -23,7 +23,7 @@ export function Footer({ locale, dict }: FooterProps) {
       <div className="st-lineup" role="group" aria-label={c.allPerfumes}>
         <ul>
           {LINE_UP.map((p) => (
-            <li key={p.id}><Link href={`${home}/products/${p.slug}`} aria-label={productName(p, locale)} tabIndex={-1}><Bottle slug={p.slug} sizes="110px" /></Link></li>
+            <li key={p.id}><Link href={`${home}/products/${p.slug}`} aria-label={productName(p, locale)} tabIndex={-1}><Bottle slug={p.slug} sizes="64px" /></Link></li>
           ))}
         </ul>
       </div>
