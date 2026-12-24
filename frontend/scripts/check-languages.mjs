@@ -73,6 +73,7 @@ const { checkoutCopy, payApps } = load(join(src, 'lib/store/checkout'));
 const { CATEGORIES } = load(join(src, 'lib/data'));
 const { BRANDS } = load(join(src, 'lib/store/brands'));
 const { houseOf } = load(join(src, 'lib/store/houses'));
+const { BUNDLES, bundleCopy } = load(join(src, 'lib/store/bundles'));
 const { cityOptions } = load(join(src, 'lib/store/cities'));
 const { STORE_ITEMS, allNotes, productText, sizeLabel, term } = load(join(src, 'lib/store/content'));
 
@@ -84,6 +85,7 @@ const from = (list) => Object.fromEntries(list);
 check('dict', each(getDict), (key) => /^(nav|catalog|product)\./.test(key));
 check('copy', each(getCopy));
 check('checkout', each(checkoutCopy));
+check('offers', each((l) => ({ ...bundleCopy(l), names: from(BUNDLES.map((b) => [b.slug, { ar: b.nameAr, fr: b.nameFr, en: b.nameEn }[l]])) })));
 check('payment apps', each((l) => from(payApps(l).map((a) => [a.key, a.name]))));
 check('cities', each((l) => from(cityOptions(l).map((c) => [c.value, c.label]))));
 check('categories', each((l) => from(CATEGORIES.map((c) => [c.slug, c[l]]))));

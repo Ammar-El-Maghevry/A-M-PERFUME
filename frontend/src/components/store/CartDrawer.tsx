@@ -4,13 +4,15 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import type { Dict } from '@/lib/dict';
-import { productName, type Locale } from '@/lib/i18n';
-import { cartLines, sizeLabel } from '@/lib/store/content';
+import type { Locale } from '@/lib/i18n';
+import { bundleCopy, deliversFree } from '@/lib/store/bundles';
+import { checkoutCopy } from '@/lib/store/checkout';
+import { cartLines } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
 import { useCartUi } from '@/store/cartUi';
-import { Bottle } from './Bottle';
+import { LineBottles, LineName } from './Bundle';
 import { CloseIcon } from './Icons';
 import { Quantity } from './Quantity';
 
@@ -51,10 +53,9 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dict }) {
             <ul className="st-lines st-drawer-scroll">
               {lines.map(({ key, product, size, price, quantity }) => (
                 <li key={key}>
-                  <span className="st-thumb"><Bottle slug={product.slug} sizes="60px" /></span>
+                  <span className="st-thumb"><LineBottles product={product} sizes="60px" /></span>
                   <div>
-                    <Link href={`/${locale}/products/${product.slug}`}>{productName(product, locale)}</Link>
-                    <p className="st-kicker">{sizeLabel(size, locale)}</p>
+                    <LineName product={product} size={size} locale={locale} />
                     <p className="st-price">{formatPrice(price * quantity, locale)} <span>{currency(locale)}</span></p>
                     <div className="st-line-actions">
                       <Quantity value={quantity} max={product.stock} onChange={(n) => updateQty(product.id, size, n)} locale={locale} />
@@ -67,6 +68,7 @@ export function CartDrawer({ locale, dict }: { locale: Locale; dict: Dict }) {
           )}
           {lines.length > 0 && (
             <footer className="st-drawer-foot">
+              {deliversFree(lines) && <p className="st-drawer-free"><span>{checkoutCopy(locale).delivery}</span><span>{bundleCopy(locale).free}</span></p>}
               <p><span>{dict.cart.total}</span><strong>{formatPrice(total, locale)} {currency(locale)}</strong></p>
               <Link href={`/${locale}/checkout`} className="st-btn st-btn-solid">{c.checkout}</Link>
               <Link href={`/${locale}/cart`} className="st-link">{c.viewCart}</Link>
