@@ -4,7 +4,7 @@ import { getDict } from '@/lib/dict';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { bottleOf } from './bottles';
 import type { BRANDS, StoreItem } from './brands';
-import { brandOf, fullName, productText, sizeLabel, term } from './content';
+import { TIKTOK_PAGE, brandOf, fullName, productText, sizeLabel, term } from './content';
 import { getCopy } from './copy';
 import { PREVIEWS } from './previews';
 import { NAME_VARIANTS, aboutWords, homeWords, pageUrl } from './search';
@@ -24,6 +24,7 @@ export const storeFacts = (locale: Locale) => ({
       description: homeWords(locale).description,
       logo: `${SITE_URL}/share/icon-512.png`, image: `${SITE_URL}/share/${PREVIEWS[`shop-${locale}`]}`,
       telephone: `+${WHATSAPP_NUMBER}`,
+      sameAs: [TIKTOK_PAGE],
       address: { '@type': 'PostalAddress', addressLocality: 'Nouakchott', addressCountry: 'MR' },
       areaServed: { '@type': 'City', name: 'Nouakchott' },
     },

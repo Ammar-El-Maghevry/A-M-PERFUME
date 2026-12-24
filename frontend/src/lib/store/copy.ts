@@ -22,7 +22,7 @@ const ar = {
   favTitle: 'مفضلتي وطلباتي', favEmpty: 'لا يوجد عطر في مفضلتك بعد. المس القلب بجانب أي عطر لتحفظه هنا.', ordersTitle: 'طلباتك من هذا الهاتف', track: 'اسأل عن هذا الطلب', trackMsg: (n: string) => `السلام عليكم، أسأل عن طلبي رقم ${n}.`,
   best: 'الأقرب إلى ذوقك', also: 'قد يناسبك أيضاً', finderEmpty: 'اختر إجابة لتظهر العطور المناسبة لك.', restart: 'ابدأ من جديد',
   
-  faqTitle: 'أسئلة متكررة', askUs: 'اسألنا على واتساب',
+  faqTitle: 'أسئلة متكررة', askUs: 'اسألنا على واتساب', tiktok: 'تابعنا على تيك توك', shopAt: 'موقع المحل', shopPlace: 'المشروع قرب مسجد بداه، نواكشوط',
   faq: [
     ['هل أحتاج إلى حساب لأطلب؟', 'لا. يكفي رقم الهاتف والمدينة.'],
     ['كيف أدفع؟', 'عبر بنكيلي أو سداد أو مصرفي، أو بمساعدة فريقنا على واتساب. ترسل المبلغ ثم ترفع لقطة شاشة للتحويل.'],
@@ -64,7 +64,7 @@ const fr: StoreCopy = {
   favTitle: 'Mes favoris et mes commandes', favEmpty: 'Vous n’avez pas encore de favori. Touchez le cœur à côté d’un parfum pour le garder ici.', ordersTitle: 'Vos commandes depuis cet appareil', track: 'Où en est ma commande ?', trackMsg: (n) => `Bonjour, je voudrais savoir où en est ma commande ${n}.`,
   best: 'Le plus proche de vos goûts', also: 'Ils pourraient aussi vous plaire', finderEmpty: 'Choisissez une réponse pour voir les parfums qui vous correspondent.', restart: 'Recommencer',
 
-  faqTitle: 'Questions fréquentes', askUs: 'Écrivez-nous sur WhatsApp',
+  faqTitle: 'Questions fréquentes', askUs: 'Écrivez-nous sur WhatsApp', tiktok: 'Suivez-nous sur TikTok', shopAt: 'Notre adresse', shopPlace: 'Près de la mosquée Bouddah, Nouakchott',
   faq: [
     ['Faut-il un compte pour commander ?', 'Non. Un numéro de téléphone et une ville suffisent.'],
     ['Comment payer ?', 'Avec Bankily, Masrvi ou Sedad, ou avec l’aide de notre équipe sur WhatsApp. Transférez le montant, puis envoyez-nous la capture d’écran.'],
@@ -105,7 +105,7 @@ const en: StoreCopy = {
   favTitle: 'My favourites and orders', favEmpty: 'No favourites yet. Tap the heart next to a perfume to keep it here.', ordersTitle: 'Orders placed on this device', track: 'Ask about this order', trackMsg: (n) => `Hello, I’d like to ask about my order ${n}.`,
   best: 'Closest to your taste', also: 'You may also like', finderEmpty: 'Pick an answer to see the perfumes that suit you.', restart: 'Start again',
 
-  faqTitle: 'Frequently asked questions', askUs: 'Message us on WhatsApp',
+  faqTitle: 'Frequently asked questions', askUs: 'Message us on WhatsApp', tiktok: 'Follow us on TikTok', shopAt: 'Our address', shopPlace: 'Near Bouddah Mosque, Nouakchott',
   faq: [
     ['Do I need an account to order?', 'No. A phone number and a city are enough.'],
     ['How do I pay?', 'With Bankily, Masrvi or Sedad, or with help from our team on WhatsApp. Transfer the amount, then send us the screenshot.'],
