@@ -294,6 +294,35 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 @media (max-width: 899px) { .st-maison-row[data-n='5'] > :is(:first-child, :last-child) { display: none; } }
 .st-maison-list + .st-maison-list { padding-top: 0; }
 
+/* Which one? A family of perfumes sorted by taste, each with its bottle and three notes */
+.st-which { padding-bottom: clamp(30px, 4vw, 56px); }
+.st-which + .st-maison-list { padding-top: clamp(30px, 4vw, 56px); }
+.st-which-tastes { display: grid; gap: 26px; margin-top: 26px; }
+.st-which-tastes h3 { font-size: 24px; line-height: 1.5; padding-bottom: 6px; border-bottom: 1.5px solid var(--ink); }
+.st-which-tastes li + li { border-top: 1px solid var(--line); }
+.st-which-tastes a { display: grid; grid-template-columns: 58px 1fr; align-items: center; gap: 14px; padding-block: 10px; }
+.st-which-bottle { display: grid; place-items: end center; height: 72px; padding: 7px 6px; border-radius: 18px 18px 8px 8px; background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--glow, transparent) 30%, transparent), transparent 70%) var(--tile); }
+.st-which-bottle .st-bottle { width: 100%; height: 58px; object-fit: contain; object-position: bottom; }
+.st-which-tastes b { display: block; font-weight: 500; font-size: 18px; line-height: 1.45; }
+.st-which-tastes small { display: block; color: var(--soft); font-size: 15px; line-height: 1.5; }
+@media (hover: hover) { .st-which-tastes a:hover b { text-decoration: underline; text-underline-offset: 5px; } }
+/* On a phone the whole choice should take little more than one screen. */
+@media (max-width: 699px) {
+  .st-which { padding-top: 44px; }
+  .st-which-tastes { gap: 16px; margin-top: 16px; }
+  .st-which-tastes h3 { font-size: 22px; padding-bottom: 3px; }
+  .st-which-tastes a { grid-template-columns: 50px 1fr; padding-block: 7px; }
+  .st-which-bottle { height: 60px; padding: 5px; border-radius: 15px 15px 7px 7px; }
+  .st-which-bottle .st-bottle { height: 50px; }
+  .st-which-tastes b { font-size: 17px; line-height: 1.4; }
+}
+@media (min-width: 700px) { .st-which-tastes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; margin-top: 38px; } }
+@media (min-width: 1100px) { .st-which-tastes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* A related perfume and the notes it shares */
+.st-related { display: flex; flex-direction: column; }
+.st-related > p { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--soft); }
+.st-related > p span { color: var(--ink); }
+
 /* The company, on a perfume's page */
 .st-house { display: grid; gap: 22px; align-items: center; padding: 22px; border-radius: 24px; background: var(--deep); margin-top: clamp(40px, 6vw, 80px); }
 .st-house-mark { display: grid; place-items: center; height: 170px; padding: 34px 40px 24px; border-radius: 85px 85px 16px 16px; background: var(--paper); }
@@ -516,6 +545,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-slide-bottle::before { content: ''; position: absolute; z-index: 1; bottom: calc(var(--floor, 44px) - 18px); left: 22%; right: 22%; height: 34px; background: radial-gradient(closest-side, rgb(60 30 12 / 0.4), transparent); }
 .st-buy { padding: 26px 20px 56px; }
 .st-buy h1 { font-size: clamp(40px, 4.6vw, 62px); line-height: 1.35; }
+.st-buy h1 small { font-size: 0.45em; color: var(--soft); white-space: nowrap; }
 .st-buy-price { font-size: 29px; font-weight: 500; margin-top: 10px; line-height: 1.4; }
 .st-buy-price span { font-size: 16px; font-weight: 400; color: var(--soft); }
 .st-buy-stock { color: var(--soft); }
@@ -734,4 +764,38 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   .st-buy-more { grid-template-columns: 1fr 52px; }
   .st-buy-more .st-qty { justify-self: start; }
   .st-buy-more .st-btn { grid-column: 1 / -1; order: 1; }
+}
+
+/* About the shop, and the line that says who it is under the first screen of the home page */
+.st-hello { padding-block: 30px 34px; color: var(--soft); font-size: 17px; text-align: center; text-wrap: balance; }
+.st-hello a { padding-block: 10px; color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; white-space: nowrap; }
+.st-about-top { display: grid; gap: 38px; padding-top: clamp(28px, 4vw, 64px); }
+.st-about-top h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.35; text-wrap: balance; }
+.st-about-top .st-btn { margin-top: 22px; }
+.st-about-top > * { min-width: 0; }
+/* A window with the shop's rounded shoulders, the bottles standing on its sill */
+.st-about-top ul { display: flex; align-items: flex-end; justify-content: center; gap: clamp(6px, 1.4vw, 16px); padding: 56px 16px 0; background: radial-gradient(circle at 50% 60%, #fff8f3, transparent 62%) var(--deep); border-radius: 90px 90px 0 0; border-bottom: var(--stroke) solid var(--ink); }
+.st-about-top li { flex: 0 1 auto; min-width: 0; }
+.st-about-top a:not(.st-btn) { display: block; }
+.st-about-top .st-bottle { width: 100%; height: auto; max-height: 190px; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; transition: transform 500ms var(--ease); }
+@media (hover: hover) { .st-about-top li a:hover .st-bottle { transform: scale(1.06); } }
+.st-about-steps { counter-reset: step; display: grid; margin-top: 26px !important; }
+.st-about-steps li { counter-increment: step; position: relative; padding-inline-start: 62px; padding-bottom: 30px; }
+.st-about-steps li::before { content: counter(step); position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px 14px 6px 6px; background: var(--ink); color: var(--paper); font: 400 22px/1 var(--st-display), serif; }
+.st-about-steps li:not(:last-child)::after { content: ''; position: absolute; inset-block: 42px 0; inset-inline-start: 20px; width: 2px; background: var(--line); }
+.st-about-steps h3 { padding-top: 3px; font-size: 25px; line-height: 1.45; }
+.st-about-steps p { max-width: 44ch; color: var(--soft); }
+.st-about-apps { display: flex; flex-wrap: wrap; gap: 6px clamp(20px, 7vw, 100px); margin-top: 22px !important; font-size: clamp(27px, 8.4vw, 76px); line-height: 1.45; }
+.st-about-end { display: grid; gap: 46px; }
+.st-about-end h2 { font-size: clamp(28px, 3vw, 38px); line-height: 1.4; }
+.st-about-end p { max-width: 46ch; margin-top: 6px; color: var(--soft); font-size: 17px; }
+.st-about-end .st-btn { margin-top: 20px; }
+@media (min-width: 900px) {
+  .st-about-top { grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+  .st-about-top ul { padding: 90px 34px 0; border-radius: 170px 170px 0 0; }
+  .st-about-top .st-bottle { max-height: 250px; }
+  .st-about-steps { grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 40px !important; }
+  .st-about-steps li { padding: 62px 0 0; }
+  .st-about-steps li:not(:last-child)::after { inset-block: 20px auto; inset-inline: 42px -30px; width: auto; height: 2px; }
+  .st-about-end { grid-template-columns: 1fr 1fr; gap: 64px; }
 }

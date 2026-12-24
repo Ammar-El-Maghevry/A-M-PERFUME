@@ -4,6 +4,7 @@ import { categoryName, productName, type Locale } from '@/lib/i18n';
 import { Bottle } from '@/components/store/Bottle';
 import { BrandLogo } from '@/components/store/BrandLogo';
 import { WhatsAppIcon } from '@/components/store/Icons';
+import { getAbout } from '@/lib/store/about';
 import { EVERYTHING, STORE_CATEGORIES, WHATSAPP_CHAT } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 
@@ -39,6 +40,7 @@ export function Footer({ locale, dict }: FooterProps) {
           </nav>
           <nav aria-label={dict.home.footerHelp}>
             <h2>{dict.home.footerHelp}</h2>
+            <Link href={`${home}/about`}>{getAbout(locale).nav}</Link>
             <Link href={`${home}#order`}>{c.payTitle}</Link>
             <Link href={`${home}#faq`}>{c.faqTitle}</Link>
             <Link href={`${home}#finder`}>{c.finderNav}</Link>

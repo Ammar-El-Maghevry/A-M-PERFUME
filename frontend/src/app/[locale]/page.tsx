@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, productName, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
+import { getAbout } from '@/lib/store/about';
 import { BRANDS, type StoreItem } from '@/lib/store/brands';
 import { payApps } from '@/lib/store/checkout';
 import { ARAB, BEST, COLLECTION, DESIGNER, LUXURY, NICHE, NINE, OFFERS, PICKS, STORE_ITEMS, WHATSAPP_CHAT, findItemBySlug, lowestPrice } from '@/lib/store/content';
@@ -36,6 +37,7 @@ export default async function HomePage({ params }: PageProps) {
   const locale = localeParam as Locale;
   const dict = getDict(locale);
   const c = getCopy(locale);
+  const about = getAbout(locale);
   const steps = [[c.p1, c.p1d], [c.p2, c.p2d], [c.p3, c.p3d]];
   const sample = findItemBySlug('afnan-turathi-blue')!;
   const price = sample.price === null ? c.askPrice : `${formatPrice(sample.price, locale)} ${currency(locale)}`;
@@ -66,6 +68,7 @@ export default async function HomePage({ params }: PageProps) {
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <Hero locale={locale} dict={dict} />
+        <p className="st-wrap st-hello">{about.hello} <Link href={`/${locale}/about`}>{about.nav}</Link></p>
 
         {shelf('offers', 'st-section st-offers', OFFERS, c.offersTitle, c.offersSub(`${formatPrice(lowestPrice(STORE_ITEMS), locale)} ${currency(locale)}`))}
         {shelf('niche', 'st-night', NICHE, c.nicheTitle, c.nicheSub, '/brands#niche')}

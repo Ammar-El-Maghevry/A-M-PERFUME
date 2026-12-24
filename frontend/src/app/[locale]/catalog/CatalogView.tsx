@@ -17,6 +17,8 @@ type Sort = 'newest' | 'price_asc' | 'price_desc';
 
 const MIN_PRICE = 10000;
 const MAX_PRICE = 160000;
+/** The "in stock only" choice appears once a perfume really is sold out. */
+const SOLD_OUT = STORE_ITEMS.some((p) => p.stock !== null && p.stock < 1);
 /** Cards drawn at once, to stay light on a phone. */
 const PAGE = 24;
 const USED_FAMILIES = [...FAMILIES, 'Fruité'].filter((f) => STORE_ITEMS.some((p) => p.family.includes(f)));
@@ -135,10 +137,12 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
                     style={{ '--fill': `${((priceMax - MIN_PRICE) / (MAX_PRICE - MIN_PRICE)) * 100}%` } as React.CSSProperties}
                   />
                 </label>
-                <label className="st-check">
-                  <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />
-                  <span>{dict.catalog.inStock}</span>
-                </label>
+                {SOLD_OUT && (
+                  <label className="st-check">
+                    <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />
+                    <span>{dict.catalog.inStock}</span>
+                  </label>
+                )}
               </div>
             </div>
           </details>

@@ -10,7 +10,7 @@ const ar = {
   designerTitle: 'عطور الديزاينر', designerSub: 'من دور الأزياء العالمية: سان لوران وشانيل وأرماني وغوتييه وغيرها.', arabTitle: 'العطور العربية', arabSub: 'أفنان ولطافة والرصاصي وريحان، وأشهر دور الخليج.', oursTitle: 'تشكيلتنا', oursSub: 'عطر من كل شركة عندنا.', nineTitle: 'مجموعة \u20669 PM\u2069 كاملة', nineSub: 'من عطر السهرة الأول إلى ريبيل وإليكسير.',
   allBrandsPage: 'كل الشركات', brandsLead: 'المس شعار الشركة لترى قصتها وكل عطورها.', aboutBrand: 'عن الشركة', origin: 'من', since: 'منذ', ourPerfumes: 'عندنا منها', from: 'تبدأ من', brandAll: (name: string) => `كل عطور ${name}`, otherBrands: 'شركات أخرى قد تعجبك',
   brands: 'الشركات', brandsTitle: 'الشركات', brandsSub: 'اختر شركة لترى عطورها وأسعارها.', picksTitle: 'مختاراتنا', nicheTitle: 'عطور النيش', nicheSub: 'زيرجوف وكريد وسوسبيرو ونيشاني وغولدفيلد وكوسمالا.',
-  offersTitle: 'العروض', offersSub: (price: string) => `مجموعات جاهزة للإهداء، وأحجام صغيرة تبدأ من ${price}.`, luxuryTitle: 'أفخم العطور', luxurySub: 'كريد في المقدمة، ومعه أرقى ما على رفوفنا.', bestTitle: 'الأفضل مبيعاً', bestSub: 'العطور التي يطلبها زبائننا أكثر من غيرها.', seeAll: 'عرض الكل', before: 'السعر السابق', photos: 'صور العطر', theBottle: 'القارورة', theSet: 'المجموعة', theBox: 'العلبة', turnBox: 'أدر العلبة بإصبعك', askPrice: 'السعر عند الطلب', brand: 'الشركة',
+  offersTitle: 'العروض', offersSub: (price: string) => `مجموعات جاهزة للإهداء، وأحجام صغيرة تبدأ من ${price}.`, luxuryTitle: 'أفخم العطور', luxurySub: 'كريد في المقدمة، ومعه أرقى ما على رفوفنا.', bestTitle: 'الأفضل مبيعاً', bestSub: 'من أكثر العطور مبيعاً في متجرنا.', seeAll: 'عرض الكل', before: 'السعر السابق', photos: 'صور العطر', theBottle: 'القارورة', theSet: 'المجموعة', theBox: 'العلبة', turnBox: 'أدر العلبة بإصبعك', askPrice: 'السعر عند الطلب', brand: 'الشركة',
   waAsk: (name: string) => `السلام عليكم، كم سعر ${name}؟ وهل هو متوفر؟`, askWa: 'اسأل عن السعر',
   finderNav: 'أي عطر يشبهك؟',
   details: 'تفاصيل العطر', choose: 'اختر عطراً',
@@ -37,6 +37,7 @@ const ar = {
   evolves: 'كيف يتغير على بشرتك', evolvesSub: 'حرّك المؤشر لترى ما الذي ستشمّه مع مرور الوقت.', now: 'عند الرش', after: 'بعد', hour: 'ساعة', min: 'دقيقة',
   idealFor: 'مثالي لـ', season: 'أفضل الفصول', whatsapp: 'اطلب عبر واتساب',
   waMsg: (name: string, qty: number) => `السلام عليكم، أريد طلب ${name} (الكمية: ${qty}).`,
+  by: (brand: string) => `من ${brand}`, inCommon: 'يشتركان في:',
   recent: 'شاهدته مؤخراً', delivery: 'التوصيل', payment: 'الدفع', contact: 'تواصل معنا', admin: 'دخول الإدارة', rights: 'نواكشوط، موريتانيا',
 };
 export type StoreCopy = typeof ar;
@@ -51,7 +52,7 @@ const fr: StoreCopy = {
   designerTitle: 'Parfums de créateurs', designerSub: 'Les grandes maisons de mode : Saint Laurent, Chanel, Armani, Gaultier et d’autres encore.', arabTitle: 'Parfums arabes', arabSub: 'Afnan, Lattafa, Rasasi, Rayhaan et les noms les plus connus du Golfe.', oursTitle: 'Notre collection', oursSub: 'Un parfum de chacune de nos marques.', nineTitle: 'La collection 9 PM au complet', nineSub: 'Du premier parfum du soir à Rebel et Elixir.',
   allBrandsPage: 'Toutes les marques', brandsLead: 'Touchez un logo pour découvrir l’histoire de la marque et tous ses parfums.', aboutBrand: 'À propos de la marque', origin: 'Origine', since: 'Depuis', ourPerfumes: 'En boutique', from: 'À partir de', brandAll: (name) => `Tous les parfums ${name}`, otherBrands: 'D’autres marques à découvrir',
   brands: 'Marques', brandsTitle: 'Nos marques', brandsSub: 'Choisissez une marque pour voir ses parfums et ses prix.', picksTitle: 'Notre sélection', nicheTitle: 'Parfums de niche', nicheSub: 'Xerjoff, Creed, Sospiro, Nishane, Goldfield & Banks et Thomas Kosmala.',
-  offersTitle: 'Offres', offersSub: (price) => `Des coffrets prêts à offrir et de petits formats dès ${price}.`, luxuryTitle: 'Parfums de luxe', luxurySub: 'Creed en tête, puis les plus raffinés de la boutique.', bestTitle: 'Meilleures ventes', bestSub: 'Les parfums que nos clients demandent le plus.', seeAll: 'Tout voir', before: 'Ancien prix', photos: 'Photos du parfum', theBottle: 'Flacon', theSet: 'Coffret', theBox: 'Boîte', turnBox: 'Faites tourner la boîte du doigt', askPrice: 'Prix sur demande', brand: 'Marque',
+  offersTitle: 'Offres', offersSub: (price) => `Des coffrets prêts à offrir et de petits formats dès ${price}.`, luxuryTitle: 'Parfums de luxe', luxurySub: 'Creed en tête, puis les plus raffinés de la boutique.', bestTitle: 'Meilleures ventes', bestSub: 'Parmi les parfums les plus vendus de la boutique.', seeAll: 'Tout voir', before: 'Ancien prix', photos: 'Photos du parfum', theBottle: 'Flacon', theSet: 'Coffret', theBox: 'Boîte', turnBox: 'Faites tourner la boîte du doigt', askPrice: 'Prix sur demande', brand: 'Marque',
   waAsk: (name) => `Bonjour, quel est le prix de ${name} ? Est-il disponible ?`, askWa: 'Demander le prix',
   finderNav: 'Trouver mon parfum',
   details: 'Voir le parfum', choose: 'Choisir un parfum',
@@ -78,6 +79,7 @@ const fr: StoreCopy = {
   evolves: 'Son évolution sur votre peau', evolvesSub: 'Déplacez le curseur pour découvrir ce que vous sentirez au fil des heures.', now: 'Dès la vaporisation', after: 'Après', hour: 'h', min: 'min',
   idealFor: 'Idéal pour', season: 'Saisons idéales', whatsapp: 'Commander sur WhatsApp',
   waMsg: (name, qty) => `Bonjour, je voudrais commander ${name} (quantité : ${qty}).`,
+  by: (brand) => `par ${brand}`, inCommon: 'En commun\u00a0:',
   recent: 'Vus récemment', delivery: 'Livraison', payment: 'Paiement', contact: 'Contact', admin: 'Espace administration', rights: 'Nouakchott, Mauritanie',
 };
 const en: StoreCopy = {
@@ -91,7 +93,7 @@ const en: StoreCopy = {
   designerTitle: 'Designer perfumes', designerSub: 'From the great fashion houses: Saint Laurent, Chanel, Armani, Gaultier and more.', arabTitle: 'Arabian perfumes', arabSub: 'Afnan, Lattafa, Rasasi, Rayhaan and the best-known names in the Gulf.', oursTitle: 'Our collection', oursSub: 'One perfume from every brand we carry.', nineTitle: 'The complete 9 PM collection', nineSub: 'From the original evening scent to Rebel and Elixir.',
   allBrandsPage: 'All brands', brandsLead: 'Tap a logo to read the brand’s story and see all its perfumes.', aboutBrand: 'About the brand', origin: 'Origin', since: 'Since', ourPerfumes: 'In our shop', from: 'From', brandAll: (name) => `All ${name} perfumes`, otherBrands: 'Other brands you may like',
   brands: 'Brands', brandsTitle: 'Our brands', brandsSub: 'Choose a brand to see its perfumes and prices.', picksTitle: 'Our picks', nicheTitle: 'Niche perfumes', nicheSub: 'Xerjoff, Creed, Sospiro, Nishane, Goldfield & Banks and Thomas Kosmala.',
-  offersTitle: 'Offers', offersSub: (price) => `Gift sets ready to give, and small sizes from ${price}.`, luxuryTitle: 'Luxury perfumes', luxurySub: 'Creed first, then the most refined on our shelves.', bestTitle: 'Best sellers', bestSub: 'The perfumes our customers ask for most.', seeAll: 'See all', before: 'Previous price', photos: 'Photos of the perfume', theBottle: 'Bottle', theSet: 'Set', theBox: 'Box', turnBox: 'Turn the box with your finger', askPrice: 'Price on request', brand: 'Brand',
+  offersTitle: 'Offers', offersSub: (price) => `Gift sets ready to give, and small sizes from ${price}.`, luxuryTitle: 'Luxury perfumes', luxurySub: 'Creed first, then the most refined on our shelves.', bestTitle: 'Best sellers', bestSub: 'Among the shop’s best-selling perfumes.', seeAll: 'See all', before: 'Previous price', photos: 'Photos of the perfume', theBottle: 'Bottle', theSet: 'Set', theBox: 'Box', turnBox: 'Turn the box with your finger', askPrice: 'Price on request', brand: 'Brand',
   waAsk: (name) => `Hello, how much is ${name}? Is it available?`, askWa: 'Ask for the price',
   finderNav: 'Find my perfume',
   details: 'See the perfume', choose: 'Choose a perfume',
@@ -118,6 +120,7 @@ const en: StoreCopy = {
   evolves: 'How it changes on your skin', evolvesSub: 'Move the slider to see what you will smell as the hours pass.', now: 'At first spray', after: 'After', hour: 'h', min: 'min',
   idealFor: 'Ideal for', season: 'Best seasons', whatsapp: 'Order on WhatsApp',
   waMsg: (name, qty) => `Hello, I’d like to order ${name} (quantity: ${qty}).`,
+  by: (brand) => `by ${brand}`, inCommon: 'In common:',
   recent: 'Recently viewed', delivery: 'Delivery', payment: 'Payment', contact: 'Contact', admin: 'Admin sign-in', rights: 'Nouakchott, Mauritania',
 };
 const COPY: Record<Locale, StoreCopy> = { ar, fr, en };

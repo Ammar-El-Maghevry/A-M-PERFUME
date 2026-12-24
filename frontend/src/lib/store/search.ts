@@ -13,21 +13,14 @@ import { currency, formatPrice } from './price';
  * What search engines and link previews read: titles, descriptions and pictures.
  * Prices and counts come from the shop's own lists, so they can never disagree with the page.
  */
+
 export interface PageWords { title: string; description: string }
 
-/** Other ways people write the shop's name, the likeliest first. Google asks for the bare domain at the end. */
-export const NAME_VARIANTS = [
-  'AM Perfume', 'A&M Parfum', 'A and M Perfume', 'AM Parfum', 'إيه آند إم برفيوم', 'إي أند إم برفيوم', 'اي ام برفيوم', 'am-perfume.store',
-];
+/** The shop's name with its city, its Arabic spelling and its usual short form. Google asks for the bare domain at the end. */
+export const NAME_VARIANTS = [`${SITE_NAME} Nouakchott`, 'إيه آند إم برفيوم', 'AM Perfume', 'am-perfume.store'];
 
 /** Short names people type for the big houses. */
 const SHORT: Partial<Record<string, string>> = { ysl: 'YSL', gaultier: 'JPG', 'dolce-gabbana': 'D&G', 'calvin-klein': 'CK' };
-
-const SEARCHES: Record<Locale, string[]> = {
-  ar: ['عطور نواكشوط', 'عطور موريتانيا', 'متجر عطور', 'عطور نيش', 'عطور رجالية', 'عطور نسائية', 'برفيوم', 'بارفان'],
-  fr: ['parfum Nouakchott', 'parfum Mauritanie', 'parfumerie Nouakchott', 'parfum de niche', 'parfum arabe', 'parfum homme', 'parfum femme'],
-  en: ['perfume Nouakchott', 'perfume Mauritania', 'perfume shop Nouakchott', 'niche perfume', 'Arabian perfume', 'fragrance'],
-};
 
 /** The line under the logo on the shop's own preview picture. */
 export const shareLine = (locale: Locale) => ({
@@ -50,6 +43,16 @@ export const homeWords = (locale: Locale): PageWords => ({
     description: `${SITE_NAME} is an online perfume shop in Nouakchott. Creed, Xerjoff, Chanel, Afnan and Lattafa, in full bottles or small sizes from 5\u00a0ml, delivered in Nouakchott.`,
   },
 })[locale];
+
+/** The page about the shop. Only what the shop itself has said. */
+export function aboutWords(locale: Locale): PageWords {
+  const count = perfumeCount(STORE_ITEMS.length, locale);
+  return {
+    ar: { title: `من نحن | ${SITE_NAME}، متجر عطور في نواكشوط`, description: `تعرّف على ${SITE_NAME}، متجر عطور على الإنترنت في نواكشوط، موريتانيا: ${count} من ${BRANDS.length} شركة، وكيف تطلب من الموقع أو عبر واتساب، وكيف تدفع ببنكيلي أو مصرفي أو سداد.` },
+    fr: { title: `À propos de ${SITE_NAME}, parfumerie en ligne à Nouakchott`, description: `${SITE_NAME} est une parfumerie en ligne à Nouakchott, en Mauritanie. ${count} de ${BRANDS.length} marques, commande sur le site ou par WhatsApp, paiement par Bankily, Masrvi ou Sedad.` },
+    en: { title: `About ${SITE_NAME}, an online perfume shop in Nouakchott`, description: `${SITE_NAME} is an online perfume shop in Nouakchott, Mauritania. ${count} from ${BRANDS.length} brands, orders on the site or by WhatsApp, payment by Bankily, Masrvi or Sedad.` },
+  }[locale];
+}
 
 const CATALOGUE: Record<Locale, Record<CategorySlug | 'all', string>> = {
   ar: { all: 'كل العطور وأسعارها', women: 'عطور نسائية', men: 'عطور رجالية', unisex: 'عطور للجنسين', oriental: 'عطور شرقية', limited: 'عطور بإصدار محدود' },
@@ -98,6 +101,14 @@ const FOR: Record<Locale, Partial<Record<CategorySlug, string>>> = {
 /** A name that already says it is a perfume. */
 const PERFUME = /parfum|toilette/i;
 
+/** The first wording that a search result shows whole. The company, the perfume and the city always stay. A long company name may become its usual short one, such as YSL, and only then the shop's name goes. */
+function perfumeTitle(names: string[], place: string, company: string, short = company, room = 65) {
+  const shorter = names.map((n) => n.replace(company, short));
+  const all = [...[...names, ...shorter].map((n) => `${n} ${place} | ${SITE_NAME}`), ...[...names, ...shorter].map((n) => `${n} ${place}`)];
+  // The marks around "9 PM" take no room on the screen.
+  return all.find((t) => t.replace(/[\u2066\u2069]/g, '').length <= room) ?? all[all.length - 1];
+}
+
 export function perfumeWords(p: StoreItem, locale: Locale): PageWords {
   const latin = fullName(p, locale === 'fr' ? 'fr' : 'en');
   const arabic = fullName(p, 'ar');
@@ -112,12 +123,14 @@ export function perfumeWords(p: StoreItem, locale: Locale): PageWords {
   const small = p.offers.length > 1 ? p.offers.reduce((a, b) => (b[1] < a[1] ? b : a)) : null;
   const prices = [p.offers[0], small].flatMap((o) => (o ? [price(o)] : [])).join(locale === 'ar' ? '، ' : ', ');
   const ask = { ar: 'السعر عند الطلب على واتساب', fr: 'prix sur demande sur WhatsApp', en: 'price on request on WhatsApp' }[locale];
-  const named = /[\u0600-\u06ff]/.test(p.nameAr) ? `${p.nameAr} ${p.nameAr.length + latin.length > 60 ? p.nameEn : latin}` : `${latin} ${brandOf(p)!.ar}`;
+  const named = /[\u0600-\u06ff]/.test(p.nameAr) ? `${p.nameAr} ${latin}` : `${latin} ${brandOf(p)!.ar}`;
+  const house = brandOf(p)!;
+  const isPerfume = isSet || PERFUME.test(latin);
   const pay = { ar: ['الدفع ببنكيلي أو مصرفي أو سداد.', 'التوصيل داخل نواكشوط.'], fr: ['Paiement par Bankily, Masrvi ou Sedad.', 'Livraison à Nouakchott.'], en: ['Pay with Bankily, Masrvi or Sedad.', 'Delivery in Nouakchott.'] }[locale];
   return {
-    ar: { title: `${isSet ? '' : 'عطر '}${named} | ${SITE_NAME}`, description: fit([`${arabic}${who} في نواكشوط: ${prices || ask}.`, opening, ...pay]) },
-    fr: { title: `${latin}${isSet || PERFUME.test(latin) ? '' : ', parfum'}${who || ' à Nouakchott'} | ${SITE_NAME}`, description: fit([`${latin}${who} à Nouakchott\u00a0: ${prices || ask}.`, opening, ...pay]) },
-    en: { title: `${latin}${isSet || PERFUME.test(latin) ? '' : ' perfume'}${who || ' in Nouakchott'} | ${SITE_NAME}`, description: fit([`${latin}${who} in Nouakchott: ${prices || ask}.`, opening, ...pay]) },
+    ar: { title: perfumeTitle(isSet ? [named] : [...(prices ? [`سعر عطر ${named}`] : []), `عطر ${named}`, named], 'في نواكشوط', house.name, SHORT[house.slug]), description: fit([`${arabic}${who} في نواكشوط: ${prices || ask}.`, opening, ...pay]) },
+    fr: { title: perfumeTitle([...(prices && !isPerfume ? [`${latin}\u00a0: parfum et prix`] : []), `${latin}${isPerfume ? '' : ', parfum'}${who}`, `${latin}${isPerfume ? '' : ', parfum'}`, latin], 'à Nouakchott', house.name, SHORT[house.slug]), description: fit([`${latin}${who} à Nouakchott\u00a0: ${prices || ask}.`, opening, ...pay]) },
+    en: { title: perfumeTitle([...(prices && !isPerfume ? [`${latin} perfume price`] : []), `${latin}${isPerfume ? '' : ' perfume'}${who}`, `${latin}${isPerfume ? '' : ' perfume'}`, latin], 'in Nouakchott', house.name, SHORT[house.slug]), description: fit([`${latin}${who} in Nouakchott: ${prices || ask}.`, opening, ...pay]) },
   }[locale];
 }
 
@@ -129,8 +142,6 @@ const sentences = (text: string) => text.split(/(?<=\.) /).filter(Boolean);
 const list = (items: string[], locale: Locale) =>
   locale === 'ar' ? items.join(' و') : items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${locale === 'fr' ? 'et' : 'and'} ${items[items.length - 1]}`;
 
-/** Google ignores this list, and some smaller search engines still read it. Only words that belong to the page. */
-const keywords = (locale: Locale, more: string[]) => [...new Set([...more, SITE_NAME, ...NAME_VARIANTS.slice(0, 7), ...SEARCHES[locale]])].map((w) => w.replace(/[\u2066\u2069]/g, ''));
 export const perfumeKeywords = (p: StoreItem) => [fullName(p, 'en'), fullName(p, 'ar'), p.nameEn, brandOf(p)!.name, brandOf(p)!.ar];
 export const brandKeywords = (b: (typeof BRANDS)[number]) => [b.name, b.ar, `parfum ${b.name}`, `عطور ${b.ar}`, ...(SHORT[b.slug] ? [SHORT[b.slug]!] : [])];
 
@@ -156,7 +167,6 @@ export function shareMeta(locale: Locale, words: PageWords, path?: string, previ
 /** Everything the head of a page that may appear in search results needs. `path` comes after the language. */
 export const pageMeta = (locale: Locale, path: string, words: PageWords, { preview, words: more = [] }: { preview?: string; words?: string[] } = {}): Metadata => ({
   ...words,
-  keywords: keywords(locale, more),
   alternates: { canonical: pageUrl(locale, path), languages: languageUrls(path) },
   ...shareMeta(locale, words, path, preview),
 });

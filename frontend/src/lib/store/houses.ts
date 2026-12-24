@@ -51,7 +51,7 @@ const HOUSES: Record<BrandSlug, House> = {
     'Fondée à Turin par Sergio Momo et Dominique Salvo. Elle est connue pour ses matières précieuses et ses flacons ouvragés. Naxos et Erba Pura sont ses parfums les plus célèbres.',
     'Founded in Turin by Sergio Momo and Dominique Salvo. It is known for precious materials and finely crafted bottles. Naxos and Erba Pura are its best-known scents.'] },
   hersh: { kind: 'arab', place: ['السعودية', 'Arabie saoudite', 'Saudi Arabia'], about: [
-    'دار عطور سعودية تُقدَّم عطورها لدى العز للعود. تعرفها من غطاء القارورة الذي يأخذ شكل التاج.',
+    'دار عطور سعودية تُقدَّم عطورها لدى العز للعود، ويُكتب اسمها أيضاً «هيرش». تعرفها من غطاء القارورة الذي يأخذ شكل التاج.',
     'Maison saoudienne présentée par Al Ezz Oud. On la reconnaît à ses bouchons en forme de couronne.',
     'A Saudi house presented by Al Ezz Oud. You can recognise it by its crown-shaped caps.'] },
   armaf: { kind: 'arab', since: 2010, place: DUBAI, about: [

@@ -40,11 +40,12 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
   const wished = mounted && inWishlist;
   const name = productName(product, locale);
   const text = productText(product, locale);
+  const brand = brandOf(product)!;
+  const maker = locale === 'ar' ? brand.ar : brand.name;
   const sale = isOnSale(product) ? product : null;
   const soldOut = sale !== null && sale.stock < 1;
   const [size, price] = product.offers[pick] ?? ['full', 0];
   const opening = openingOf(product.slug);
-  const brand = brandOf(product)!;
   const list = (items: string[]) => items.map((i) => term(i, locale)).join(locale === 'ar' ? '، ' : ', ');
 
   useEffect(() => {
@@ -60,7 +61,7 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
   };
 
   const facts = [
-    [c.brand, locale === 'ar' ? brand.ar : brand.name],
+    [c.brand, maker],
     [dict.product.concentration, term(product.concentration, locale)],
     [dict.product.size, product.offers.map(([s]) => sizeLabel(s, locale)).join(locale === 'ar' ? '، ' : ', ')],
     [dict.product.longevity, term(product.longevity, locale)],
@@ -77,14 +78,13 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
       </Gallery>
 
       <div className="st-buy">
-        <Link href={`/${locale}/brands/${brand.slug}`} className="st-buy-brand" aria-label={c.brandAll(locale === 'ar' ? brand.ar : brand.name)}><BrandMark slug={brand.slug} eager /></Link>
-        <h1>{name}</h1>
+        <Link href={`/${locale}/brands/${brand.slug}`} className="st-buy-brand" aria-label={c.brandAll(maker)}><BrandMark slug={brand.slug} eager /></Link>
+        <h1>{name}{fullName(product, locale) !== name && <small> {c.by(maker)}</small>}</h1>
         {sale ? (
           <>
             <p className="st-buy-price"><Price offer={product.offers[pick]} locale={locale} /></p>
-            <p className="st-buy-stock" data-low={sale.stock <= 5}>
-              {soldOut ? dict.product.outOfStock : sale.stock <= 5 ? c.left(sale.stock) : dict.product.inStock}
-            </p>
+            {/* Speaks only when a perfume runs low or out: the shop's stock is still a trial value. */}
+            {sale.stock <= 5 && <p className="st-buy-stock" data-low>{soldOut ? dict.product.outOfStock : c.left(sale.stock)}</p>}
           </>
         ) : (
           <p className="st-buy-price">{c.askPrice}</p>

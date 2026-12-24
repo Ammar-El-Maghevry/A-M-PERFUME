@@ -41,6 +41,7 @@ if (new Set(urls).size !== urls.length) say('sitemap', 'lists an address twice')
 
 const pages = new Map();
 const images = new Map();
+let offered = 0;
 await all(urls, async (url) => {
   if (!url.startsWith(`${site}/`)) return say(url, 'is on another site');
   const res = await get(local(url));
@@ -59,6 +60,8 @@ await all(urls, async (url) => {
   if (title.length < 20 || title.length > 85) say(url, `title of ${title.length} characters: ${title}`);
   if (description.length < 70 || description.length > 200) say(url, `description of ${description.length} characters: ${description}`);
   if (/undefined|null|NaN|Infinity/.test(title + description)) say(url, `a missing value in: ${title} / ${description}`);
+
+  if (meta('keywords').length) say(url, 'has a keywords tag');
 
   const canonical = links.filter((l) => l.rel === 'canonical').map((l) => l.href);
   if (canonical.length !== 1 || canonical[0] !== url) say(url, `canonical is ${canonical.join(', ') || 'missing'}`);
@@ -81,10 +84,14 @@ await all(urls, async (url) => {
   const path = url.slice(site.length + 3);
   if (path === '') { if (!kind('OnlineStore') || !kind('WebSite')) say(url, 'lacks the shop’s structured data'); }
   else if (!(kind('BreadcrumbList')?.itemListElement.length > 1)) say(url, 'lacks its breadcrumbs');
+  if (path === '/about' && kind('AboutPage')?.mainEntity?.['@id'] !== `${site}/#store`) say(url, 'does not say which shop it is about');
   if (path.startsWith('/products/')) {
+    if (!/Nouakchott|نواكشوط/.test(title)) say(url, `title without the city: ${title}`);
     const p = kind('Product');
     if (!p?.name || !p.image?.length || !p.brand?.name) say(url, 'lacks its Product data');
     for (const img of p?.image ?? []) images.set(img, images.get(img) ?? url);
+    if (p?.offers) offered += 1;
+    else if (!/WhatsApp|واتساب/.test(description)) say(url, 'has no offer and does not say to ask for the price');
     for (const o of p?.offers ?? []) {
       if (o.priceCurrency !== 'MRU' || !(o.price > 0)) say(url, `offer ${o.name} is not a price in MRU`);
       // The price must be one the visitor can read on the page.
@@ -126,6 +133,10 @@ await all(hidden, async (path) => {
   if (!tags(html, 'meta').some((m) => m.name === 'robots' && /noindex/.test(m.content))) say(path, 'may appear in search results');
   if (urls.includes(site + path)) say(path, 'is in the sitemap');
 });
+// The bare address is the Arabic home, for good.
+const root = await get(`${base}/`);
+const home = new URL(root.headers.get('location') ?? '/', base).pathname;
+if (root.status !== 308 || home !== '/ar') say('/', `answers ${root.status} to ${home} instead of 308 to /ar`);
 // Filtered lists point to the page that really holds them.
 const filters = { '?brand=afnan': '/brands/afnan', '?search=1': '/catalog', '?category=men&brand=afnan': '/catalog', '?category=nothing': '/catalog', '?utm_source=whatsapp': '/catalog' };
 await all(Object.keys(filters), async (q) => {
@@ -136,6 +147,7 @@ await all(Object.keys(filters), async (q) => {
 for (const path of ['/ar/products/no-such-perfume', '/fr/no-such-page']) if ((await get(base + path)).status !== 404) say(path, 'should answer 404');
 for (const path of ['/favicon.ico', '/apple-icon.png', '/icon.svg', '/manifest.webmanifest']) if ((await get(base + path)).status !== 200) say(path, 'is missing');
 
+console.log(`${offered} perfume pages give search engines a price.`);
 console.log(`${pages.size} of ${urls.length} pages and ${images.size} pictures read, heaviest preview ${Math.round(heaviest / 1000)} kB.`);
 if (problems.length || pages.size === 0) {
   console.error(problems.slice(0, 80).join('\n'));

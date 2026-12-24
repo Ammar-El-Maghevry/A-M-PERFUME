@@ -7,7 +7,7 @@ import type { BRANDS, StoreItem } from './brands';
 import { brandOf, fullName, productText, sizeLabel, term } from './content';
 import { getCopy } from './copy';
 import { PREVIEWS } from './previews';
-import { NAME_VARIANTS, homeWords, pageUrl } from './search';
+import { NAME_VARIANTS, aboutWords, homeWords, pageUrl } from './search';
 
 /**
  * Structured data (schema.org) for search engines. It only repeats what the pages say: no ratings, street address,
@@ -38,6 +38,19 @@ const trail = (locale: Locale, steps: [name: string, path: string][]) => ({
 });
 
 export const listFacts = (locale: Locale, name: string, path: string) => ({ '@context': 'https://schema.org', ...trail(locale, [[name, path]]) });
+
+/** `name` is the page's name as its own breadcrumb shows it. */
+export const aboutFacts = (locale: Locale, name: string) => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    trail(locale, [[name, '/about']]),
+    {
+      '@type': 'AboutPage', '@id': `${pageUrl(locale, '/about')}#page`, url: pageUrl(locale, '/about'), name: plain(aboutWords(locale).title),
+      description: aboutWords(locale).description, inLanguage: locale,
+      mainEntity: { '@type': 'OnlineStore', '@id': STORE_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+    },
+  ],
+});
 
 export const brandFacts = (locale: Locale, brand: (typeof BRANDS)[number]) => ({
   '@context': 'https://schema.org',

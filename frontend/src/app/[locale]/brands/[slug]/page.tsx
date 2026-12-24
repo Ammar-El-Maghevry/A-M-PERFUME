@@ -17,6 +17,7 @@ import { BrandDoors } from '@/components/store/BrandDoors';
 import { BrandMark } from '@/components/store/BrandMark';
 import { Facts } from '@/components/store/Facts';
 import { StoreCard } from '@/components/store/StoreCard';
+import { WhichOne } from '@/components/store/WhichOne';
 
 interface PageProps { params: Promise<{ locale: string; slug: string }> }
 
@@ -73,6 +74,7 @@ export default async function BrandPage({ params }: PageProps) {
             {front.map((s) => <span key={s} data-cover={s === brand.cover || undefined}><Bottle slug={s} sizes="(min-width: 900px) 200px, 30vw" priority={s === brand.cover} /></span>)}
           </div>
         </header>
+        <WhichOne brand={brand.slug} locale={locale} />
         {groups.map((g) => (
           <section key={g.title} className="st-section st-maison-list">
             <div className="st-wrap">
