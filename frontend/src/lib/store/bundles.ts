@@ -41,8 +41,8 @@ export const deliversFree = (lines: { product: StoreItem }[]) => lines.some((l) 
 export const contentsOf = (b: Bundle, locale: Locale) => b.parts.map((p) => productName(p, locale)).join(locale === 'ar' ? '، ' : ', ');
 
 const COPY = {
-  ar: { each: 'قارورة 10 مل من كل عطر', vials: (n: number) => `${n} × 10 مل`, inside: 'العطور في العرض', free: 'مجاني', freeDelivery: 'التوصيل مجاني', replay: 'أعد المشهد', skip: 'تخطَّ المشهد', others: 'عروض أخرى', othersLead: 'عروض ومجموعات هدايا من المتجر.' },
-  fr: { each: 'Flacons de 10\u00a0ml', vials: (n: number) => `${n} × 10\u00a0ml`, inside: 'Parfums de l’offre', free: 'gratuite', freeDelivery: 'Livraison gratuite', replay: 'Revoir la scène', skip: 'Passer', others: 'Autres offres', othersLead: 'Offres et coffrets cadeaux de la boutique.' },
-  en: { each: '10\u00a0ml vials', vials: (n: number) => `${n} × 10\u00a0ml`, inside: 'Perfumes in this offer', free: 'free', freeDelivery: 'Free delivery', replay: 'Play again', skip: 'Skip', others: 'Other offers', othersLead: 'Offers and gift sets from the shop.' },
+  ar: { each: 'قارورة 10 مل من كل عطر', vials: (n: number) => `${n} × 10 مل`, inside: 'العطور في العرض', free: 'مجاني', freeDelivery: 'التوصيل مجاني', inBox: 'القوارير داخل العلبة', replay: 'أعد المشهد', skip: 'تخطَّ المشهد', others: 'عروض أخرى', othersLead: 'عروض ومجموعات هدايا من المتجر.' },
+  fr: { each: 'Flacons de 10\u00a0ml', vials: (n: number) => `${n} × 10\u00a0ml`, inside: 'Parfums de l’offre', free: 'gratuite', freeDelivery: 'Livraison gratuite', inBox: 'Flacons du coffret', replay: 'Revoir la scène', skip: 'Passer', others: 'Autres offres', othersLead: 'Offres et coffrets cadeaux de la boutique.' },
+  en: { each: '10\u00a0ml vials', vials: (n: number) => `${n} × 10\u00a0ml`, inside: 'Perfumes in this offer', free: 'free', freeDelivery: 'Free delivery', inBox: 'Bottles in the box', replay: 'Play again', skip: 'Skip', others: 'Other offers', othersLead: 'Offers and gift sets from the shop.' },
 };
 export const bundleCopy = (locale: Locale) => COPY[locale];

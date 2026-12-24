@@ -53,6 +53,8 @@ describe('security headers', () => {
   it('keeps the location for the checkout and turns the camera and microphone off', async () => {
     const policy = (await headersFor('/fr/checkout'))['Permissions-Policy'].split(', ');
     expect(policy).toEqual(expect.arrayContaining(['geolocation=(self)', 'camera=()', 'microphone=()', 'payment=()']));
+    // The gift sets' silent films start by themselves, on this site only.
+    expect(policy).toContain('autoplay=(self)');
   });
 
   it.each(['/fr/admin', '/ar/admin/login', '/api/proof'])('never caches or indexes %s', async (path) => {

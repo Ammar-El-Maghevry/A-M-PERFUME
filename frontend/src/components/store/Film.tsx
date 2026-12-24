@@ -1,16 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { productName, type Locale } from '@/lib/i18n';
 import { bottleOf, openingOf } from '@/lib/store/bottles';
-import { turnOf } from '@/lib/store/boxes';
 import { bundleCopy, type Bundle } from '@/lib/store/bundles';
 import { currency, formatPrice } from '@/lib/store/price';
-import { Bottle } from './Bottle';
+import { insideOf } from '@/lib/store/sets';
 import { LogoLetters } from './BrandLogo';
 import { NameMark } from './NameMark';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from './OpenBottle';
-import { BoxFaces } from './TurnBox';
 
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -90,18 +89,74 @@ export function BundleFilm({ bundle, locale }: { bundle: Bundle; locale: Locale 
   );
 }
 
-/** The short film of a gift box: the closed box turns, the view travels over its picture, and it stands open. */
-export function SetFilm({ slug, name, alt, price, locale }: { slug: string; name: string; alt: string; price: number | null; locale: Locale }): ReactNode {
-  const { take, scene, done, skip, replay } = useScenes([2700, 3700]);
-  const turn = turnOf(slug)!;
+/** The film's own times, in seconds, fixed when the films were rendered: when the first bottle has the stage, for how long each does, and when the box is back. */
+const SHOW = 3.25;
+const EACH = 0.98;
+const BACK = 9.2;
+
+/**
+ * The short film of a gift box, made in 3D from Afnan's photos of the set: the box turns and opens, each bottle
+ * comes forward, and all return to the open box. The names over it follow the film's clock. It is silent, and a
+ * phone that refuses to start it (or a visitor who prefers no motion) sees its last picture.
+ */
+export function SetFilm({ slug, name, alt, price, locale }: { slug: string; name: string; alt: string; price: number | null; locale: Locale }) {
+  const { film, bottles } = insideOf(slug, locale);
+  const video = useRef<HTMLVideoElement>(null);
+  const [front, setFront] = useState(-1);
+  const [done, setDone] = useState(false);
+
+  const skip = () => { video.current?.pause(); setFront(-1); setDone(true); };
+  const play = () => {
+    const v = video.current!;
+    v.muted = true;
+    v.currentTime = 0;
+    setDone(false);
+    v.play().catch(() => setDone(true));
+  };
+  useEffect(() => {
+    if (still()) return setDone(true);
+    play();
+  }, []);
+  useEffect(() => {
+    if (done) return;
+    let frame = 0;
+    const follow = () => {
+      const t = video.current!.currentTime;
+      const i = Math.floor((t - SHOW + 0.12) / EACH);
+      setFront(i >= 0 && i < bottles.length ? i : -1);
+      if (t >= BACK) return setDone(true);
+      frame = requestAnimationFrame(follow);
+    };
+    frame = requestAnimationFrame(follow);
+    return () => cancelAnimationFrame(frame);
+  }, [done, bottles.length]);
+
   return (
-    <div className="st-film st-film-set" data-scene={scene} data-done={done || undefined} style={{ '--lid': turn.lid } as CSSProperties}>
-      <div key={take} className="st-film-spin" aria-hidden><div className="st-turn-box"><BoxFaces front={turn.front} side={turn.side} eager /></div></div>
-      {/* eslint-disable-next-line @next/next/no-img-element -- already the right size, and shown by the box as well */}
-      <img key={`pan-${take}`} className="st-film-pan" src={turn.front} alt="" draggable={false} />
-      <div className="st-film-open"><Bottle slug={slug} alt={alt} sizes="(min-width: 900px) 560px, 86vw" priority /></div>
+    <div className="st-film st-film-set" data-done={done || undefined}>
+      <video ref={video} muted playsInline preload="auto" poster={`${film}.webp`} aria-label={alt} disablePictureInPicture onError={() => setDone(true)}>
+        <source src={`${film}.webm`} type='video/webm; codecs="av01.0.04M.08"' />
+        <source src={`${film}.mp4`} type="video/mp4" />
+      </video>
+      {/* eslint-disable-next-line @next/next/no-img-element -- the film's last picture, for when it did not play to the end */}
+      <img className="st-film-last" src={`${film}-end.webp`} alt="" draggable={false} />
+      {bottles.map((b, i) => (
+        <p key={b.src} className="st-film-name" data-on={(!done && front === i) || undefined} aria-hidden><span>{b.name}</span>{b.slug && <NameMark slug={b.slug} locale={locale} />}</p>
+      ))}
       <EndTitle name={name} price={price} locale={locale} />
-      <FilmButton {...{ done, skip, replay, locale }} />
+      <FilmButton {...{ done, skip, replay: play, locale }} />
     </div>
+  );
+}
+
+/** The bottles of a gift box side by side. Those the shop also sells full size lead to their page. */
+export function SetInside({ slug, locale }: { slug: string; locale: Locale }) {
+  return (
+    <ul className="st-inside" aria-label={bundleCopy(locale).inBox}>
+      {insideOf(slug, locale).bottles.map((b) => {
+        // eslint-disable-next-line @next/next/no-img-element -- small cut-outs, already the right size
+        const picture = <><span><img src={b.src} alt="" loading="lazy" /></span>{b.name}</>;
+        return <li key={b.src}>{b.slug ? <Link href={`/${locale}/products/${b.slug}`}>{picture}</Link> : <div>{picture}</div>}</li>;
+      })}
+    </ul>
   );
 }

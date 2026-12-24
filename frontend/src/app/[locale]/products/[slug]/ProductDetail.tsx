@@ -5,14 +5,14 @@ import { useEffect, useRef, useState } from 'react';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { openingOf } from '@/lib/store/bottles';
-import { turnOf } from '@/lib/store/boxes';
 import type { StoreItem } from '@/lib/store/brands';
 import { brandOf, fullName, isOnSale, productText, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
+import { hasInside } from '@/lib/store/sets';
 import { NameMark } from '@/components/store/NameMark';
 import { BrandMark } from '@/components/store/BrandMark';
-import { SetFilm } from '@/components/store/Film';
+import { SetFilm, SetInside } from '@/components/store/Film';
 import { Gallery } from '@/components/store/Gallery';
 import { BagIcon, HeartIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from '@/components/store/OpenBottle';
@@ -77,7 +77,7 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
   return (
     <section className="st-product">
       <Gallery slug={product.slug} name={name} c={c} locale={locale}>
-        {turnOf(product.slug)
+        {hasInside(product.slug)
           ? <SetFilm slug={product.slug} name={name} alt={fullName(product, locale)} price={product.price} locale={locale} />
           : <OpenBottle ref={bottle} slug={product.slug} alt={fullName(product, locale)} sizes="(min-width: 900px) 420px, 60vw" open={open} priority />}
         {opening && <button type="button" className="st-stand-press" aria-label={`${c.pressLabel} ${name}`} onClick={press}><span>{c.press}</span></button>}
@@ -111,6 +111,7 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
           </fieldset>
         )}
         <p className="st-buy-text">{text.description}</p>
+        {hasInside(product.slug) && <SetInside slug={product.slug} locale={locale} />}
         {sale ? (
           <>
             <div className="st-buy-more">

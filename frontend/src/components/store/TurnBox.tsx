@@ -11,17 +11,16 @@ interface TurnBoxProps {
   active: boolean;
 }
 
-/** The six sides and the shadow, for an element with the class st-turn-box. */
-export function BoxFaces({ front, side, eager }: { front: string; side: string; eager?: boolean }) {
-  const loading = eager ? 'eager' : 'lazy';
+/** The six sides and the shadow. */
+function BoxFaces({ front, side }: { front: string; side: string }) {
   return (
     <>
       <i data-face="floor" />
       {/* eslint-disable @next/next/no-img-element -- faces of a CSS box, already the right size */}
-      <img data-face="front" src={front} alt="" loading={loading} draggable={false} />
-      <img data-face="back" src={side} alt="" loading={loading} draggable={false} />
-      <img data-face="left" src={side} alt="" loading={loading} draggable={false} />
-      <img data-face="right" src={side} alt="" loading={loading} draggable={false} />
+      <img data-face="front" src={front} alt="" loading="lazy" draggable={false} />
+      <img data-face="back" src={side} alt="" loading="lazy" draggable={false} />
+      <img data-face="left" src={side} alt="" loading="lazy" draggable={false} />
+      <img data-face="right" src={side} alt="" loading="lazy" draggable={false} />
       {/* eslint-enable @next/next/no-img-element */}
       <i data-face="top" />
       <i data-face="bottom" />

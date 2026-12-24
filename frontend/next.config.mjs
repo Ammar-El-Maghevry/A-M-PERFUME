@@ -26,10 +26,10 @@ const csp = Object.entries({
   'frame-ancestors': ["'none'"],
 }).map(([name, values]) => `${name} ${values.join(' ')}`).join('; ');
 
-/** The checkout asks for the location and copies the payment number. Nothing else is used. */
+/** The checkout asks for the location and copies the payment number. The gift sets' silent films start by themselves. Nothing else is used. */
 const permissions = [
-  'geolocation=(self)', 'clipboard-write=(self)',
-  ...['accelerometer', 'autoplay', 'camera', 'display-capture', 'encrypted-media', 'fullscreen', 'gyroscope', 'hid',
+  'geolocation=(self)', 'clipboard-write=(self)', 'autoplay=(self)',
+  ...['accelerometer', 'camera', 'display-capture', 'encrypted-media', 'fullscreen', 'gyroscope', 'hid',
     'magnetometer', 'microphone', 'midi', 'payment', 'picture-in-picture', 'publickey-credentials-get',
     'screen-wake-lock', 'serial', 'usb', 'xr-spatial-tracking'].map((name) => `${name}=()`),
 ].join(', ');
