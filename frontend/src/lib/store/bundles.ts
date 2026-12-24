@@ -9,8 +9,8 @@ export type Bundle = StoreItem & Product & { parts: StoreItem[] };
 const VIAL: Size = '10ml';
 
 /**
- * `price` is the owner's, in new ouguiya, and equals the vials bought one by one: the gain is the delivery,
- * so never show it as a saving. Carts on customers' phones hold the `id`, so never change one or give it to another offer.
+ * `price` is the owner's, in new ouguiya. For the first two it equals the vials bought one by one: their gain is the
+ * delivery, so never show it as a saving. Carts on customers' phones hold the `id`, so never change one or give it to another offer.
  */
 function bundle(id: number, slug: string, [nameAr, nameFr, nameEn]: [string, string, string], price: number, slugs: string[]): Bundle {
   const parts = slugs.map((s) => BRAND_PERFUMES.find((p) => p.slug === s)!);
@@ -22,6 +22,7 @@ function bundle(id: number, slug: string, [nameAr, nameFr, nameEn]: [string, str
 export const BUNDLES: Bundle[] = [
   bundle(9001, 'offer-french-avenue-duo', ['ثنائي فرنش أفينيو', 'Duo French Avenue', 'French Avenue duo'], 800, ['fa-liquid-brun', 'fa-vulcan-feu']),
   bundle(9002, 'offer-armani-afnan-trio', ['ثلاثي أرماني وأفنان', 'Trio Armani et Afnan', 'Armani and Afnan trio'], 1350, ['armani-stronger-with-you-intensely', 'afnan-lynked-freedom', 'afnan-turathi-blue']),
+  bundle(9003, 'offer-gaultier-afnan-davidoff-trio', ['ثلاثي غوتييه وأفنان ودافيدوف', 'Trio Gaultier, Afnan et Davidoff', 'Gaultier, Afnan and Davidoff trio'], 1250, ['jpg-le-male-elixir', 'afnan-9pm-rebel', 'davidoff-cool-water']),
 ];
 
 /** Every offer's slug starts with this. Its page's address leaves it out. */
