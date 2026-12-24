@@ -71,15 +71,32 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-nav-links a:hover { text-decoration: underline; text-underline-offset: 8px; }
 .st-nav-tools { grid-column: 3; justify-self: end; display: flex; align-items: center; margin-inline-end: -12px; }
 .st-nav-langs, .st-icon.st-wide-only { display: none; }
-.st-lang-pick { position: relative; width: auto; padding-inline: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; }
-.st-lang-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
-.st-lang-pick:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 8px; }
-.st-langs { display: flex; font-size: 14px; }
-.st-langs a { padding: 10px 7px; color: var(--soft); }
-.st-langs a:is(:hover, [aria-current]) { color: var(--ink); }
-.st-langs a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+.st-lang { position: relative; display: flex; align-items: center; height: 44px; }
+.st-lang-btn { display: flex; align-items: center; gap: 6px; height: 38px; padding-inline: 10px 8px; border-radius: 19px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; font-weight: 500; line-height: 1; transition: background-color 180ms, color 180ms, box-shadow 180ms; }
+.st-lang-btn::after { content: ''; position: absolute; inset: 0; }
+.st-lang-btn[aria-expanded='true'] { background: var(--ink); color: var(--paper); box-shadow: none; }
+.st-lang-btn svg { width: 18px; height: 18px; flex: none; }
+.st-lang-btn svg:last-child { width: 14px; height: 14px; transition: transform 260ms var(--ease); }
+.st-lang-btn:focus-visible { border-radius: 19px; }
+.st-lang-full { display: none; }
+.st-lang .st-lang-list { position: absolute; z-index: 2; top: calc(100% + 8px); inset-inline-start: 0; width: 212px; margin: 0; padding: 6px; list-style: none; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 22px 48px -12px rgb(60 30 12 / 0.34); transform-origin: top; animation: st-lang 260ms var(--ease); }
+.st-lang .st-lang-list[hidden] { display: none; }
+.st-lang-list li + li { margin-top: 2px; }
+.st-lang-list a { display: flex; align-items: center; gap: 12px; height: 52px; padding-inline: 8px 14px; border-radius: 14px; font-size: 17px; }
+.st-lang-list i { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--deep); font-size: 14px; font-weight: 500; font-style: normal; line-height: 1; }
+.st-lang-list svg { width: 18px; height: 18px; margin-inline-start: auto; }
+.st-lang-list a[aria-current] { background: var(--ink); color: var(--paper); }
+.st-lang-list a[aria-current] i { background: var(--paper); color: var(--ink); }
+@keyframes st-lang { from { opacity: 0; transform: translateY(-8px) scale(0.96); } }
+.st-langs { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; padding: 4px; border-radius: 26px; background: var(--deep); font-size: 15px; text-align: center; }
+.st-langs a { display: grid; place-items: center; height: 44px; border-radius: 22px; line-height: 1.2; }
+.st-langs a[aria-current] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .st-lang-btn:hover { box-shadow: inset 0 0 0 1.5px var(--ink); } .st-lang-list a:not([aria-current]):hover { background: var(--paper); } .st-langs a:not([aria-current]):hover { background: var(--paper); } }
+@media (max-width: 379px) { .st-lang-btn { padding-inline: 10px; } .st-lang-btn svg:last-child { display: none; } }
+@media (max-width: 359px) { .st-lang-btn { min-width: 38px; justify-content: center; } .st-lang-btn svg:first-child { display: none; } }
+@media (prefers-reduced-motion: reduce) { .st-lang .st-lang-list { animation: none; } }
 @media (min-width: 640px) { .st-icon.st-wide-only { display: inline-grid; } }
-@media (min-width: 1100px) { .st-nav-start { display: none; } .st-nav-links { display: flex; } .st-nav-langs { display: block; margin-inline-end: 6px; } }
+@media (min-width: 1100px) { .st-nav-start { display: none; } .st-nav-links { display: flex; } .st-nav-langs { display: block; margin-inline-end: 8px; } .st-lang-short { display: none; } .st-lang-full { display: inline; } .st-lang .st-lang-list { inset-inline: auto 0; } }
 
 /* Phone tabs, within reach of the thumb */
 .st-dock { position: fixed; z-index: 45; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 8px env(safe-area-inset-bottom); border-top: 1px solid var(--line); box-shadow: 0 -10px 30px rgb(60 30 12 / 0.07); }
