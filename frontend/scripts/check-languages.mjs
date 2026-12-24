@@ -76,9 +76,12 @@ const { houseOf } = load(join(src, 'lib/store/houses'));
 const { cityOptions } = load(join(src, 'lib/store/cities'));
 const { STORE_ITEMS, allNotes, productText, sizeLabel, term } = load(join(src, 'lib/store/content'));
 
+const { ERROR_COPY } = load(join(src, 'lib/store/errors'));
+
 const each = (make) => Object.fromEntries(LANGS.map((l) => [l, make(l)]));
 const from = (list) => Object.fromEntries(list);
 
+check('errors', ERROR_COPY);
 check('dict', each(getDict), (key) => /^(nav|catalog|product)\./.test(key));
 check('copy', each(getCopy));
 check('checkout', each(checkoutCopy));

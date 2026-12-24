@@ -2,12 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { defaultLocale, dir, isLocale } from '@/lib/i18n';
-
-const TEXT = {
-  ar: { title: 'حدث خطأ', body: 'تعذّر عرض هذه الصفحة. حاول مرة أخرى.', retry: 'إعادة المحاولة', home: 'العودة إلى الرئيسية', ref: 'رقم الخطأ' },
-  fr: { title: 'Une erreur est survenue', body: "Cette page n'a pas pu s'afficher. Réessayez.", retry: 'Réessayer', home: "Retour à l'accueil", ref: "Numéro de l'erreur" },
-  en: { title: 'Something went wrong', body: 'This page could not be shown. Please try again.', retry: 'Try again', home: 'Back to home', ref: 'Error number' },
-};
+import { ERROR_COPY } from '@/lib/store/errors';
 
 const link = { background: 'none', border: 0, borderBottom: '1px solid #1A1A1A', color: 'inherit', cursor: 'pointer', font: 'inherit', padding: '10px 4px', textDecoration: 'none' };
 
@@ -16,7 +11,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   const path = usePathname() ?? (typeof window === 'undefined' ? '' : window.location.pathname);
   const first = path.split('/')[1] ?? '';
   const locale = isLocale(first) ? first : defaultLocale;
-  const t = TEXT[locale];
+  const t = ERROR_COPY[locale];
   return (
     <html lang={locale} dir={dir(locale)}>
       <body style={{ background: '#F5EFE6', color: '#1A1A1A', fontFamily: 'system-ui, sans-serif', margin: 0 }}>
