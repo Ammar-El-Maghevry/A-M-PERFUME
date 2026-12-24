@@ -9,6 +9,7 @@ import type { StoreItem } from '@/lib/store/brands';
 import { brandOf, fullName, isOnSale, productText, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
+import { NameMark } from '@/components/store/NameMark';
 import { BrandMark } from '@/components/store/BrandMark';
 import { Gallery } from '@/components/store/Gallery';
 import { BagIcon, HeartIcon, WhatsAppIcon } from '@/components/store/Icons';
@@ -81,7 +82,10 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
 
       <div className="st-buy">
         <Link href={`/${locale}/brands/${brand.slug}`} className="st-buy-brand" aria-label={c.brandAll(maker)}><BrandMark slug={brand.slug} eager /></Link>
-        <h1>{name}{fullName(product, locale) !== name && <small> {c.by(maker)}</small>}</h1>
+        <div className="st-buy-title">
+          <h1>{name}{fullName(product, locale) !== name && <small> {c.by(maker)}</small>}</h1>
+          <NameMark slug={product.slug} locale={locale} />
+        </div>
         {sale ? (
           <>
             <p className="st-buy-price"><Price offer={product.offers[pick]} locale={locale} /></p>

@@ -11,6 +11,7 @@ import { Bottle } from './Bottle';
 import { LogoLetters } from './BrandLogo';
 import { BagIcon, PauseIcon, PlayIcon, WhatsAppIcon } from './Icons';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from './OpenBottle';
+import { NameMark } from './NameMark';
 import { PutBack } from './PutBack';
 import { SizePicker, shortSize, useSize } from './SizePicker';
 import { useAddToCart } from './useAddToCart';
@@ -161,6 +162,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
         <div key={product.id} className="st-swap st-hero-text" aria-live={auto ? 'off' : 'polite'}>
           <p className="st-kicker">{locale === 'ar' ? brand.ar : brand.name}</p>
           <h2><Link href={`/${locale}/products/${product.slug}`}>{name}</Link></h2>
+          <NameMark slug={product.slug} locale={locale} />
           <p className="st-hero-notes">{product.notes.top.slice(0, 3).map((n) => term(n, locale)).join(locale === 'ar' ? '، ' : ', ')}</p>
         </div>
         {/* Choosing a size stops the show, so the perfume stays while the shopper decides. */}

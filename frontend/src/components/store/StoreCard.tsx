@@ -11,6 +11,7 @@ import { getCopy } from '@/lib/store/copy';
 import { useWishlist } from '@/store/wishlistStore';
 import { Bottle } from './Bottle';
 import { BagIcon, HeartIcon, WhatsAppIcon } from './Icons';
+import { NameMark } from './NameMark';
 import { SizePicker, shortSize, useSize } from './SizePicker';
 import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
@@ -42,7 +43,7 @@ export function StoreCard({ product, locale, dict }: StoreCardProps) {
       <div className="st-tile"><Bottle slug={product.slug} sizes="(min-width: 900px) 190px, 38vw" /></div>
       <p className="st-kicker">{locale === 'ar' ? brand.ar : brand.name}</p>
       <h3 className="st-card-name"><Link href={`/${locale}/products/${product.slug}`}>{name}</Link></h3>
-      <p className="st-card-meta">{term(product.family, locale)}</p>
+      <div className="st-card-sub"><p className="st-card-meta">{term(product.family, locale)}</p><NameMark slug={product.slug} locale={locale} /></div>
       {isOnSale(product) && size && chosen ? (
         <>
           <SizePicker product={product} offers={offers} size={size} onPick={pick} locale={locale} dict={dict} />
