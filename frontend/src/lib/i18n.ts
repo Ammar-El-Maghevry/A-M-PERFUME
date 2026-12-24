@@ -16,6 +16,11 @@ export function productName(p: Pick<Product, 'nameFr' | 'nameAr' | 'nameEn'>, la
   return lang === 'ar' ? p.nameAr : lang === 'en' ? p.nameEn : p.nameFr;
 }
 
+/** "Total: 500", with the no-break space French puts before a colon. */
+export function labelled(label: string, value: string, lang: Locale): string {
+  return `${label}${lang === 'fr' ? '\u00a0' : ''}: ${value}`;
+}
+
 export function categoryName(c: Category, lang: Locale): string {
   return c[lang];
 }

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Dict } from '@/lib/dict';
-import type { Locale } from '@/lib/i18n';
+import { labelled, type Locale } from '@/lib/i18n';
 import { findItemBySlug } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { ChevronIcon } from './Icons';
@@ -62,11 +62,11 @@ export function Shelf({ slugs, locale, dict, title, lead, all }: ShelfProps) {
           <p className="st-lead">{lead}</p>
         </div>
         <div>
-          {all && <Link href={all} className="st-shelf-all" aria-label={`${c.seeAll}: ${title}`}>{c.seeAll}</Link>}
+          {all && <Link href={all} className="st-shelf-all" aria-label={labelled(c.seeAll, title, locale)}>{c.seeAll}</Link>}
           {!(edge.start && edge.end) && (
             <>
-              <button type="button" className="st-shelf-step" aria-label={`${c.prev}: ${title}`} disabled={edge.start} onClick={() => step(-1)}><ChevronIcon /></button>
-              <button type="button" className="st-shelf-step" aria-label={`${c.next}: ${title}`} disabled={edge.end} onClick={() => step(1)}><ChevronIcon /></button>
+              <button type="button" className="st-shelf-step" aria-label={labelled(c.prev, title, locale)} disabled={edge.start} onClick={() => step(-1)}><ChevronIcon /></button>
+              <button type="button" className="st-shelf-step" aria-label={labelled(c.next, title, locale)} disabled={edge.end} onClick={() => step(1)}><ChevronIcon /></button>
             </>
           )}
         </div>

@@ -71,7 +71,7 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
 
   return (
     <section className="st-product">
-      <Gallery slug={product.slug} name={name} c={c}>
+      <Gallery slug={product.slug} name={name} c={c} locale={locale}>
         <OpenBottle ref={bottle} slug={product.slug} alt={name} sizes="(min-width: 900px) 420px, 60vw" open={open} priority />
         {opening && <button type="button" className="st-stand-press" aria-label={`${c.pressLabel} ${name}`} onClick={press}><span>{c.press}</span></button>}
       </Gallery>

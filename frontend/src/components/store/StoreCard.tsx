@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { Dict } from '@/lib/dict';
-import { productName, type Locale } from '@/lib/i18n';
+import { labelled, productName, type Locale } from '@/lib/i18n';
 import { bottleOf } from '@/lib/store/bottles';
 import type { StoreItem } from '@/lib/store/brands';
 import { brandOf, isOnSale, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
@@ -48,14 +48,14 @@ export function StoreCard({ product, locale, dict }: StoreCardProps) {
         <>
           <ul className="st-card-prices">{shown.map((o) => <li key={o[0]}><small>{o[0] === 'full' ? c.theBottle : o[0] === 'set' ? c.theSet : sizeLabel(o[0], locale)}</small><span className="st-price"><Price offer={o} locale={locale} /></span></li>)}</ul>
           <div className="st-card-foot">
-            <button type="button" className="st-card-buy" disabled={soldOut} aria-label={`${c.buyNow}: ${name}`} onClick={() => buy(product, 1, main[0])}>{soldOut ? dict.product.outOfStock : c.buyNow}</button>
-            <button type="button" className="st-card-add" disabled={soldOut} aria-label={`${c.add}: ${name}`} onClick={() => add(product, 1, main[0])}><BagIcon /></button>
+            <button type="button" className="st-card-buy" disabled={soldOut} aria-label={labelled(c.buyNow, name, locale)} onClick={() => buy(product, 1, main[0])}>{soldOut ? dict.product.outOfStock : c.buyNow}</button>
+            <button type="button" className="st-card-add" disabled={soldOut} aria-label={labelled(c.add, name, locale)} onClick={() => add(product, 1, main[0])}><BagIcon /></button>
           </div>
         </>
       ) : (
-        <a className="st-card-ask" href={whatsappOrder(c.waAsk(name))} target="_blank" rel="noopener noreferrer" aria-label={`${c.askWa}: ${name}`}><WhatsAppIcon />{c.askWa}</a>
+        <a className="st-card-ask" href={whatsappOrder(c.waAsk(name))} target="_blank" rel="noopener noreferrer" aria-label={labelled(c.askWa, name, locale)}><WhatsAppIcon />{c.askWa}</a>
       )}
-      <button type="button" className="st-card-wish" aria-pressed={wished} aria-label={`${dict.product.addToWishlist}: ${name}`} onClick={() => toggle(product.id)}>
+      <button type="button" className="st-card-wish" aria-pressed={wished} aria-label={labelled(dict.product.addToWishlist, name, locale)} onClick={() => toggle(product.id)}>
         <HeartIcon on={wished} />
       </button>
     </article>

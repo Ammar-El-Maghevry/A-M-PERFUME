@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import type { Dict } from '@/lib/dict';
-import { productName, type Locale } from '@/lib/i18n';
+import { labelled, productName, type Locale } from '@/lib/i18n';
 import { bottleOf } from '@/lib/store/bottles';
 import { brandOf, findItemBySlug, isOnSale, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
@@ -146,7 +146,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
               onClick={isFront || Math.abs(steps) > 2 ? undefined : () => go(steps)}
             >
               <OpenBottle ref={isFront ? front : undefined} slug={p.slug} alt={isFront ? name : ''} sizes="(min-width: 900px) 340px, 56vw" open={isFront && open} live={Math.abs(steps) < 2} priority={i === 0} />
-              {isFront && <button type="button" className="st-ring-press" aria-label={`${c.pressLabel}: ${name}`} onClick={press} />}
+              {isFront && <button type="button" className="st-ring-press" aria-label={labelled(c.pressLabel, name, locale)} onClick={press} />}
             </div>
           );
         })}

@@ -272,6 +272,9 @@ const ROWS: (Row | null)[] = [
   ['rayhaan-vantage', 'rayhaan', 'Rayhaan Vantage', 'ريحان فانتج', 'unisex', 'Boisé Épicé', EDP, 'amber', 'Cardamome, Genièvre, Bergamote', 'Encens, Myrrhe', 'Cèdre, Patchouli, Vanille'],
 ];
 
+/** French names of the few products whose English name is a description. */
+const FRENCH: Record<string, string> = { 'dg-light-blue-set': 'Coffret Light Blue' };
+
 const split = (s: string) => (s ? s.split(', ') : []);
 
 /** A perfume as the storefront shows it. Price and stock are null until the shop sets them. */
@@ -284,7 +287,7 @@ export const BRAND_PERFUMES: StoreItem[] = ROWS.flatMap((row, i) => {
   const offers = PRICES[slug] ?? [];
   return [{
     id: 101 + i, slug, sku: `BR-${String(101 + i)}`, brand, image: `/cut/${fileOf(slug)}.webp`, categorySlug,
-    nameFr: name, nameAr, nameEn: name, tagline: '', description: '', family, concentration, size: offers[0]?.[0] ?? '',
+    nameFr: FRENCH[slug] ?? name, nameAr, nameEn: name, tagline: '', description: '', family, concentration, size: offers[0]?.[0] ?? '',
     longevity: '', sillage: '', seasons: [], occasions: [], notes, hue, accent: '',
     price: offers[0]?.[1] ?? null, stock: offers.length ? STOCK : null, offers,
   }];

@@ -1,12 +1,20 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
+import { getCopy } from '@/lib/store/copy';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CartView } from './CartView';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return { title: `${getCopy(locale).cartTitle} | A&M Perfume` };
 }
 
 export default async function CartPage({ params }: PageProps) {

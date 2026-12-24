@@ -6,7 +6,7 @@ import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
 import { CheckIcon, ChevronIcon, CopyIcon, ImageIcon, PinIcon, WhatsAppIcon } from '@/components/store/Icons';
 import type { Dict } from '@/lib/dict';
-import { productName, type Locale } from '@/lib/i18n';
+import { labelled, productName, type Locale } from '@/lib/i18n';
 import { checkoutCopy, newOrderNumber, payApps, shrink, type AppKey } from '@/lib/store/checkout';
 import { cityOptions, knownCity, OTHER_CITY } from '@/lib/store/cities';
 import { whatsappOrder, cartLines, sizeLabel } from '@/lib/store/content';
@@ -151,13 +151,13 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     const uploaded = draft.way === 'upload';
     const link = whatsappOrder([
       `${m.head} ${number}`, '',
-      ...lines.map((l) => `• ${productName(l.product, locale)} (${sizeLabel(l.size, locale)}) × ${l.quantity}: ${money(l.price * l.quantity)}`),
-      `${m.total}: ${money(total)}`, '',
-      ...(draft.name.trim() ? [`${m.name}: ${draft.name.trim()}`] : []), `${m.phone}: ${localNumber(draft.phone)}`,
-      `${m.place}: ${[draft.city === OTHER_CITY && draft.area.trim() ? '' : cities.find((o) => o.value === draft.city)!.label, draft.area.trim()].filter(Boolean).join(', ')}`,
-      ...(draft.map ? [`${m.map}: ${draft.map}`] : []), '',
-      `${m.paid}: ${app.name} (${app.number.replace(/ /g, '')})`,
-      uploaded ? `${m.proof}: ${draft.proof}` : m.later,
+      ...lines.map((l) => labelled(`• ${productName(l.product, locale)} (${sizeLabel(l.size, locale)}) × ${l.quantity}`, money(l.price * l.quantity), locale)),
+      labelled(m.total, money(total), locale), '',
+      ...(draft.name.trim() ? [labelled(m.name, draft.name.trim(), locale)] : []), labelled(m.phone, localNumber(draft.phone), locale),
+      labelled(m.place, [draft.city === OTHER_CITY && draft.area.trim() ? '' : cities.find((o) => o.value === draft.city)!.label, draft.area.trim()].filter(Boolean).join(', '), locale),
+      ...(draft.map ? [labelled(m.map, draft.map, locale)] : []), '',
+      labelled(m.paid, `${app.name} (${app.number.replace(/ /g, '')})`, locale),
+      uploaded ? labelled(m.proof, draft.proof, locale) : m.later,
     ].join('\n'));
     window.open(link, '_blank', 'noopener');
     try { localStorage.removeItem(DRAFT); } catch { /* storage unavailable */ }
@@ -239,11 +239,11 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
                 ))}
               </fieldset>
               <div className="st-co-transfer">
-                <button type="button" aria-label={`${c.copy}: ${c.to(app.name)} ${app.number}`} onClick={() => copy('number', app.number.replace(/ /g, ''))}>
+                <button type="button" aria-label={labelled(c.copy, `${c.to(app.name)} ${app.number}`, locale)} onClick={() => copy('number', app.number.replace(/ /g, ''))}>
                   <span><small aria-live="polite">{copied === 'number' ? c.copied : c.to(app.name)}</small><strong dir="ltr" key={app.key} className="st-swap">{app.number}</strong></span>
                   {copied === 'number' ? <CheckIcon /> : <CopyIcon />}
                 </button>
-                <button type="button" aria-label={`${c.copy}: ${c.amount} ${money(total)}`} onClick={() => copy('amount', String(total))}>
+                <button type="button" aria-label={labelled(c.copy, `${c.amount} ${money(total)}`, locale)} onClick={() => copy('amount', String(total))}>
                   <span><small aria-live="polite">{copied === 'amount' ? c.copied : c.amount}</small><strong>{money(total)}</strong></span>
                   {copied === 'amount' ? <CheckIcon /> : <CopyIcon />}
                 </button>
