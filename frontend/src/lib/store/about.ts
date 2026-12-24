@@ -5,38 +5,56 @@ import { perfumeCount } from './copy';
 
 /**
  * The words of the page about the shop, and the line under the first screen of the home page.
- * Only what the shop has confirmed: no prices, delivery times, founder, year or claims about other shops.
+ * Only what the shop has confirmed: a real shop in Nouakchott, at the address below, that also takes orders online.
+ * Not confirmed, so not said: opening hours, pickup, other branches, founder, year, delivery times or claims about other shops.
  * The steps follow the real checkout, so change them together with CheckoutFlow.tsx.
  */
+/** The shop on Google Maps, as its owner sent it. The address in words is in each language below. */
+export const SHOP_PLACE = { map: 'https://maps.app.goo.gl/TXtcaqAjB6jtkD6n9', latitude: 18.1366238, longitude: -15.9392163 };
+
 const brands = BRANDS.length;
 const count = (locale: Locale) => perfumeCount(STORE_ITEMS.length, locale);
 
 const ar = {
   nav: 'من نحن',
-  hello: 'أهلاً بك في A&M Perfume، متجر عطور على الإنترنت في نواكشوط، موريتانيا.',
-  title: 'متجر عطور من نواكشوط',
-  lead: `A&M Perfume (AM Perfume) متجر عطور على الإنترنت في نواكشوط، موريتانيا. عندنا ${count('ar')} من ${brands} شركة: عطور النيش، وعطور دور الأزياء، والعطور العربية. ومعظمها له حجم صغير أيضاً، لتجرّب أولاً.`,
-  stepsTitle: 'كيف تطلب',
+  hello: 'أهلاً بك في A&M Perfume، محل عطور في نواكشوط، ويمكن الطلب من هذا الموقع أيضاً.',
+  title: 'محل عطور في نواكشوط',
+  lead: `A&M Perfume (AM Perfume) محل عطور في نواكشوط، موريتانيا، وهذا موقعه على الإنترنت، لطلب عطرك من حيث أنت. نقدم لك ${count('ar')} من ${brands} شركة: عطور النيش، وعطور دور الأزياء، والعطور العربية. ولمعظمها حجم صغير أيضاً، لتجربة العطر أولاً.`,
+  visitTitle: 'زيارة محلنا',
+  visitStreet: 'المشروع، قرب مسجد بداه',
+  visitCity: 'نواكشوط، موريتانيا',
+  visitText: 'يسعدنا استقبالك. وقبل المجيء، تكفي رسالة على واتساب للسؤال عن الوقت المناسب.',
+  visitMap: 'فتح الموقع في خرائط جوجل',
+  visitAsk: 'للسؤال على واتساب',
+  newTab: '(في صفحة جديدة)',
+  stepsTitle: 'طريقة الطلب',
   steps: [
-    ['اختر عطرك وحجمه', 'أضفه إلى السلة. لا تحتاج إلى حساب.'],
-    ['اكتب رقمك ومكانك', 'رقم الهاتف والمدينة، ومعهما الحي أو موقعك على الخريطة إن أردت.'],
-    ['حوّل المبلغ', 'اختر تطبيق الدفع، فيظهر لك الرقم والمبلغ وتنسخهما بلمسة.'],
-    ['أرسل الطلب على واتساب', 'ارفع صورة التحويل في الموقع أو أرفقها في المحادثة. نتحقق من التحويل ثم نؤكد لك الطلب.'],
+    ['اختيار العطر والحجم', 'ثم إضافته إلى السلة، من دون حساب.'],
+    ['رقم هاتفك ومكانك', 'رقم الهاتف والمدينة، ومعهما الحي أو الموقع على الخريطة لمن أراد.'],
+    ['تحويل المبلغ', 'بعد اختيار تطبيق الدفع، يظهر لك الرقم والمبلغ، ونسخهما بلمسة.'],
+    ['إرسال الطلب على واتساب', 'مع صورة التحويل، في الموقع أو في المحادثة. نتحقق من التحويل ثم نؤكد لك الطلب.'],
   ] as [string, string][],
-  payTitle: 'تدفع من هاتفك',
-  payText: 'اختر التطبيق الذي تستعمله. يظهر لك رقم التحويل عند إتمام الطلب.',
+  payTitle: 'الدفع من هاتفك',
+  payText: 'بالتطبيق الموجود على هاتفك. يظهر لك رقم التحويل عند إتمام الطلب.',
   deliveryTitle: 'التوصيل في نواكشوط',
-  deliveryText: 'نوصل طلبك داخل نواكشوط، ونخبرك برسوم التوصيل عند تأكيد الطلب. إن كنت في مدينة أخرى فاسألنا أولاً.',
-  contactTitle: 'تحدث معنا',
-  contactText: 'عندك سؤال عن عطر أو عن طلبك؟ راسلنا على واتساب.',
+  deliveryText: 'نوصل طلبك داخل نواكشوط، ونخبرك برسوم التوصيل عند تأكيد الطلب. وللمدن الأخرى، يرجى سؤالنا أولاً.',
+  contactTitle: 'للتواصل معنا',
+  contactText: 'لأي سؤال عن عطر أو عن طلبك، نحن على واتساب.',
 };
 type AboutCopy = typeof ar;
 
 const fr: AboutCopy = {
   nav: 'Qui sommes-nous',
-  hello: 'Bienvenue chez A&M Perfume, parfumerie en ligne à Nouakchott, en Mauritanie.',
-  title: 'Une parfumerie de Nouakchott',
-  lead: `A&M Perfume (AM Perfume) est une parfumerie en ligne à Nouakchott, en Mauritanie. Nous proposons ${count('fr')} de ${brands} marques\u00a0: la niche, les grandes maisons de mode et les parfums arabes. La plupart existent aussi en petit format, pour essayer d’abord.`,
+  hello: 'Bienvenue chez A&M Perfume, votre parfumerie à Nouakchott, en boutique et en ligne.',
+  title: 'Votre parfumerie à Nouakchott',
+  lead: `A&M Perfume (AM Perfume) est une parfumerie de Nouakchott, en Mauritanie, où vous pouvez aussi commander en ligne. Nous vous proposons ${count('fr')} de ${brands} marques\u00a0: la niche, les grandes maisons de mode et les parfums arabes. La plupart existent aussi en petit format, pour essayer d’abord.`,
+  visitTitle: 'Notre boutique',
+  visitStreet: 'El Mechrou, près de la mosquée Bouddah',
+  visitCity: 'Nouakchott, Mauritanie',
+  visitText: 'Nous serons heureux de vous accueillir. Avant de venir, écrivez-nous sur WhatsApp pour convenir du bon moment.',
+  visitMap: 'Ouvrir dans Google Maps',
+  visitAsk: 'Nous écrire sur WhatsApp',
+  newTab: '(dans un nouvel onglet)',
   stepsTitle: 'Comment commander',
   steps: [
     ['Choisissez le parfum et le format', 'Ajoutez-le au panier. Aucun compte n’est nécessaire.'],
@@ -54,9 +72,16 @@ const fr: AboutCopy = {
 
 const en: AboutCopy = {
   nav: 'About us',
-  hello: 'Welcome to A&M Perfume, an online perfume shop in Nouakchott, Mauritania.',
-  title: 'A perfume shop from Nouakchott',
-  lead: `A&M Perfume (AM Perfume) is an online perfume shop in Nouakchott, Mauritania. We carry ${count('en')} from ${brands} brands: niche houses, fashion houses and Arabian perfumes. Most also come in a small size, so you can try them first.`,
+  hello: 'Welcome to A&M Perfume, your perfume shop in Nouakchott, in person and online.',
+  title: 'Your perfume shop in Nouakchott',
+  lead: `A&M Perfume (AM Perfume) is a perfume shop in Nouakchott, Mauritania, where you can also order online. We offer ${count('en')} from ${brands} brands: niche houses, fashion houses and Arabian perfumes. Most also come in a small size, so you can try them first.`,
+  visitTitle: 'Visit our shop',
+  visitStreet: 'El Mechrou, near the Bouddah mosque',
+  visitCity: 'Nouakchott, Mauritania',
+  visitText: 'We will be happy to welcome you. Before you come, send us a WhatsApp message to ask about a good time.',
+  visitMap: 'Open in Google Maps',
+  visitAsk: 'Ask us on WhatsApp',
+  newTab: '(in a new tab)',
   stepsTitle: 'How to order',
   steps: [
     ['Choose your perfume and size', 'Add it to your cart. You don’t need an account.'],

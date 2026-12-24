@@ -838,6 +838,13 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-about-top a:not(.st-btn) { display: block; }
 .st-about-top .st-bottle { width: 100%; height: auto; max-height: 190px; object-fit: contain; object-position: bottom; transform-origin: 50% 100%; transition: transform 500ms var(--ease); }
 @media (hover: hover) { .st-about-top li a:hover .st-bottle { transform: scale(1.06); } }
+.st-about-visit { display: grid; gap: 26px; }
+.st-place { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; border-radius: 24px 24px 0 0; border-bottom: var(--stroke) solid var(--ink); }
+.st-about-visit address { margin-top: 12px; color: var(--soft); font-size: 17px; font-style: normal; }
+.st-about-visit strong { display: block; color: var(--ink); font-size: 20px; font-weight: 500; line-height: 1.6; }
+.st-about-visit p { max-width: 46ch; margin-top: 12px; color: var(--soft); font-size: 17px; }
+.st-about-visit .st-row { margin-top: 22px; }
+@media (max-width: 599px) { .st-about-visit > div { order: -1; } .st-about-visit .st-btn { width: 100%; } }
 .st-about-steps { counter-reset: step; display: grid; margin-top: 26px !important; }
 .st-about-steps li { counter-increment: step; position: relative; padding-inline-start: 62px; padding-bottom: 30px; }
 .st-about-steps li::before { content: counter(step); position: absolute; z-index: 1; inset-block-start: 0; inset-inline-start: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px 14px 6px 6px; background: var(--ink); color: var(--paper); font: 400 22px/1 var(--st-display), serif; }
@@ -853,6 +860,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   .st-about-top { grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
   .st-about-top ul { padding: 90px 34px 0; border-radius: 170px 170px 0 0; }
   .st-about-top .st-bottle { max-height: 250px; }
+  .st-about-visit { grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
   .st-about-steps { grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 40px !important; }
   .st-about-steps li { padding: 62px 0 0; }
   .st-about-steps li:not(:last-child)::after { inset-block: 20px auto; inset-inline: 42px -30px; width: auto; height: 2px; }

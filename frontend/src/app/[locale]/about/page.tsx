@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getDict } from '@/lib/dict';
 import { isLocale, productName } from '@/lib/i18n';
-import { getAbout } from '@/lib/store/about';
+import { SHOP_PLACE, getAbout } from '@/lib/store/about';
 import { payApps } from '@/lib/store/checkout';
 import { WHATSAPP_CHAT, findItemBySlug } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
@@ -13,7 +13,8 @@ import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { Bottle } from '@/components/store/Bottle';
 import { Facts } from '@/components/store/Facts';
-import { WhatsAppIcon } from '@/components/store/Icons';
+import { PinIcon, WhatsAppIcon } from '@/components/store/Icons';
+import { PlaceArt } from '@/components/store/PlaceArt';
 
 interface PageProps { params: Promise<{ locale: string }> }
 
@@ -52,6 +53,21 @@ export default async function AboutPage({ params }: PageProps) {
             ))}
           </ul>
         </header>
+
+        <section className="st-section" id="visit">
+          <div className="st-wrap st-about-visit">
+            <PlaceArt />
+            <div>
+              <h2 className="st-h2">{a.visitTitle}</h2>
+              <address><strong>{a.visitStreet}</strong>{a.visitCity}</address>
+              <p>{a.visitText}</p>
+              <div className="st-row">
+                <a href={SHOP_PLACE.map} target="_blank" rel="noopener noreferrer" className="st-btn st-btn-solid"><PinIcon />{a.visitMap}<span className="st-sr">{` ${a.newTab}`}</span></a>
+                <a href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" className="st-btn st-btn-line"><WhatsAppIcon />{a.visitAsk}<span className="st-sr">{` ${a.newTab}`}</span></a>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <section className="st-section">
           <div className="st-wrap">

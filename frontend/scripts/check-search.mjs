@@ -82,7 +82,7 @@ await all(urls, async (url) => {
   const facts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, j]) => JSON.parse(j)).flatMap((j) => j['@graph'] ?? [j]);
   const kind = (t) => facts.find((f) => f['@type'] === t);
   const path = url.slice(site.length + 3);
-  if (path === '') { if (!kind('OnlineStore') || !kind('WebSite')) say(url, 'lacks the shop’s structured data'); }
+  if (path === '') { if (!kind('Store') || !kind('WebSite')) say(url, 'lacks the shop’s structured data'); }
   else if (!(kind('BreadcrumbList')?.itemListElement.length > 1)) say(url, 'lacks its breadcrumbs');
   if (path === '/about' && kind('AboutPage')?.mainEntity?.['@id'] !== `${site}/#store`) say(url, 'does not say which shop it is about');
   if (path.startsWith('/products/')) {

@@ -2,6 +2,7 @@ import { categoryName, type Locale } from '@/lib/i18n';
 import { CATEGORIES, WHATSAPP_NUMBER } from '@/lib/data';
 import { getDict } from '@/lib/dict';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { SHOP_PLACE, getAbout } from './about';
 import { bottleOf } from './bottles';
 import type { BRANDS, StoreItem } from './brands';
 import { brandOf, fullName, productText, sizeLabel, term } from './content';
@@ -10,21 +11,26 @@ import { PREVIEWS } from './previews';
 import { NAME_VARIANTS, aboutWords, homeWords, pageUrl } from './search';
 
 /**
- * Structured data (schema.org) for search engines. It only repeats what the pages say: no ratings, street address,
- * opening hours or stock, because the shop has not given any.
+ * Structured data (schema.org) for search engines. It only repeats what the pages say: no ratings,
+ * opening hours or stock, because the shop has not given any. The shop is a real one with a street address, so its type is
+ * Store, a LocalBusiness, and every mention of it carries the address that search engines ask of that type.
  */
 const STORE_ID = `${SITE_URL}/#store`;
+const shop = (locale: Locale) => ({
+  '@type': 'Store', '@id': STORE_ID, name: SITE_NAME,
+  address: { '@type': 'PostalAddress', streetAddress: getAbout(locale).visitStreet, addressLocality: 'Nouakchott', addressCountry: 'MR' },
+});
 const plain = (s: string) => s.replace(/[\u2066\u2069]/g, '');
 
 export const storeFacts = (locale: Locale) => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'OnlineStore', '@id': STORE_ID, name: SITE_NAME, alternateName: NAME_VARIANTS, url: `${SITE_URL}/`,
+      ...shop(locale), alternateName: NAME_VARIANTS, url: `${SITE_URL}/`,
       description: homeWords(locale).description,
       logo: `${SITE_URL}/share/icon-512.png`, image: `${SITE_URL}/share/${PREVIEWS[`shop-${locale}`]}`,
       telephone: `+${WHATSAPP_NUMBER}`,
-      address: { '@type': 'PostalAddress', addressLocality: 'Nouakchott', addressCountry: 'MR' },
+      geo: { '@type': 'GeoCoordinates', latitude: SHOP_PLACE.latitude, longitude: SHOP_PLACE.longitude }, hasMap: SHOP_PLACE.map,
       areaServed: { '@type': 'City', name: 'Nouakchott' },
     },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_NAME, alternateName: NAME_VARIANTS, url: `${SITE_URL}/`, inLanguage: ['ar', 'fr', 'en'], publisher: { '@id': STORE_ID } },
@@ -47,7 +53,7 @@ export const aboutFacts = (locale: Locale, name: string) => ({
     {
       '@type': 'AboutPage', '@id': `${pageUrl(locale, '/about')}#page`, url: pageUrl(locale, '/about'), name: plain(aboutWords(locale).title),
       description: aboutWords(locale).description, inLanguage: locale,
-      mainEntity: { '@type': 'OnlineStore', '@id': STORE_ID, name: SITE_NAME, url: `${SITE_URL}/` },
+      mainEntity: { ...shop(locale), url: `${SITE_URL}/` },
     },
   ],
 });
@@ -79,7 +85,7 @@ export function perfumeFacts(p: StoreItem, locale: Locale) {
         ...(p.offers.length ? {
           offers: p.offers.map(([size, price]) => ({
             '@type': 'Offer', name: `${name}, ${sizeLabel(size, locale).replace('\u00a0', ' ')}`, price, priceCurrency: 'MRU', url,
-            seller: { '@type': 'OnlineStore', '@id': STORE_ID, name: SITE_NAME },
+            seller: shop(locale),
           })),
         } : {}),
       },

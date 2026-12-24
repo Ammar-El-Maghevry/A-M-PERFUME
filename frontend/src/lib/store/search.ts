@@ -35,12 +35,12 @@ export const homeWords = (locale: Locale): PageWords => ({
     description: `${SITE_NAME} (إيه آند إم برفيوم) متجر عطور في نواكشوط. عطور كريد وزيرجوف وشانيل وأفنان ولطافة، قوارير كاملة وأحجام من 5 مل، مع التوصيل داخل نواكشوط.`,
   },
   fr: {
-    title: `${SITE_NAME} | Parfumerie en ligne à Nouakchott, Mauritanie`,
-    description: `${SITE_NAME}, votre parfumerie en ligne à Nouakchott. Creed, Xerjoff, Chanel, Afnan et Lattafa, en flacon entier ou en petit format dès 5\u00a0ml, livrés à Nouakchott.`,
+    title: `${SITE_NAME} | Parfumerie à Nouakchott, Mauritanie`,
+    description: `${SITE_NAME}, votre parfumerie à Nouakchott, en boutique et en ligne. Creed, Xerjoff, Chanel, Afnan et Lattafa, en flacon entier ou en petit format dès 5\u00a0ml, livrés à Nouakchott.`,
   },
   en: {
     title: `${SITE_NAME} | Perfume shop in Nouakchott, Mauritania`,
-    description: `${SITE_NAME} is an online perfume shop in Nouakchott. Creed, Xerjoff, Chanel, Afnan and Lattafa, in full bottles or small sizes from 5\u00a0ml, delivered in Nouakchott.`,
+    description: `${SITE_NAME} is a perfume shop in Nouakchott, in person and online. Creed, Xerjoff, Chanel, Afnan and Lattafa, in full bottles or small sizes from 5\u00a0ml, delivered in Nouakchott.`,
   },
 })[locale];
 
@@ -48,9 +48,9 @@ export const homeWords = (locale: Locale): PageWords => ({
 export function aboutWords(locale: Locale): PageWords {
   const count = perfumeCount(STORE_ITEMS.length, locale);
   return {
-    ar: { title: `من نحن | ${SITE_NAME}، متجر عطور في نواكشوط`, description: `تعرّف على ${SITE_NAME}، متجر عطور على الإنترنت في نواكشوط، موريتانيا: ${count} من ${BRANDS.length} شركة، وكيف تطلب من الموقع أو عبر واتساب، وكيف تدفع ببنكيلي أو مصرفي أو سداد.` },
-    fr: { title: `À propos de ${SITE_NAME}, parfumerie en ligne à Nouakchott`, description: `${SITE_NAME} est une parfumerie en ligne à Nouakchott, en Mauritanie. ${count} de ${BRANDS.length} marques, commande sur le site ou par WhatsApp, paiement par Bankily, Masrvi ou Sedad.` },
-    en: { title: `About ${SITE_NAME}, an online perfume shop in Nouakchott`, description: `${SITE_NAME} is an online perfume shop in Nouakchott, Mauritania. ${count} from ${BRANDS.length} brands, orders on the site or by WhatsApp, payment by Bankily, Masrvi or Sedad.` },
+    ar: { title: `من نحن | ${SITE_NAME}، متجر عطور في نواكشوط`, description: `تعرّف على ${SITE_NAME}، محل عطور في نواكشوط، موريتانيا، قرب مسجد بداه: ${count} من ${BRANDS.length} شركة، والطلب من الموقع أو عبر واتساب، والدفع ببنكيلي أو مصرفي أو سداد.` },
+    fr: { title: `À propos de ${SITE_NAME}, parfumerie à Nouakchott`, description: `${SITE_NAME} est une parfumerie de Nouakchott, près de la mosquée Bouddah. ${count} de ${BRANDS.length} marques, commande sur le site ou par WhatsApp, paiement par Bankily, Masrvi ou Sedad.` },
+    en: { title: `About ${SITE_NAME}, a perfume shop in Nouakchott`, description: `${SITE_NAME} is a perfume shop in Nouakchott, near the Bouddah mosque. ${count} from ${BRANDS.length} brands, orders on the site or by WhatsApp, payment by Bankily, Masrvi or Sedad.` },
   }[locale];
 }
 
