@@ -1,5 +1,5 @@
 import { CATEGORIES, WHATSAPP_NUMBER, type Product } from '@/lib/data';
-import { BRANDS, BRAND_PERFUMES, type Size, type StoreItem } from './brands';
+import { BRANDS, BRAND_PERFUMES, type Offer, type Size, type StoreItem } from './brands';
 import type { Locale } from '@/lib/i18n';
 import { kindOf } from './houses';
 import type { CartItem } from '@/store/cartStore';
@@ -154,6 +154,12 @@ export const findItem = (id: number) => STORE_ITEMS.find((p) => p.id === id);
 export const findItemBySlug = (slug: string) => STORE_ITEMS.find((p) => p.slug === slug);
 export type SaleItem = StoreItem & Product;
 export const isOnSale = (p: StoreItem): p is SaleItem => p.price !== null && p.stock !== null;
+
+/** The sizes to buy outside a perfume's page: the 100 ml (or the only full) bottle first, then 10 ml and 5 ml. */
+export function quickOffers(p: StoreItem): Offer[] {
+  const main = p.offers.find(([s]) => s === '100ml') ?? p.offers[0];
+  return p.offers.length ? [main, ...p.offers.filter((o) => o !== main && (o[0] === '10ml' || o[0] === '5ml'))] : [];
+}
 
 /** "100 ml", or "full bottle" while its volume is not confirmed. */
 export function sizeLabel(size: string, locale: Locale): string {

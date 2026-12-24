@@ -7,11 +7,11 @@ import { labelled, productName, type Locale } from '@/lib/i18n';
 import { bottleOf } from '@/lib/store/bottles';
 import { brandOf, findItemBySlug, isOnSale, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
-import { currency, formatPrice } from '@/lib/store/price';
 import { Bottle } from './Bottle';
 import { LogoLetters } from './BrandLogo';
 import { BagIcon, PauseIcon, PlayIcon, WhatsAppIcon } from './Icons';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from './OpenBottle';
+import { SizePicker, shortSize, useSize } from './SizePicker';
 import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
@@ -56,6 +56,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
   const product = RING[active];
   const name = productName(product, locale);
   const brand = brandOf(product)!;
+  const { offers, size, pick } = useSize(product);
 
   const later = useCallback((ms: number, run: () => void) => { timers.current.push(window.setTimeout(run, ms)); }, []);
   const clear = () => { timers.current.forEach(clearTimeout); timers.current = []; };
@@ -65,7 +66,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
     if (!autoNow.current) return;
     if (!seen.current || document.hidden) return later(1000, next);
     setOpen(false);
-    later(680, () => setTurn((t) => t + 1));
+    later(680, () => { if (autoNow.current) setTurn((t) => t + 1); });
   }), [later]);
 
   const openAndSpray = useCallback((wait: number) => {
@@ -154,18 +155,17 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
 
       <div className="st-hero-buy">
         <div key={product.id} className="st-swap st-hero-text" aria-live={auto ? 'off' : 'polite'}>
-          <div>
-            <p className="st-kicker">{locale === 'ar' ? brand.ar : brand.name}</p>
-            <h2><Link href={`/${locale}/products/${product.slug}`}>{name}</Link></h2>
-          </div>
-          <p className="st-price">{isOnSale(product) ? <>{formatPrice(product.price, locale)} <span>{currency(locale)}</span></> : c.askPrice}</p>
+          <p className="st-kicker">{locale === 'ar' ? brand.ar : brand.name}</p>
+          <h2><Link href={`/${locale}/products/${product.slug}`}>{name}</Link></h2>
           <p className="st-hero-notes">{product.notes.top.slice(0, 3).map((n) => term(n, locale)).join(locale === 'ar' ? '، ' : ', ')}</p>
         </div>
+        {/* Choosing a size stops the show, so the perfume stays while the shopper decides. */}
+        {isOnSale(product) ? <SizePicker product={product} offers={offers} size={size} onPick={(s) => { play(false); pick(s); }} locale={locale} dict={dict} /> : <p className="st-price">{c.askPrice}</p>}
         <div className="st-row">
           {isOnSale(product) ? (
             <>
-              <button type="button" className="st-btn st-btn-solid" disabled={product.stock < 1} onClick={() => buy(product)}>{c.buyNow}</button>
-              <button type="button" className="st-btn st-btn-line" disabled={product.stock < 1} onClick={() => add(product)}><BagIcon />{c.add}</button>
+              <button type="button" className="st-btn st-btn-solid" disabled={product.stock < 1} onClick={() => buy(product, undefined, size)}>{c.buyNow}{size && <small>{shortSize(size, locale)}</small>}</button>
+              <button type="button" className="st-btn st-btn-line" disabled={product.stock < 1} onClick={() => add(product, 1, size)}><BagIcon />{c.add}</button>
             </>
           ) : (
             <a className="st-btn st-btn-solid" href={whatsappOrder(c.waAsk(name))} target="_blank" rel="noopener noreferrer"><WhatsAppIcon />{c.askWa}</a>

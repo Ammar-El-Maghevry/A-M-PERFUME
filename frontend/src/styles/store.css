@@ -171,11 +171,12 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-ring-item::before { content: ''; position: absolute; left: -14%; right: -14%; bottom: -5%; height: 11%; background: radial-gradient(closest-side, rgb(60 30 12 / 0.42), rgb(60 30 12 / 0.12) 60%, transparent); }
 .st-ring-press { position: absolute; inset: -6% -8% 0; cursor: pointer; border-radius: 40px; touch-action: pan-y; }
 .st-hero-buy { width: 100%; padding-inline: 20px; }
-.st-hero-text { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 16px; text-align: start; }
+.st-hero-text { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 16px; text-align: start; }
 .st-hero-buy h2 { font-size: 29px; line-height: 1.35; }
-.st-hero-text .st-price { font-size: 25px; line-height: 1.6; white-space: nowrap; }
-.st-hero-text .st-price span { font-size: 15px; }
-.st-hero-notes { grid-column: 1 / -1; color: var(--soft); font-size: 15px; }
+.st-hero-notes { color: var(--soft); font-size: 15px; line-height: 1.5; }
+.st-hero-buy .st-pick { margin-top: 8px; }
+.st-hero-buy > .st-price { margin-top: 8px; font-size: 20px; }
+.st-hero-buy .st-btn small { font-size: 14px; font-weight: 400; opacity: 0.8; }
 .st-hero-buy .st-row { margin-top: 12px; flex-wrap: nowrap; }
 .st-hero-buy .st-btn { flex: 1; padding-inline: 12px; white-space: nowrap; }
 .st-hero-shelf { width: 100%; margin-top: 10px; }
@@ -199,7 +200,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   .st-hero-buy { width: auto; padding-inline-start: 34px; }
   .st-hero-text { grid-template-columns: 1fr; }
   .st-hero-buy h2 { font-size: clamp(36px, 3.4vw, 50px); }
-  .st-hero-text .st-price { order: 2; font-size: 30px; }
+  .st-hero-buy .st-pick { margin-top: 16px; }
   .st-hero-buy .st-row { margin-top: 18px; }
   .st-hero-shelf { grid-column: 1 / -1; margin-top: 0; }
 }
@@ -240,7 +241,8 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 @media (hover: hover) { .st-card-buy:hover { background: #33281f; } .st-card-add:hover { background: var(--ink); color: var(--paper); } }
 .st-card-wish { position: absolute; z-index: 2; inset-block-start: 8px; inset-inline-end: 8px; width: 44px; height: 44px; display: grid; place-items: center; }
 .st-card-wish[aria-pressed='true'] svg { animation: st-pop 360ms var(--ease); }
-.st-card-ask { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; }
+.st-card-ask { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 46px; padding-inline: 8px; margin-top: auto; border-radius: 12px; box-shadow: inset 0 0 0 1.5px currentColor; font-size: 15px; font-weight: 500; line-height: 1.25; }
+.st-card-ask svg { flex: none; width: 20px; height: 20px; }
 .st-card-ask:hover { text-decoration: underline; text-underline-offset: 6px; }
 
 /* Evening shelves: the page turns to night */
@@ -305,12 +307,49 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-buy-brand .st-mark { object-position: left center; }
 [dir='rtl'] .st-buy-brand .st-mark { object-position: right center; }
 
-/* Under each perfume: the 100 ml price and the 10 ml price */
-.st-card-prices { margin-top: auto !important; padding-top: 6px !important; }
-.st-card-prices li { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; white-space: nowrap; }
-.st-card-prices small { color: var(--soft); font-size: 14px; }
-.st-card .st-card-prices .st-price { font-size: clamp(16px, 4.4vw, 19px); margin: 0; padding: 0; }
-.st-card-prices li + li .st-price { font-weight: 400; }
+/* The sizes and their prices: the main bottle across, the small ones side by side under it */
+.st { --rim: #cdb5a6; --on: #fff; }
+.st-night { --rim: #6b564a; --on: #33281f; }
+.st-pick { container-type: inline-size; position: relative; z-index: 2; display: grid; grid-template: 46px 50px / repeat(2, minmax(0, 1fr)); gap: 6px; }
+.st-pick > :is(label, div) { position: relative; display: grid; min-width: 0; }
+.st-pick > :first-of-type, .st-pick[data-n='2'] > label { grid-column: 1 / -1; }
+.st-pick > div { grid-row: 1 / -1; }
+.st-pick label { cursor: pointer; }
+.st-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.st-pick > * > span { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--rim); line-height: 1.3; white-space: nowrap; transition: background-color 180ms, box-shadow 180ms; }
+.st-pick s { display: block; margin: 0 !important; line-height: 1; text-align: center; }
+.st-pick > div > span { box-shadow: none; gap: 5px; background: color-mix(in srgb, var(--rim) 24%, transparent); }
+.st-pick small { color: var(--soft); font-size: 13px; line-height: 1.2; }
+.st .st-pick .st-price { margin: 0; padding: 0; font-size: 14px; font-weight: 400; line-height: 1.2; }
+.st .st-pick .st-price span { font-size: 11px; }
+.st .st-pick > :first-of-type .st-price { font-size: 16px; font-weight: 500; }
+.st-pick input:checked + span { background: var(--on); box-shadow: inset 0 0 0 2px currentColor; }
+.st-pick input:checked + span small { color: inherit; }
+.st-pick input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (hover: hover) { .st-pick label:hover input:not(:checked) + span { box-shadow: inset 0 0 0 1px currentColor; } }
+/* In the narrowest cards the currency stands on the main price only. */
+@container (max-width: 159px) { .st .st-pick[data-n='3'] > label:not(:first-of-type) .st-price span { display: none; } }
+@container (min-width: 160px) {
+  .st-pick > label:first-of-type > span, .st-pick[data-n='2'] > label > span { flex-direction: row; justify-content: space-between; padding-inline: 11px; }
+  .st-pick > label:first-of-type s, .st-pick[data-n='2'] s { text-align: end; }
+  .st-pick > label:first-of-type small, .st-pick[data-n='2'] small { font-size: 14px; }
+  .st .st-pick > :first-of-type .st-price { font-size: 17px; }
+}
+@container (min-width: 210px) { .st .st-pick .st-price { font-size: 15.5px; } .st .st-pick > :first-of-type .st-price { font-size: 19px; } .st .st-pick .st-price span { font-size: 12.5px; } }
+@media (max-width: 899px) {
+  .st-hero-text { grid-template-columns: auto minmax(0, 1fr); }
+  .st-hero-text h2 { grid-area: 2 / 1 / auto / -1; }
+  .st-hero-notes { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: end; }
+  .st-hero-buy .st-pick { grid-template: 54px / none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .st-hero-buy .st-pick > label:nth-of-type(n) { grid-area: auto; }
+  .st-hero-buy .st-pick > label:nth-of-type(n) > span { flex-direction: column; justify-content: center; padding: 0; }
+  .st .st-hero-buy .st-pick .st-price { font-size: clamp(13.5px, 4.1vw, 17px); }
+  .st .st-hero-buy .st-pick .st-price span { font-size: 11px; }
+}
+.st-card .st-pick { margin-top: auto; }
+.st-card-meta { padding-bottom: 8px; }
+.st-card-buy { align-content: center; line-height: 1.25; }
+.st-card-buy small { font-size: 12.5px; font-weight: 400; opacity: 0.8; }
 
 /* Shelves */
 .st-offers { background: var(--deep); --tile: #fdf1ea; --line: #d9bfaf; }
@@ -328,9 +367,9 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   [dir='rtl'] .st-shelf-step:last-child svg { transform: rotate(90deg); }
 }
 .st-shelf { --col: min(64vw, 270px); }
-.st-shelf[data-waiting] { height: calc(var(--col) * 1.2 + 200px); }
+.st-shelf[data-waiting] { height: calc(var(--col) * 1.2 + 253px); }
 @media (max-width: 899px) { .st-shelf { --col: 44vw; } .st-shelf > div { gap: 12px; } }
-@media (min-width: 1240px) { .st-shelf { --col: 229px; } .st-shelf[data-waiting] { height: 483px; } }
+@media (min-width: 1240px) { .st-shelf { --col: 229px; } .st-shelf[data-waiting] { height: 535px; } }
 :is(.st-price, .st-buy-price) s { font-size: 0.76em; font-weight: 400; color: var(--soft); margin-inline-end: 6px; text-decoration-thickness: 1.5px; }
 
 /* How to pay: each step shows the screen the shopper will meet */
@@ -378,7 +417,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-match > a { justify-self: center; display: block; height: 250px; }
 .st-match-text { display: grid; gap: 4px; min-width: 0; }
 .st-match strong { font: 400 clamp(25px, 6.4vw, 34px)/1.35 var(--st-display), serif; }
-.st-match :is(small, .st-match-text > span) { color: var(--soft); font-size: 15px; }
+.st-match-text > :is(small, span) { color: var(--soft); font-size: 15px; }
 .st-match .st-price { font-size: 22px; }
 @media (max-width: 480px) { .st-match { padding: 34px 16px 22px; gap: 26px; grid-template-columns: 1fr 1.05fr; } .st-match > a { height: 190px; justify-self: end; margin-right: 34px; } }
 .st-also { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -684,10 +723,8 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 
 /* The smallest phones: French words and six-figure prices need the room. */
 @media (max-width: 359px) {
-  .st-card-prices li { gap: 3px; }
-  .st-card .st-card-prices small { font-size: 12.5px; }
-  .st-card .st-card-prices .st-price { font-size: 14.5px; }
-  .st-card .st-card-prices .st-price span { font-size: 10.5px; }
+  .st-match { gap: 12px; }
+  .st-match .st-card-buy { font-size: 14px; }
   .st-lang-pick span { display: none; }
   .st-house > * { min-width: 0; }
   .st-house .st-btn { white-space: normal; text-align: center; }

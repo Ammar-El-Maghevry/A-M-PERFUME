@@ -12,6 +12,7 @@ import { Bottle } from './Bottle';
 import { LogoMark } from './BrandLogo';
 import { BagIcon } from './Icons';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from './OpenBottle';
+import { SizePicker, shortSize, useSize } from './SizePicker';
 import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
@@ -66,6 +67,7 @@ export function ScentFinder({ locale, dict }: { locale: Locale; dict: Dict }) {
     [answers],
   );
   const best = results[0];
+  const { offers, size, pick } = useSize(best);
 
   // The answer introduces itself: its cap comes off and it sprays once.
   useEffect(() => {
@@ -128,10 +130,10 @@ export function ScentFinder({ locale, dict }: { locale: Locale; dict: Dict }) {
                   <span>{productText(best, locale).tagline}</span>
                   {isOnSale(best) && (
                     <>
-                      <p className="st-price">{formatPrice(best.price, locale)} <span>{currency(locale)}</span></p>
+                      <SizePicker product={best} offers={offers} size={size} onPick={pick} locale={locale} dict={dict} />
                       <div className="st-card-foot">
-                        <button type="button" className="st-card-buy" onClick={() => buy(best)}>{c.buyNow}</button>
-                        <button type="button" className="st-card-add" aria-label={labelled(c.add, productName(best, locale), locale)} onClick={() => add(best)}><BagIcon /></button>
+                        <button type="button" className="st-card-buy" onClick={() => buy(best, undefined, size)}>{c.buyNow}{size && <small>{shortSize(size, locale)}</small>}</button>
+                        <button type="button" className="st-card-add" aria-label={labelled(c.add, productName(best, locale), locale)} onClick={() => add(best, 1, size)}><BagIcon /></button>
                       </div>
                     </>
                   )}

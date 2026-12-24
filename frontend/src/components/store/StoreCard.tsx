@@ -11,7 +11,7 @@ import { getCopy } from '@/lib/store/copy';
 import { useWishlist } from '@/store/wishlistStore';
 import { Bottle } from './Bottle';
 import { BagIcon, HeartIcon, WhatsAppIcon } from './Icons';
-import { Price } from './Price';
+import { SizePicker, shortSize, useSize } from './SizePicker';
 import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
@@ -33,9 +33,8 @@ export function StoreCard({ product, locale, dict }: StoreCardProps) {
   const wished = mounted && inWishlist;
   const name = productName(product, locale);
   const brand = brandOf(product)!;
-  // Outside, two prices are enough: the 100 ml bottle (or the only full one) and the 10 ml.
-  const main = product.offers.find(([s]) => s === '100ml') ?? product.offers[0];
-  const shown = [main, ...product.offers.filter((o) => o[0] === '10ml' && o !== main)];
+  const { offers, size, pick } = useSize(product);
+  const chosen = size && `${name}${locale === 'ar' ? '، ' : ', '}${sizeLabel(size, locale)}`;
   const soldOut = isOnSale(product) && product.stock < 1;
 
   return (
@@ -44,12 +43,12 @@ export function StoreCard({ product, locale, dict }: StoreCardProps) {
       <p className="st-kicker">{locale === 'ar' ? brand.ar : brand.name}</p>
       <h3 className="st-card-name"><Link href={`/${locale}/products/${product.slug}`}>{name}</Link></h3>
       <p className="st-card-meta">{term(product.family, locale)}</p>
-      {isOnSale(product) ? (
+      {isOnSale(product) && size && chosen ? (
         <>
-          <ul className="st-card-prices">{shown.map((o) => <li key={o[0]}><small>{o[0] === 'full' ? c.theBottle : o[0] === 'set' ? c.theSet : sizeLabel(o[0], locale)}</small><span className="st-price"><Price offer={o} locale={locale} /></span></li>)}</ul>
+          <SizePicker product={product} offers={offers} size={size} onPick={pick} locale={locale} dict={dict} />
           <div className="st-card-foot">
-            <button type="button" className="st-card-buy" disabled={soldOut} aria-label={labelled(c.buyNow, name, locale)} onClick={() => buy(product, 1, main[0])}>{soldOut ? dict.product.outOfStock : c.buyNow}</button>
-            <button type="button" className="st-card-add" disabled={soldOut} aria-label={labelled(c.add, name, locale)} onClick={() => add(product, 1, main[0])}><BagIcon /></button>
+            <button type="button" className="st-card-buy" disabled={soldOut} aria-label={labelled(soldOut ? dict.product.outOfStock : c.buyNow, chosen, locale)} onClick={() => buy(product, 1, size)}>{soldOut ? dict.product.outOfStock : <>{c.buyNow}<small>{shortSize(size, locale)}</small></>}</button>
+            <button type="button" className="st-card-add" disabled={soldOut} aria-label={labelled(c.add, chosen, locale)} onClick={() => add(product, 1, size)}><BagIcon /></button>
           </div>
         </>
       ) : (
