@@ -20,7 +20,7 @@ export function Footer({ locale, dict }: FooterProps) {
       <div className="st-lineup" role="group" aria-label={c.allPerfumes}>
         <ul>
           {EVERYTHING.map((p) => (
-            <li key={p.id}><Link href={`${home}/products/${p.slug}`} aria-label={productName(p, locale)} prefetch={false} tabIndex={-1}><Bottle slug={p.slug} sizes="64px" /></Link></li>
+            <li key={p.id}><Link href={`${home}/products/${p.slug}`} aria-label={productName(p, locale)} prefetch={false} tabIndex={-1}><Bottle slug={p.slug} alt={productName(p, locale)} sizes="64px" /></Link></li>
           ))}
         </ul>
       </div>

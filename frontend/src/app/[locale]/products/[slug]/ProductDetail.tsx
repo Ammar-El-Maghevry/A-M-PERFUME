@@ -6,7 +6,7 @@ import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
 import { openingOf } from '@/lib/store/bottles';
 import type { StoreItem } from '@/lib/store/brands';
-import { brandOf, isOnSale, productText, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
+import { brandOf, fullName, isOnSale, productText, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { BrandMark } from '@/components/store/BrandMark';
@@ -72,7 +72,7 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
   return (
     <section className="st-product">
       <Gallery slug={product.slug} name={name} c={c} locale={locale}>
-        <OpenBottle ref={bottle} slug={product.slug} alt={name} sizes="(min-width: 900px) 420px, 60vw" open={open} priority />
+        <OpenBottle ref={bottle} slug={product.slug} alt={fullName(product, locale)} sizes="(min-width: 900px) 420px, 60vw" open={open} priority />
         {opening && <button type="button" className="st-stand-press" aria-label={`${c.pressLabel} ${name}`} onClick={press}><span>{c.press}</span></button>}
       </Gallery>
 

@@ -4,9 +4,12 @@ import { CATEGORIES } from '@/lib/data';
 import { BRANDS } from '@/lib/store/brands';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
-import { getCopy } from '@/lib/store/copy';
+import { STORE_CATEGORIES } from '@/lib/store/content';
+import { listFacts } from '@/lib/store/facts';
+import { brandWords, catalogueWords, pageMeta } from '@/lib/store/search';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { Facts } from '@/components/store/Facts';
 import { CatalogView } from './CatalogView';
 
 interface PageProps {
@@ -15,10 +18,14 @@ interface PageProps {
   searchParams: Promise<Record<'category' | 'brand' | 'search', string | string[] | undefined>>;
 }
 
-export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
-  const { locale } = await params;
+export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
+  const [{ locale }, { category, brand, search }] = await Promise.all([params, searchParams]);
   if (!isLocale(locale)) return {};
-  return { title: `${getDict(locale).catalog.title} | A&M Perfume`, description: getCopy(locale).catalogLead };
+  // A company's perfumes already have their own page, a category is a page of its own, and any other mix is the catalogue again.
+  const house = !category && !search && BRANDS.find((b) => b.slug === brand);
+  if (house) return pageMeta(locale, `/brands/${house.slug}`, brandWords(house, locale), { preview: `brand-${house.slug}` });
+  const one = !brand && !search && STORE_CATEGORIES.find((c) => c.slug === category);
+  return pageMeta(locale, one ? `/catalog?category=${one.slug}` : '/catalog', catalogueWords(locale, one ? one.slug : 'all'));
 }
 
 export default async function CatalogPage({ params, searchParams }: PageProps) {
@@ -33,6 +40,7 @@ export default async function CatalogPage({ params, searchParams }: PageProps) {
 
   return (
     <>
+      <Facts data={listFacts(locale, dict.nav.catalog, '/catalog')} />
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <CatalogView

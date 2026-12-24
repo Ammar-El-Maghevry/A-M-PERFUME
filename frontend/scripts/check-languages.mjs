@@ -77,6 +77,7 @@ const { cityOptions } = load(join(src, 'lib/store/cities'));
 const { STORE_ITEMS, allNotes, productText, sizeLabel, term } = load(join(src, 'lib/store/content'));
 
 const { ERROR_COPY } = load(join(src, 'lib/store/errors'));
+const { brandWords, brandsWords, catalogueWords, homeWords, perfumeWords, shareLine } = load(join(src, 'lib/store/search'));
 
 const each = (make) => Object.fromEntries(LANGS.map((l) => [l, make(l)]));
 const from = (list) => Object.fromEntries(list);
@@ -95,6 +96,15 @@ check('perfumes', each((l) => from(STORE_ITEMS.map((p) => [p.slug, {
   ...(allNotes(p).length ? { description: productText(p, l).description } : {}),
   sizes: p.offers.map(([s]) => sizeLabel(s, l)),
 }]))));
+
+// Titles and descriptions for search results and link previews.
+const latinOnly = ({ title, description }) => ({ title: title.replace(/ \| /g, ', '), description });
+check('search', each((l) => ({
+  home: latinOnly(homeWords(l)), brands: latinOnly(brandsWords(l)), line: shareLine(l),
+  catalogue: from(['all', ...CATEGORIES.map((c) => c.slug)].filter((c) => c === 'all' || STORE_ITEMS.some((p) => p.categorySlug === c)).map((c) => [c, latinOnly(catalogueWords(l, c))])),
+  brand: from(BRANDS.map((b) => [b.slug, latinOnly(brandWords(b, l))])),
+  perfume: from(STORE_ITEMS.map((p) => [p.slug, latinOnly(perfumeWords(p, l))])),
+})));
 
 // A family, note or concentration without a translation silently stays in French.
 for (const word of new Set(STORE_ITEMS.flatMap((p) => [p.family, p.concentration, ...allNotes(p)]).filter(Boolean))) {
