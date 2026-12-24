@@ -98,7 +98,7 @@ describe('the address bar', () => {
   const catalogue = async (sp: Record<string, string | string[]>) => {
     vi.stubGlobal('React', React);
     const page = await CatalogPage({ params: Promise.resolve({ locale: 'fr' }), searchParams: Promise.resolve(sp) as never });
-    const main = page.props.children[1];
+    const main = page.props.children.find((part: React.ReactElement) => part.type === 'main');
     return main.props.children;
   };
 
@@ -132,10 +132,18 @@ describe('the address bar', () => {
 });
 
 describe('the source', () => {
-  it('puts no raw HTML into a page', async () => {
+  it('keeps text for search engines inside its script', async () => {
+    vi.stubGlobal('React', React);
+    const { Facts } = await import('@/components/store/Facts');
+    const html = Facts({ data: { name: '</script><script>alert(1)</script><!--' } }).props.dangerouslySetInnerHTML.__html;
+    expect(html).not.toContain('<');
+    expect(JSON.parse(html).name).toBe('</script><script>alert(1)</script><!--');
+  });
+
+  it('puts no raw HTML into a page, except the escaped text for search engines', async () => {
     const { readdirSync, readFileSync } = await import('node:fs');
     const files = readdirSync('src', { recursive: true }).map(String).filter((f) => /\.tsx?$/.test(f));
     const raw = files.filter((f) => /dangerouslySetInnerHTML|\.(inner|outer)HTML\b|insertAdjacentHTML|document\.write|\beval\(|new Function\(/.test(readFileSync(`src/${f}`, 'utf8')));
-    expect(raw).toEqual([]);
+    expect(raw).toEqual(['components/store/Facts.tsx']);
   });
 });

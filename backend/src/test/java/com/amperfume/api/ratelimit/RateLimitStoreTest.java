@@ -2,6 +2,11 @@ package com.amperfume.api.ratelimit;
 
 import com.amperfume.api.ratelimit.RateLimitProperties.Rule;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.context.properties.bind.Binder;
+import org.springframework.boot.context.properties.source.MapConfigurationPropertySource;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.web.filter.ForwardedHeaderFilter;
 
@@ -10,10 +15,12 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@ExtendWith(OutputCaptureExtension.class)
 class RateLimitStoreTest {
 
     private Instant now = Instant.parse("2030-01-01T00:00:00Z");
@@ -67,6 +74,30 @@ class RateLimitStoreTest {
                 new org.springframework.mock.web.MockHttpServletResponse(),
                 (req, res) -> seen.set(new ClientAddress(List.of()).of((jakarta.servlet.http.HttpServletRequest) req)));
         assertThat(seen.get()).isEqualTo("203.0.113.1");
+    }
+
+    @Test
+    void aProxyNobodyConfiguredIsReportedOnce(CapturedOutput output) {
+        ClientAddress direct = new ClientAddress(List.of());
+        direct.of(request("203.0.113.1", "198.51.100.7"));
+        direct.of(request("10.0.0.2", null));
+        assertThat(output.getAll()).doesNotContain("proxy_not_trusted");
+        for (int i = 0; i < 3; i++) direct.of(request("10.0.0.2", "198.51.100.7"));
+        assertThat(output.getAll()).containsOnlyOnce("proxy_not_trusted").doesNotContain("198.51.100.7");
+    }
+
+    /** Hundreds of customers can share one address of a mobile operator. */
+    @Test
+    void defaultLimitsByAddressLeaveRoomForAWholeMobileOperator() {
+        RateLimitProperties props = new Binder(new MapConfigurationPropertySource(Map.of()))
+                .bindOrCreate("app.rate-limit", RateLimitProperties.class);
+        RateLimitStore store = new RateLimitStore(clock, props.maxEntries());
+        for (int customer = 0; customer < 500; customer++) assertThat(store.hit("refresh", "shared", props.refresh())).isZero();
+        for (int customer = 0; customer < 60; customer++) assertThat(store.hit("register", "shared", props.register())).isZero();
+        for (int customer = 0; customer < 30; customer++) assertThat(store.hit("order", "shared", props.order())).isZero();
+        now = now.plus(Duration.ofMinutes(10));
+        assertThat(store.hit("order", "shared", props.order())).isZero();
+        assertThat(props.orderPhone().limit()).isEqualTo(5);
     }
 
     @Test

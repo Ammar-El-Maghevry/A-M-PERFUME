@@ -8,7 +8,8 @@ import java.util.List;
 
 /**
  * Limits under {@code app.rate-limit}. Many customers share one address behind a mobile operator,
- * so the limits by address are wide and the limits by account or phone are narrow.
+ * so the limits by address are wide and the limits by account or phone are narrow. An open customer
+ * page refreshes its sign-in every 15 minutes, so that limit is the widest.
  *
  * @param trustedProxies addresses or ranges (CIDR) of our own reverse proxy. Empty means nobody is
  *                       believed about X-Forwarded-For and the connecting address is used.
@@ -22,12 +23,12 @@ public record RateLimitProperties(
         @DefaultValue("30/PT15M") Rule login,
         @DefaultValue("8/PT15M") Rule loginAccountAndAddress,
         @DefaultValue("100/PT1H") Rule loginAccount,
-        @DefaultValue("10/PT1H") Rule register,
-        @DefaultValue("60/PT15M") Rule refresh,
+        @DefaultValue("60/PT1H") Rule register,
+        @DefaultValue("600/PT15M") Rule refresh,
         @DefaultValue("10/PT15M") Rule changePassword,
-        @DefaultValue("20/PT1H") Rule order,
+        @DefaultValue("30/PT10M") Rule order,
         @DefaultValue("5/PT1H") Rule orderPhone,
-        @DefaultValue("20/PT1H") Rule proof
+        @DefaultValue("20/PT10M") Rule proof
 ) {
     /** Written as {@code requests/duration}, for example {@code 30/PT15M}. */
     public record Rule(int limit, Duration window) {

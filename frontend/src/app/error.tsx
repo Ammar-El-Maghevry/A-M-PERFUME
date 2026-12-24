@@ -18,7 +18,8 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <main style={{ minHeight: '100vh', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 18, padding: 24, textAlign: 'center' }}>
           <h1 style={{ fontSize: 32, fontWeight: 400, margin: 0 }}>{t.title}</h1>
           <p style={{ margin: 0 }}>{t.body}</p>
-          <button type="button" onClick={reset} style={link}>{t.retry}</button>
+          {/* A digest means the server failed: reset() would show the same failed answer again, so ask for a new one. */}
+          <button type="button" onClick={() => (error.digest ? window.location.reload() : reset())} style={link}>{t.retry}</button>
           {/* A full page load, so a broken client state is thrown away. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href={`/${locale}`} style={link}>{t.home}</a>

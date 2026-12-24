@@ -3,6 +3,7 @@ package com.amperfume.api.ratelimit;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletRequestWrapper;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.web.util.matcher.IpAddressMatcher;
 
 import java.net.Inet6Address;
@@ -11,14 +12,17 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
 
 /** Finds who is calling. X-Forwarded-For counts only when it was written by a proxy we configured. */
+@Slf4j
 public class ClientAddress {
 
     private static final Pattern IPV4 = Pattern.compile("\\d{1,3}(\\.\\d{1,3}){3}");
 
     private final List<IpAddressMatcher> trustedProxies;
+    private final AtomicBoolean warned = new AtomicBoolean();
 
     public ClientAddress(List<String> trustedProxies) {
         this.trustedProxies = trustedProxies.stream()
@@ -47,7 +51,15 @@ public class ClientAddress {
                 if (!isTrusted(hop)) break;
             }
         }
+        else if (isPrivate(client) && http.getHeader("X-Forwarded-For") != null && warned.compareAndSet(false, true)) {
+            // Behind a host's proxy every customer looks like the proxy, so together they use up one limit.
+            log.warn("security event=proxy_not_trusted: all callers share one limit, set app.rate-limit.trusted-proxies");
+        }
         return key(client);
+    }
+
+    private static boolean isPrivate(InetAddress a) {
+        return a.isLoopbackAddress() || a.isSiteLocalAddress() || (a instanceof Inet6Address && (a.getAddress()[0] & 0xfe) == 0xfc);
     }
 
     private boolean isTrusted(InetAddress address) {

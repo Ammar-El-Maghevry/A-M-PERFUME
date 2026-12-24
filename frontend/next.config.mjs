@@ -1,5 +1,6 @@
 const dev = process.env.NODE_ENV === 'development';
 const LOCALES = '(fr|ar|en)';
+const PHOTOS = ['cut', 'box', 'open'];
 
 /**
  * Every page except the catalogue is built once and served from Vercel's cache, so a nonce, which must change
@@ -54,7 +55,10 @@ const rule = (source, headers) => ({ source, headers: Object.entries(headers).ma
 const nextConfig = {
   poweredByHeader: false,
   images: {
-    // Only the site's own files are resized, to no more widths than its layouts use.
+    // Only the site's own photos are resized, to no more widths and qualities than its layouts use. Every other
+    // spelling of an address would be a new paid conversion on Vercel, and past the plan's limit photos stop.
+    localPatterns: PHOTOS.map((folder) => ({ pathname: `/${folder}/**`, search: '' })),
+    qualities: [75],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     formats: ['image/webp'],
     dangerouslyAllowSVG: false,
@@ -64,6 +68,8 @@ const nextConfig = {
   },
   headers: async () => [
     rule('/:path*', everywhere),
+    // Image search and link previews show the photos on other sites.
+    ...[`/:folder(${PHOTOS.join('|')}|logo|share)/:path*`, '/_next/image'].map((source) => rule(source, { 'Cross-Origin-Resource-Policy': 'cross-origin' })),
     rule('/api/:path*', { ...uncached, ...hidden }),
     rule(`/:locale${LOCALES}/admin/:path*`, { ...uncached, ...hidden }),
   ],

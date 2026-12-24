@@ -1,6 +1,12 @@
 import type { NextConfig } from 'next';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { buildCustomRoute } from 'next/dist/lib/build-custom-route';
+import { hasLocalMatch } from 'next/dist/shared/lib/match-local-pattern';
 import { describe, expect, it } from 'vitest';
+import { boxOf } from '@/lib/store/boxes';
+import { STORE_ITEMS } from '@/lib/store/content';
+import { bottleOf } from '@/lib/store/bottles';
 // @ts-expect-error The config is plain JavaScript.
 import untyped from '../next.config.mjs';
 
@@ -59,6 +65,34 @@ describe('security headers', () => {
     const h = await headersFor('/fr/products/hawas-ice');
     expect(h['Cache-Control']).toBeUndefined();
     expect(h['X-Robots-Tag']).toBeUndefined();
+  });
+});
+
+describe('photos', () => {
+  const resized = (url: string) => hasLocalMatch(config.images?.localPatterns, url);
+
+  it('may be shown by image search and link previews, unlike pages and the API', async () => {
+    for (const path of ['/cut/x.webp', '/box/x.webp', '/logo/x.webp', '/share/x.jpg', '/_next/image']) {
+      expect((await headersFor(path))['Cross-Origin-Resource-Policy'], path).toBe('cross-origin');
+    }
+    for (const path of ['/fr', '/fr/admin', '/api/proof']) {
+      expect((await headersFor(path))['Cross-Origin-Resource-Policy'], path).toBe('same-origin');
+    }
+  });
+
+  it('are the only thing resized, in one spelling and one quality', () => {
+    for (const bad of ['/cut/afnan-9pm.webp?a=1', '/fr', '/api/proof', '/icon.svg']) expect(resized(bad), bad).toBe(false);
+    expect(config.images?.qualities).toEqual([75]);
+  });
+
+  it('are still resized for every perfume', () => {
+    for (const { slug } of STORE_ITEMS) {
+      expect(resized(bottleOf(slug).src), slug).toBe(true);
+      const box = boxOf(slug);
+      if (box) expect(resized(box.src), slug).toBe(true);
+    }
+    const files = readdirSync('src', { recursive: true }).map(String).filter((f) => f.endsWith('.tsx'));
+    expect(files.filter((f) => /<Image[^>]*\squality=/.test(readFileSync(join('src', f), 'utf8')))).toEqual([]);
   });
 });
 
