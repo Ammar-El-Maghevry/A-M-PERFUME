@@ -12,6 +12,8 @@ import com.amperfume.api.service.AdminService;
 import com.amperfume.api.service.OrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
@@ -35,7 +37,7 @@ public class AdminController {
     // --- Orders ---
     @GetMapping("/orders")
     public PageResponse<OrderResponse> listOrders(@RequestParam(required = false) OrderStatus status,
-                                                  @RequestParam(defaultValue = "0") int page,
+                                                  @RequestParam(defaultValue = "0") @Min(0) @Max(1000) int page,
                                                   @RequestParam(defaultValue = "20") int size) {
         return orderService.adminList(status, page, size);
     }
@@ -62,7 +64,7 @@ public class AdminController {
 
     // --- Customers ---
     @GetMapping("/customers")
-    public PageResponse<UserResponse> listCustomers(@RequestParam(defaultValue = "0") int page,
+    public PageResponse<UserResponse> listCustomers(@RequestParam(defaultValue = "0") @Min(0) @Max(1000) int page,
                                                     @RequestParam(defaultValue = "20") int size) {
         return adminService.listCustomers(page, size);
     }

@@ -8,10 +8,10 @@ const CITIES: [fr: string, ar: string][] = [
 ];
 
 export const OTHER_CITY = 'other';
-const OTHER: Record<Locale, string> = { ar: 'مدينة أخرى', fr: 'Autre ville', en: 'Another town' };
+const OTHER: Record<Locale, string> = { ar: 'مدينة أخرى', fr: 'Autre ville', en: 'Another city' };
 
 export const cityOptions = (locale: Locale) => [
-  ...CITIES.map(([fr, ar]) => ({ value: fr, label: locale === 'ar' ? ar : fr })),
+  ...CITIES.map(([fr, ar]) => ({ value: fr, label: locale === 'ar' ? ar : fr.replace("'", '’') })),
   { value: OTHER_CITY, label: OTHER[locale] },
 ];
 

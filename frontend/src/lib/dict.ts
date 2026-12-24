@@ -106,7 +106,7 @@ export interface Dict {
 
 const fr: Dict = {
   dir: 'ltr',
-  nav: { catalog: 'Catalogue', collections: 'Collections', story: "L'Atelier", journal: 'Journal', wishlist: 'Favoris', cart: 'Panier', account: 'Mon Compte', admin: 'Administration', logout: 'Déconnexion' },
+  nav: { catalog: 'Parfums', collections: 'Collections', story: 'L’Atelier', journal: 'Journal', wishlist: 'Favoris', cart: 'Panier', account: 'Mon Compte', admin: 'Administration', logout: 'Déconnexion' },
   home: {
     eyebrow: 'Maison de Parfum • Nouakchott',
     heroTitle: "L'art du parfum,\nné du désert",
@@ -131,8 +131,8 @@ const fr: Dict = {
     footerTagline: 'Maison de parfum indépendante.\nNouakchott — Mauritanie.',
     footerShop: 'Boutique', footerHelp: 'Aide', footerFollow: 'Suivre',
   },
-  catalog: { title: 'La collection', subtitle: 'Douze fragrances, composées en petites séries.', filters: 'Filtres', sort: 'Trier', sortNewest: 'Nouveautés', sortPriceAsc: 'Prix croissant', sortPriceDesc: 'Prix décroissant', category: 'Catégorie', family: 'Famille olfactive', price: 'Prix', inStock: 'En stock uniquement', clearAll: 'Tout effacer', results: 'résultats', noResults: 'Aucun parfum ne correspond.' },
-  product: { addToCart: 'Ajouter au panier', addToWishlist: 'Ajouter aux favoris', addedToCart: 'Ajouté au panier', topNotes: 'Tête', heartNotes: 'Cœur', baseNotes: 'Fond', pyramid: 'Pyramide olfactive', composition: 'Composition', concentration: 'Concentration', size: 'Contenance', longevity: 'Longévité', sillage: 'Sillage', occasions: 'Occasions', seasons: 'Saisons', quantity: 'Quantité', inStock: 'En stock', lowStock: 'Stock limité', outOfStock: 'Épuisé', delivery: 'Livraison à Nouakchott sous 48h', payment: 'Bankily • Sedad • Masrvi', related: 'Vous aimerez aussi', back: 'Retour à la collection' },
+  catalog: { title: 'Tous les parfums', subtitle: 'Douze fragrances, composées en petites séries.', filters: 'Filtres', sort: 'Trier par', sortNewest: 'Plus récents', sortPriceAsc: 'Prix croissant', sortPriceDesc: 'Prix décroissant', category: 'Catégorie', family: 'Famille olfactive', price: 'Prix', inStock: 'En stock uniquement', clearAll: 'Effacer les filtres', results: 'résultats', noResults: 'Aucun parfum ne correspond.' },
+  product: { addToCart: 'Ajouter au panier', addToWishlist: 'Ajouter aux favoris', addedToCart: 'Ajouté au panier', topNotes: 'Notes de tête', heartNotes: 'Notes de cœur', baseNotes: 'Notes de fond', pyramid: 'Pyramide olfactive', composition: 'Composition', concentration: 'Concentration', size: 'Contenance', longevity: 'Tenue', sillage: 'Sillage', occasions: 'Occasions', seasons: 'Saisons', quantity: 'Quantité', inStock: 'En stock', lowStock: 'Stock limité', outOfStock: 'Épuisé', delivery: 'Livraison à Nouakchott sous 48 h', payment: 'Paiement par Bankily, Masrvi ou Sedad', related: 'Vous aimerez aussi', back: 'Retour à la collection' },
   cart: { title: 'Votre panier', empty: 'Votre panier est vide.', emptyCta: 'Découvrir la collection', subtotal: 'Sous‑total', shipping: 'Livraison', toBeConfirmed: 'À confirmer', total: 'Total', checkout: 'Passer la commande', remove: 'Retirer', continueShopping: 'Continuer mes achats', items: 'articles', item: 'article' },
   checkout: {
     title: 'Finaliser la commande',
@@ -212,7 +212,7 @@ const fr: Dict = {
 
 const en: Dict = {
   dir: 'ltr',
-  nav: { catalog: 'Catalog', collections: 'Collections', story: 'The Atelier', journal: 'Journal', wishlist: 'Wishlist', cart: 'Cart', account: 'Account', admin: 'Admin', logout: 'Sign out' },
+  nav: { catalog: 'Perfumes', collections: 'Collections', story: 'The Atelier', journal: 'Journal', wishlist: 'Favourites', cart: 'Cart', account: 'Account', admin: 'Admin', logout: 'Sign out' },
   home: {
     eyebrow: 'Perfume House • Nouakchott',
     heroTitle: 'The art of perfume,\nborn of the desert',
@@ -237,9 +237,9 @@ const en: Dict = {
     footerTagline: 'Independent perfume house.\nNouakchott — Mauritania.',
     footerShop: 'Shop', footerHelp: 'Help', footerFollow: 'Follow',
   },
-  catalog: { title: 'The collection', subtitle: 'Twelve fragrances, composed in small batches.', filters: 'Filters', sort: 'Sort', sortNewest: 'Newest', sortPriceAsc: 'Price low to high', sortPriceDesc: 'Price high to low', category: 'Category', family: 'Olfactive family', price: 'Price', inStock: 'In stock only', clearAll: 'Clear all', results: 'results', noResults: 'No fragrance matches.' },
-  product: { addToCart: 'Add to cart', addToWishlist: 'Add to wishlist', addedToCart: 'Added to cart', topNotes: 'Top', heartNotes: 'Heart', baseNotes: 'Base', pyramid: 'Fragrance pyramid', composition: 'Composition', concentration: 'Concentration', size: 'Size', longevity: 'Longevity', sillage: 'Sillage', occasions: 'Occasions', seasons: 'Seasons', quantity: 'Quantity', inStock: 'In stock', lowStock: 'Low stock', outOfStock: 'Sold out', delivery: 'Delivered in Nouakchott within 48h', payment: 'Bankily • Sedad • Masrvi', related: 'You may also like', back: 'Back to collection' },
-  cart: { title: 'Your bag', empty: 'Your bag is empty.', emptyCta: 'Discover the collection', subtotal: 'Subtotal', shipping: 'Shipping', toBeConfirmed: 'To be confirmed', total: 'Total', checkout: 'Checkout', remove: 'Remove', continueShopping: 'Continue shopping', items: 'items', item: 'item' },
+  catalog: { title: 'All perfumes', subtitle: 'Twelve fragrances, composed in small batches.', filters: 'Filters', sort: 'Sort by', sortNewest: 'Newest', sortPriceAsc: 'Price, low to high', sortPriceDesc: 'Price, high to low', category: 'Category', family: 'Scent family', price: 'Price', inStock: 'In stock only', clearAll: 'Clear filters', results: 'results', noResults: 'No fragrance matches.' },
+  product: { addToCart: 'Add to cart', addToWishlist: 'Add to favourites', addedToCart: 'Added to cart', topNotes: 'Top notes', heartNotes: 'Heart notes', baseNotes: 'Base notes', pyramid: 'Fragrance pyramid', composition: 'Composition', concentration: 'Concentration', size: 'Size', longevity: 'Longevity', sillage: 'Sillage', occasions: 'Occasions', seasons: 'Seasons', quantity: 'Quantity', inStock: 'In stock', lowStock: 'Low stock', outOfStock: 'Sold out', delivery: 'Delivered in Nouakchott within 48 hours', payment: 'Pay with Bankily, Masrvi or Sedad', related: 'You may also like', back: 'Back to collection' },
+  cart: { title: 'Your cart', empty: 'Your cart is empty.', emptyCta: 'Discover the collection', subtotal: 'Subtotal', shipping: 'Shipping', toBeConfirmed: 'To be confirmed', total: 'Total', checkout: 'Checkout', remove: 'Remove', continueShopping: 'Continue shopping', items: 'items', item: 'item' },
   checkout: {
     title: 'Checkout',
     step1: 'Delivery', step2: 'Payment', step3: 'Proof', step4: 'Confirmation',

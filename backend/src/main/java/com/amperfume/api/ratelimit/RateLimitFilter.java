@@ -37,6 +37,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         this.guards = List.of(
                 guard("login", "POST", "/api/auth/login", props.login()),
                 guard("register", "POST", "/api/auth/register", props.register()),
+                guard("logout", "POST", "/api/auth/logout", props.refresh()),
                 guard("refresh", "POST", "/api/auth/refresh", props.refresh()),
                 guard("change-password", "PUT", "/api/users/me/password", props.changePassword()),
                 guard("order", "POST", "/api/orders", props.order()),

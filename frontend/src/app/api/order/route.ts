@@ -33,10 +33,7 @@ export async function POST(req: NextRequest) {
   // A form on another site can only send other types.
   if (!/^application\/json\s*(;|$)/i.test(req.headers.get('content-type') ?? '')) return refuse('type', 415);
   const { ok, retryAfter } = await rateLimit(req, 'order', LIMIT);
-  if (!ok) {
-    securityLog('rate_limited', { route: '/api/order', limit: 'order' });
-    return tooMany(retryAfter);
-  }
+  if (!ok) return tooMany(retryAfter);
 
   const body = await readCapped(req, MAX_BYTES);
   if (body === 'size') return refuse('size', 413);

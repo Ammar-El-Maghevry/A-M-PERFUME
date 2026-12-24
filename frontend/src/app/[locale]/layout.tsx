@@ -7,25 +7,26 @@ import '@/styles/globals.css';
 import '@/styles/store.css';
 import { isLocale, locales, dir, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
+import { getCopy } from '@/lib/store/copy';
 
 const display = Amiri({ subsets: ['arabic', 'latin'], weight: '400', variable: '--st-display', display: 'swap' });
 const body = IBM_Plex_Sans_Arabic({
   subsets: ['arabic', 'latin'], weight: ['400', '500'], variable: '--st-body', display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'A&M Perfume | Nouakchott',
-  description:
-    "Hawas, Afnan, Creed, Xerjoff, Sospiro et Thomas Kosmala à Nouakchott. Paiement par Bankily, Masrvi ou Sedad.",
-};
-
-export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
-}
-
 interface LocaleLayoutProps {
   children: ReactNode;
   params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: Pick<LocaleLayoutProps, 'params'>): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  return { title: 'A&M Perfume | Nouakchott', description: getCopy(locale).heroSub };
+}
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
 }
 
 export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {

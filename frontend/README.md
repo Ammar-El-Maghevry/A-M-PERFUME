@@ -1,10 +1,10 @@
-# A&M Perfume — Frontend (Next.js 14)
+# A&M Perfume — Frontend (Next.js 15)
 
 Boutique online perfume store, built for the Mauritanian market.
 
 ## Stack
 
-- **Next.js 14** (App Router) + **TypeScript**
+- **Next.js 15** (App Router) + **TypeScript**
 - **TailwindCSS** + custom CSS variables from the design system
 - **Zustand** for cart / wishlist (persisted to localStorage)
 - 3 locales: **FR** (default), **AR** (RTL), **EN**

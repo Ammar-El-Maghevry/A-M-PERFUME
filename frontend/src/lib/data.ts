@@ -49,11 +49,11 @@ export interface Product {
 }
 
 export const CATEGORIES: Category[] = [
-  { id: 1, slug: 'women',    fr: 'Pour Femme',      ar: 'نسائي',          en: 'Women' },
-  { id: 2, slug: 'men',      fr: 'Pour Homme',      ar: 'رجالي',          en: 'Men' },
-  { id: 3, slug: 'unisex',   fr: 'Unisexe',         ar: 'مشترك',          en: 'Unisex' },
+  { id: 1, slug: 'women',    fr: 'Femme',           ar: 'نسائي',          en: 'Women' },
+  { id: 2, slug: 'men',      fr: 'Homme',           ar: 'رجالي',          en: 'Men' },
+  { id: 3, slug: 'unisex',   fr: 'Mixte',           ar: 'مشترك',          en: 'Unisex' },
   { id: 4, slug: 'oriental', fr: 'Oriental',        ar: 'شرقي',           en: 'Oriental' },
-  { id: 5, slug: 'limited',  fr: 'Édition Limitée', ar: 'إصدارات محدودة', en: 'Limited Edition' },
+  { id: 5, slug: 'limited',  fr: 'Édition limitée', ar: 'إصدارات محدودة', en: 'Limited edition' },
 ];
 
 export const FAMILIES = [

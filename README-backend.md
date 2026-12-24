@@ -27,7 +27,7 @@ This brings up:
 | URL                                          | What |
 |----------------------------------------------|------|
 | http://localhost:8080/api/health             | Health check (public) |
-| http://localhost:8080/swagger-ui.html        | Interactive OpenAPI docs |
+| http://localhost:8080/swagger-ui.html        | Interactive OpenAPI docs (only with `PUBLIC_API_DOCS=true`) |
 | http://localhost:8080/v3/api-docs            | OpenAPI JSON spec |
 
 ### 2. First-run seed data
@@ -39,9 +39,9 @@ A `CommandLineRunner` (`DataSeeder.java`) seeds the database on the first start:
 - 12 fragrances from the catalogue
 - 5 categories (Femme, Homme, Unisexe, Oriental, Édition Limitée)
 
-`data.sql` additionally seeds `site_settings` and the categories themselves
-idempotently via `ON CONFLICT DO NOTHING`. Re-running the app is safe; seeds
-are skipped when records already exist.
+Re-running the app is safe: seeds are skipped when records already exist.
+The tables, roles and rights of a production database come from
+[backend/db/README.md](./backend/db/README.md).
 
 ### 3. Smoke-test from the CLI
 
@@ -89,7 +89,7 @@ In production (Render / managed Postgres) every variable is supplied explicitly.
 
 | Variable                    | Purpose                                        |
 |-----------------------------|------------------------------------------------|
-| `SPRING_PROFILES_ACTIVE`    | `dev` (default) or `prod`                      |
+| `SPRING_PROFILES_ACTIVE`    | `dev` on your own machine, `prod` when deployed. Without it the app expects production settings |
 | `DATABASE_URL`              | `jdbc:postgresql://host:5432/db`               |
 | `DB_USERNAME` / `DB_PASSWORD` | Postgres credentials                         |
 | `JWT_SECRET`                | ≥ 32 random chars (`openssl rand -base64 48`), signs access + refresh tokens |
@@ -99,7 +99,6 @@ In production (Render / managed Postgres) every variable is supplied explicitly.
 | `CLOUDINARY_API_SECRET`     | Cloudinary API secret                          |
 | `BASE_URL`                  | Public URL of the API (used in build metadata) |
 | `CORS_ALLOWED_ORIGINS`      | Comma list of explicit origins                 |
-| `CORS_ALLOWED_ORIGIN_PATTERNS` | Comma list of glob origins (e.g. `https://*.vercel.app`) |
 
 Access tokens are valid 15 minutes, refresh tokens 7 days
 (`app.jwt.access-token-ttl-minutes` / `app.jwt.refresh-token-ttl-days`).
@@ -148,7 +147,7 @@ Errors are normalised to:
 1. **Push to GitHub** (already done).
 2. **New PostgreSQL** in Render → copy the **Internal Database URL**.
    Render gives you `postgres://user:pass@host/db` — convert to
-   `jdbc:postgresql://host/db?sslmode=require` and split out `DB_USERNAME` /
+   `jdbc:postgresql://host/db?sslmode=verify-full` and split out `DB_USERNAME` /
    `DB_PASSWORD`.
 3. **New → Web Service** in Render → connect this repo.
    - **Root directory:** `backend`
@@ -166,8 +165,7 @@ Errors are normalised to:
    - `CLOUDINARY_API_KEY`
    - `CLOUDINARY_API_SECRET`
    - `BASE_URL` (e.g. `https://am-perfume.onrender.com`)
-   - `CORS_ALLOWED_ORIGINS=https://amperfume.mr` (or your real production origin)
-   - `CORS_ALLOWED_ORIGIN_PATTERNS=https://*.vercel.app`
+   - `CORS_ALLOWED_ORIGINS=https://am-perfume.store`
 5. **Deploy.** Render builds the multi-stage Docker image (`backend/Dockerfile`)
    or, if you skip Docker, falls back to native Maven build.
 6. **First boot** runs `DataSeeder.java`, which creates the admin user from
@@ -217,7 +215,6 @@ backend/
         ├── application.yml
         ├── application-dev.yml
         ├── application-prod.yml
-        └── data.sql           # idempotent seed (settings + categories)
 docker-compose.yml             # postgres + backend + named volume
 ```
 

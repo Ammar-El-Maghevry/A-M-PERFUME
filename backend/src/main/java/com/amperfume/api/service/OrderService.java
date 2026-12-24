@@ -1,5 +1,6 @@
 package com.amperfume.api.service;
 
+import com.amperfume.api.audit.AuditService;
 import com.amperfume.api.dto.request.AddressRequest;
 import com.amperfume.api.dto.request.CreateOrderRequest;
 import com.amperfume.api.dto.request.RejectOrderRequest;
@@ -53,6 +54,7 @@ public class OrderService {
     private final OrderItemRepository orderItemRepository;
     private final EntityManager entityManager;
     private final SiteSettingsRepository siteSettingsRepository;
+    private final AuditService auditService;
 
     /** The most of one perfume in one order. */
     static final int MAX_QUANTITY = 20;
@@ -231,7 +233,7 @@ public class OrderService {
         if (o.getStatus() != OrderStatus.PENDING_VERIFICATION) {
             throw new BadRequestException("Order cannot be confirmed from status " + o.getStatus());
         }
-        applyStatus(o, OrderStatus.CONFIRMED, "Payment confirmed", "admin");
+        applyAdminStatus(o, OrderStatus.CONFIRMED, "Payment confirmed");
         Order saved = orderRepository.save(o);
         notificationService.notifyOrderUpdate(saved);
         return OrderResponse.from(saved);
@@ -245,7 +247,7 @@ public class OrderService {
             throw new BadRequestException("Order cannot be rejected from status " + o.getStatus());
         }
         o.setRejectionReason(req.reason());
-        applyStatus(o, OrderStatus.REJECTED, req.reason(), "admin");
+        applyAdminStatus(o, OrderStatus.REJECTED, req.reason());
         Order saved = orderRepository.save(o);
         notificationService.notifyOrderUpdate(saved);
         return OrderResponse.from(saved);
@@ -256,7 +258,7 @@ public class OrderService {
         Order o = orderRepository.findForUpdate(id)
                 .orElseThrow(() -> new NotFoundException("Order not found: " + id));
         if (req.status() == OrderStatus.REJECTED) o.setRejectionReason(req.note());
-        applyStatus(o, req.status(), req.note(), "admin");
+        applyAdminStatus(o, req.status(), req.note());
         Order saved = orderRepository.save(o);
         notificationService.notifyOrderUpdate(saved);
         return OrderResponse.from(saved);
@@ -285,6 +287,12 @@ public class OrderService {
         if (value.trim().matches("\\d{1,7}(\\.\\d{1,2})?")) return new BigDecimal(value.trim());
         log.error("The shipping.fee setting is not a valid amount, so orders are taken without a delivery fee");
         return BigDecimal.ZERO;
+    }
+
+    private void applyAdminStatus(Order o, OrderStatus status, String note) {
+        OrderStatus before = o.getStatus();
+        applyStatus(o, status, note, "admin");
+        auditService.orderStatusChanged(o.getId(), before, status);
     }
 
     private void applyStatus(Order o, OrderStatus status, String note, String changedBy) {

@@ -1,5 +1,6 @@
 package com.amperfume.api.service;
 
+import com.amperfume.api.audit.AuditService;
 import com.amperfume.api.dto.request.ProductRequest;
 import com.amperfume.api.dto.response.FileUploadResponse;
 import com.amperfume.api.dto.response.PageResponse;
@@ -37,6 +38,7 @@ public class ProductService {
     private final CategoryRepository categoryRepository;
     private final ProductImageRepository productImageRepository;
     private final FileStorageService fileStorageService;
+    private final AuditService auditService;
 
     private static final BigDecimal MAX_PRICE = new BigDecimal("1000000");
     private static final int MAX_STOCK = 100_000;
@@ -73,7 +75,7 @@ public class ProductService {
     @Transactional(readOnly = true)
     public ProductResponse getBySlug(String slug) {
         Product p = productRepository.findBySlugIgnoreCaseAndActiveTrue(slug)
-                .orElseThrow(() -> new NotFoundException("Product not found: " + slug));
+                .orElseThrow(() -> new NotFoundException("Product not found"));
         return ProductResponse.from(p);
     }
 
@@ -116,7 +118,9 @@ public class ProductService {
                 .limitedEdition(Boolean.TRUE.equals(req.limitedEdition()))
                 .active(req.active() == null || req.active())
                 .build();
-        return ProductResponse.from(productRepository.save(p));
+        Product saved = productRepository.save(p);
+        auditService.productCreated(saved.getId(), saved.getPrice(), saved.getStock());
+        return ProductResponse.from(saved);
     }
 
     @Transactional
@@ -134,6 +138,9 @@ public class ProductService {
         }
         Category category = categoryRepository.findById(req.categoryId())
                 .orElseThrow(() -> new NotFoundException("Category not found: " + req.categoryId()));
+        BigDecimal oldPrice = p.getPrice();
+        Integer oldStock = p.getStock();
+        boolean oldActive = p.isActive();
         p.setSku(req.sku().trim().toUpperCase());
         p.setCategory(category);
         p.setNameFr(req.nameFr().trim());
@@ -158,15 +165,19 @@ public class ProductService {
         if (req.limitedEdition() != null) p.setLimitedEdition(req.limitedEdition());
         if (req.active() != null) p.setActive(req.active());
 
-        return ProductResponse.from(productRepository.save(p));
+        Product saved = productRepository.save(p);
+        auditService.productUpdated(id, oldPrice, saved.getPrice(), oldStock, saved.getStock(), oldActive, saved.isActive());
+        return ProductResponse.from(saved);
     }
 
     @Transactional
     public void softDelete(Long id) {
         Product p = productRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Product not found: " + id));
+        if (!p.isActive()) return;
         p.setActive(false);
         productRepository.save(p);
+        auditService.productHidden(id);
     }
 
     @Transactional
@@ -181,7 +192,9 @@ public class ProductService {
                 .alt(alt)
                 .position(position == null ? p.getImages().size() : position)
                 .build();
-        return ProductImageResponse.from(productImageRepository.save(img));
+        ProductImage saved = productImageRepository.save(img);
+        auditService.productImageAdded(productId);
+        return ProductImageResponse.from(saved);
     }
 
     public BigDecimal validatePrice(BigDecimal price) {

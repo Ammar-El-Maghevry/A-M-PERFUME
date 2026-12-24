@@ -10,20 +10,20 @@ type Pair = [ar: string, en: string];
 const TERMS: Record<string, Pair> = {
   // families
   'Oriental Boisé': ['شرقي خشبي', 'Woody oriental'], 'Floral': ['زهري', 'Floral'],
-  'Boisé Musqué': ['خشبي مسكي', 'Musky wood'], 'Oriental': ['شرقي', 'Oriental'],
-  'Frais Aquatique': ['منعش بحري', 'Fresh aquatic'], 'Oriental Gourmand': ['شرقي حلو', 'Sweet oriental'],
+  'Boisé Musqué': ['خشبي مسكي', 'Musky woods'], 'Oriental': ['شرقي', 'Oriental'],
+  'Frais Aquatique': ['منعش بحري', 'Fresh aquatic'], 'Oriental Gourmand': ['شرقي حلو', 'Gourmand oriental'],
   'Boisé': ['خشبي', 'Woody'], 'Floral Frais': ['زهري منعش', 'Fresh floral'],
   'Oriental Épicé': ['شرقي متبّل', 'Spicy oriental'], 'Hespéridé Aromatique': ['حمضي عشبي', 'Aromatic citrus'],
   'Gourmand': ['حلو', 'Gourmand'], 'Hespéridé': ['حمضي', 'Citrus'], 'Frais': ['منعش', 'Fresh'],
   'Épicé': ['متبّل', 'Spicy'], 'Aquatique': ['بحري', 'Aquatic'], 'Musqué': ['مسكي', 'Musky'], 'Aromatique': ['عشبي', 'Aromatic'],
   // concentration
-  'Eau de Parfum': ['أو دو بارفان', 'Eau de Parfum'], 'Eau de Toilette': ['أو دو تواليت', 'Eau de Toilette'],
-  'Extrait de Parfum': ['خلاصة عطر', 'Extrait de Parfum'],
+  'Eau de Parfum': ['أو دو بارفان', 'Eau de parfum'], 'Eau de Toilette': ['أو دو تواليت', 'Eau de toilette'],
+  'Extrait de Parfum': ['خلاصة عطر', 'Extrait de parfum'],
   // longevity
   '4–6 heures': ['4–6 ساعات', '4–6 hours'], '6–8 heures': ['6–8 ساعات', '6–8 hours'], '8–10 heures': ['8–10 ساعات', '8–10 hours'],
   '10–12 heures': ['10–12 ساعة', '10–12 hours'], '12+ heures': ['أكثر من 12 ساعة', 'Over 12 hours'],
   // sillage
-  'Modéré à fort': ['متوسط إلى قوي', 'Moderate to strong'], 'Modéré': ['متوسط', 'Moderate'], 'Discret': ['هادئ', 'Discreet'],
+  'Modéré à fort': ['متوسط إلى قوي', 'Moderate to strong'], 'Modéré': ['متوسط', 'Moderate'], 'Discret': ['هادئ', 'Soft'],
   'Fort': ['قوي', 'Strong'], 'Léger': ['خفيف', 'Light'], 'Très fort': ['قوي جداً', 'Very strong'],
   // seasons and occasions
   'Automne': ['الخريف', 'Autumn'], 'Hiver': ['الشتاء', 'Winter'], 'Printemps': ['الربيع', 'Spring'], 'Été': ['الصيف', 'Summer'],
@@ -39,7 +39,7 @@ const TERMS: Record<string, Pair> = {
   'Bois de Cachemire': ['خشب الكشمير', 'Cashmere wood'], 'Ambrette': ['حب المسك', 'Ambrette'], 'Safran': ['زعفران', 'Saffron'],
   'Poivre Rose': ['فلفل وردي', 'Pink pepper'], 'Rose de Taïf': ['ورد طائفي', 'Taif rose'], 'Patchouli': ['باتشولي', 'Patchouli'],
   'Oud': ['عود', 'Oud'], 'Ambre Gris': ['عنبر رمادي', 'Ambergris'], 'Santal': ['صندل', 'Sandalwood'], 'Citron Vert': ['ليمون أخضر', 'Lime'],
-  'Pamplemousse': ['غريب فروت', 'Grapefruit'], 'Menthe': ['نعناع', 'Mint'], 'Notes Marines': ['نسيم البحر', 'Sea notes'], 'Sel': ['ملح', 'Salt'],
+  'Pamplemousse': ['غريب فروت', 'Grapefruit'], 'Menthe': ['نعناع', 'Mint'], 'Notes Marines': ['نسيم البحر', 'Marine notes'], 'Sel': ['ملح', 'Salt'],
   'Thé Vert': ['شاي أخضر', 'Green tea'], 'Vétiver': ['فيتيفر', 'Vetiver'], 'Bois Clair': ['خشب فاتح', 'Light wood'], 'Poire': ['كمثرى', 'Pear'],
   'Cassis': ['كشمش أسود', 'Blackcurrant'], 'Jasmin Sambac': ['ياسمين سمباك', 'Sambac jasmine'], 'Tubéreuse': ['مسك الروم', 'Tuberose'],
   'Cannelle': ['قرفة', 'Cinnamon'], 'Vanille de Madagascar': ['فانيليا مدغشقر', 'Madagascar vanilla'], 'Benjoin': ['جاوي', 'Benzoin'],
@@ -51,10 +51,10 @@ const TERMS: Record<string, Pair> = {
   'Coumarine': ['كومارين', 'Coumarin'], 'Vanille Bourbon': ['فانيليا بوربون', 'Bourbon vanilla'], 'Gaïac': ['خشب الغاياك', 'Guaiac wood'],
   // brand perfumes
   'Akigalawood': ['أكيغالاوود', 'Akigalawood'], 'Ambrofix': ['أمبروفيكس', 'Ambrofix'],
-  'Boisé Fruité': ['خشبي فاكهي', 'Fruity wood'], 'Boisé Épicé': ['خشبي متبّل', 'Spicy wood'], 'Frais Fruité': ['منعش فاكهي', 'Fresh fruity'],
+  'Boisé Fruité': ['خشبي فاكهي', 'Fruity woods'], 'Boisé Épicé': ['خشبي متبّل', 'Spicy woods'], 'Frais Fruité': ['منعش فاكهي', 'Fresh fruity'],
   'Oriental Fruité': ['شرقي فاكهي', 'Fruity oriental'], 'Floral Fruité': ['زهري فاكهي', 'Fruity floral'], 'Hespéridé Boisé': ['حمضي خشبي', 'Woody citrus'],
   'Hespéridé Fruité': ['حمضي فاكهي', 'Fruity citrus'], 'Aromatique Frais': ['عشبي منعش', 'Fresh aromatic'], 'Fruité': ['فاكهي', 'Fruity'],
-  'Pomme': ['تفاح', 'Apple'], 'Pomme Glacée': ['تفاح مثلج', 'Frozen apple'], 'Prune': ['برقوق', 'Plum'], 'Fleur d’Oranger': ['زهر البرتقال', 'Orange blossom'],
+  'Pomme': ['تفاح', 'Apple'], 'Pomme Glacée': ['تفاح مثلج', 'Iced apple'], 'Prune': ['برقوق', 'Plum'], 'Fleur d’Oranger': ['زهر البرتقال', 'Orange blossom'],
   'Bois Flotté': ['خشب البحر', 'Driftwood'], 'Badiane': ['يانسون نجمي', 'Star anise'], 'Ananas': ['أناناس', 'Pineapple'], 'Notes Boisées': ['نوتات خشبية', 'Woody notes'],
   'Gingembre': ['زنجبيل', 'Ginger'], 'Eau de Coco': ['ماء جوز الهند', 'Coconut water'], 'Feuille de Figuier': ['ورق التين', 'Fig leaf'], 'Noix de Coco': ['جوز الهند', 'Coconut'],
   'Figue': ['تين', 'Fig'], 'Pêche': ['خوخ', 'Peach'], 'Orange': ['برتقال', 'Orange'], 'Fruits Jaunes': ['فواكه صفراء', 'Yellow fruits'], 'Fruit de la Passion': ['باشن فروت', 'Passion fruit'],
@@ -67,11 +67,11 @@ const TERMS: Record<string, Pair> = {
   'Notes Ozoniques': ['نوتات هوائية', 'Ozonic notes'], 'Notes Solaires': ['نوتات شمسية', 'Solar notes'], 'Orange Amère': ['برتقال مر', 'Bitter orange'], 'Notes Aromatiques': ['نوتات عشبية', 'Aromatic notes'],
   'Abricot': ['مشمش', 'Apricot'], 'Accord Glacé': ['نفحة ثلجية', 'Icy accord'], 'Accord Gourmand': ['نوتات حلوة', 'Gourmand accord'], 'Agrumes': ['حمضيات', 'Citrus fruits'],
   'Basilic': ['ريحان', 'Basil'], 'Bois Ambré': ['خشب العنبر', 'Amberwood'], 'Bois de Rose': ['خشب الورد', 'Rosewood'], 'Bois d’Érable': ['خشب القيقب', 'Maple wood'],
-  'Boisé Ambré': ['خشبي عنبري', 'Amber wood'], 'Boisé Aromatique': ['خشبي عشبي', 'Aromatic wood'], 'Cacao': ['كاكاو', 'Cocoa'], 'Café': ['قهوة', 'Coffee'],
+  'Boisé Ambré': ['خشبي عنبري', 'Amber woods'], 'Boisé Aromatique': ['خشبي عشبي', 'Aromatic woods'], 'Cacao': ['كاكاو', 'Cocoa'], 'Café': ['قهوة', 'Coffee'],
   'Caramel Salé': ['كراميل مملح', 'Salted caramel'], 'Cerise Noire': ['كرز أسود', 'Black cherry'], 'Châtaigne': ['كستناء', 'Chestnut'], 'Clou de Girofle': ['قرنفل', 'Clove'],
   'Coffret': ['مجموعة', 'Gift set'], 'Coriandre': ['كزبرة', 'Coriander'], 'Cumin': ['كمون', 'Cumin'], 'Dattes': ['تمر', 'Dates'],
   'Davana': ['دافانا', 'Davana'], 'Feuille de Violette': ['ورق البنفسج', 'Violet leaf'], 'Fleur de Tilleul': ['زهر الزيزفون', 'Linden blossom'], 'Fleurs': ['زهور', 'Flowers'],
-  'Floral Boisé': ['زهري خشبي', 'Woody floral'], 'Floral Gourmand': ['زهري حلو', 'Sweet floral'], 'Fruits': ['فواكه', 'Fruits'], 'Fruits Rouges': ['فواكه حمراء', 'Red berries'], 'Fruits Confits': ['فواكه مسكّرة', 'Candied fruits'],
+  'Floral Boisé': ['زهري خشبي', 'Woody floral'], 'Floral Gourmand': ['زهري حلو', 'Gourmand floral'], 'Fruits': ['فواكه', 'Fruits'], 'Fruits Rouges': ['فواكه حمراء', 'Red berries'], 'Fruits Confits': ['فواكه مسكّرة', 'Candied fruits'],
   'Fruits Tropicaux': ['فواكه استوائية', 'Tropical fruits'], 'Genêt': ['رتم', 'Broom'], 'Géranium': ['إبرة الراعي', 'Geranium'], 'Hespéridé Épicé': ['حمضي متبّل', 'Spicy citrus'],
   'Hibiscus': ['كركديه', 'Hibiscus'], 'Héliotrope': ['هيليوتروب', 'Heliotrope'], 'Litchi': ['ليتشي', 'Lychee'], 'Mirabelle': ['برقوق ميرابيل', 'Mirabelle plum'],
   'Notes Aquatiques': ['نوتات مائية', 'Aquatic notes'], 'Notes Poudrées': ['نوتات بودرية', 'Powdery notes'], 'Orchidée': ['أوركيد', 'Orchid'], 'Papaye': ['بابايا', 'Papaya'],
@@ -81,14 +81,18 @@ const TERMS: Record<string, Pair> = {
   'Whisky': ['ويسكي', 'Whisky'],
 };
 
+/** Places and trade names keep their capital inside a sentence. */
+const NAMES = /^(Akigalawood|Ambrofix|Ambroxan|Bourbon|Cambodian|Damas|Damask|Madagascar|Sichuan|Taif|Taïf|Timut)\b/;
+const inSentence = (word: string) => (NAMES.test(word) ? word : word[0].toLowerCase() + word.slice(1));
+
 export function term(fr: string, locale: Locale): string {
-  if (locale === 'fr') return fr;
+  if (locale === 'fr') return fr.replace(/([ ’])(\p{Lu}\p{L}*)/gu, (all, gap: string, word: string) => (NAMES.test(word) ? all : gap + word.toLowerCase()));
   const t = TERMS[fr];
   return t ? t[locale === 'ar' ? 0 : 1] : fr;
 }
 
 const join = (items: string[], locale: Locale) => {
-  const w = items.slice(0, 3).map((n) => term(n, locale)).map((n) => (locale === 'ar' ? n : n.toLowerCase()));
+  const w = items.slice(0, 3).map((n) => term(n, locale)).map((n) => (locale === 'ar' ? n : inSentence(n)));
   if (w.length < 2) return w.join('');
   if (locale === 'ar') return w.join(' و');
   return `${w.slice(0, -1).join(', ')} ${locale === 'fr' ? 'et' : 'and'} ${w[w.length - 1]}`;
@@ -98,7 +102,7 @@ const join = (items: string[], locale: Locale) => {
 export function productText(p: StoreItem, locale: Locale): { tagline: string; description: string } {
   const { top, heart, base } = p.notes;
   const lines = {
-    ar: ['يفتتح بـ', 'في القلب', 'وعلى البشرة يبقى'], fr: ['Il s’ouvre sur', 'Au cœur :', 'Sur la peau restent'], en: ['Opens with', 'At the heart:', 'What stays on the skin:'],
+    ar: ['يفتتح بـ', 'في القلب', 'وعلى البشرة يبقى'], fr: ['En tête :', 'Au cœur :', 'En fond :'], en: ['It opens with', 'At its heart:', 'It dries down to'],
   }[locale];
   const parts = [top, heart, base].flatMap((n, i) => (n.length ? [`${lines[i]}${locale === 'ar' && i === 0 ? '' : ' '}${join(n, locale)}.`] : []));
   const brand = brandOf(p)!;
@@ -155,7 +159,7 @@ export const isOnSale = (p: StoreItem): p is SaleItem => p.price !== null && p.s
 export function sizeLabel(size: string, locale: Locale): string {
   if (size === 'full') return { ar: 'القارورة كاملة', fr: 'Flacon entier', en: 'Full bottle' }[locale];
   if (size === 'set') return { ar: 'المجموعة كاملة', fr: 'Coffret complet', en: 'Whole set' }[locale];
-  return size.replace('ml', locale === 'ar' ? ' مل' : ' ml');
+  return size.replace('ml', locale === 'ar' ? ' مل' : '\u00a0ml');
 }
 
 export interface CartLine { key: string; product: SaleItem; size: Size; price: number; quantity: number }

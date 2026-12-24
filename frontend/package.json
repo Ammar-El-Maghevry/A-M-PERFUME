@@ -8,6 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:languages": "node scripts/check-languages.mjs",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {

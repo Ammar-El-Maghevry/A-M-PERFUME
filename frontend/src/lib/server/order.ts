@@ -1,5 +1,5 @@
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
-import { isLocale, productName, type Locale } from '@/lib/i18n';
+import { isLocale, labelled, productName, type Locale } from '@/lib/i18n';
 import { checkoutCopy, LIMITS, payApps, type AppKey } from '@/lib/store/checkout';
 import { cityOptions, OTHER_CITY } from '@/lib/store/cities';
 import { findItem, isOnSale, sizeLabel, whatsappOrder, type SaleItem } from '@/lib/store/content';
@@ -123,23 +123,24 @@ function codeFor(signed: string[]): string | null {
 export function writeOrder(order: Order, number = newOrderNumber()): { number: string; total: number; message: string; link: string } {
   const { locale, lines, total } = order;
   const m = checkoutCopy(locale).msg;
+  const say = (label: string, value: string) => labelled(label, value, locale);
   const money = (n: number) => `${formatPrice(n, locale)} ${currency(locale)}`;
   const app = payApps(locale).find((a) => a.key === order.app)!;
   const city = cityOptions(locale).find((o) => o.value === order.city)!.label;
 
   const signed = [
     `${m.head} ${number}`, '',
-    ...lines.map((l) => `${BULLET} ${productName(l.product, locale)} (${sizeLabel(l.size, locale)}) × ${l.quantity}: ${money(l.price * l.quantity)}`),
-    `${m.total}: ${money(total)}`,
+    ...lines.map((l) => say(`${BULLET} ${productName(l.product, locale)} (${sizeLabel(l.size, locale)}) × ${l.quantity}`, money(l.price * l.quantity))),
+    say(m.total, money(total)),
   ];
   const code = codeFor(plain(signed.join('\n')));
   const message = [
-    ...signed, ...(code ? [`${m.code}: ${code}`] : []), '',
-    ...(order.name ? [`${m.name}: ${order.name}`] : []), `${m.phone}: ${order.phone}`,
-    `${m.place}: ${[order.city === OTHER_CITY && order.area ? '' : city, order.area].filter(Boolean).join(', ')}`,
-    ...(order.map ? [`${m.map}: ${order.map}`] : []), '',
-    `${m.paid}: ${app.name} (${app.number.replace(/ /g, '')})`,
-    order.proof ? `${m.proof}: ${order.proof}` : m.later,
+    ...signed, ...(code ? [say(m.code, code)] : []), '',
+    ...(order.name ? [say(m.name, order.name)] : []), say(m.phone, order.phone),
+    say(m.place, [order.city === OTHER_CITY && order.area ? '' : city, order.area].filter(Boolean).join(', ')),
+    ...(order.map ? [say(m.map, order.map)] : []), '',
+    say(m.paid, `${app.name} (${app.number.replace(/ /g, '')})`),
+    order.proof ? say(m.proof, order.proof) : m.later,
   ].join('\n');
   return { number, total, message, link: whatsappOrder(message) };
 }
@@ -150,7 +151,7 @@ export function writeOrder(order: Order, number = newOrderNumber()): { number: s
  */
 export function verifyOrderMessage(message: string): 'genuine' | 'edited' | 'no-code' {
   const lines = plain(message);
-  const labels = (['ar', 'fr', 'en'] as const).map((l) => `${checkoutCopy(l).msg.code}: `);
+  const labels = (['ar', 'fr', 'en'] as const).map((l) => plain(labelled(checkoutCopy(l).msg.code, '0', l))[0].slice(0, -1));
   const at = lines.findIndex((l) => labels.some((label) => l.startsWith(label)));
   if (at < 0) return 'no-code';
   const rest = lines.slice(at + 1);

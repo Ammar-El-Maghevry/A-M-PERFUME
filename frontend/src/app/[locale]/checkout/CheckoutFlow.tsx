@@ -6,7 +6,7 @@ import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
 import { CheckIcon, ChevronIcon, CopyIcon, ImageIcon, PinIcon, WhatsAppIcon } from '@/components/store/Icons';
 import type { Dict } from '@/lib/dict';
-import { productName, type Locale } from '@/lib/i18n';
+import { labelled, productName, type Locale } from '@/lib/i18n';
 import { checkoutCopy, LIMITS, payApps, shrink, type AppKey } from '@/lib/store/checkout';
 import { cityOptions, knownCity } from '@/lib/store/cities';
 import { cartLines, sizeLabel } from '@/lib/store/content';
@@ -67,6 +67,20 @@ async function requestOrder(order: object): Promise<{ number: string; total: num
   }
 }
 
+const text = (value: unknown, max: number) => (typeof value === 'string' ? value.slice(0, max) : '');
+const matching = (value: unknown, shape: RegExp) => (typeof value === 'string' && shape.test(value) ? value : '');
+
+/** Storage can hold an old or altered draft, so each field is checked before it is used. */
+function restored(d: Draft, saved: Record<string, unknown> | null, account: Record<string, unknown> | null): Draft {
+  return {
+    name: text(saved?.name ?? account?.fullName, LIMITS.name), phone: text(saved?.phone ?? account?.phone, 20),
+    city: knownCity(text(saved?.city, 60)), area: text(saved?.area, LIMITS.area),
+    map: matching(saved?.map, /^https:\/\/www\.google\.com\/maps\?q=-?\d+\.\d{5},-?\d+\.\d{5}$/),
+    app: payApps('ar').find((a) => a.key === saved?.app)?.key ?? d.app, way: saved?.way === 'whatsapp' ? 'whatsapp' : 'upload',
+    proof: matching(saved?.proof, /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/proofs\/[\w/.-]+$/i),
+  };
+}
+
 export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
   const c = checkoutCopy(locale);
   const apps = payApps(locale);
@@ -89,7 +103,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     try {
       const account = JSON.parse(localStorage.getItem('amAccount') ?? '{}');
       const saved = JSON.parse(localStorage.getItem(DRAFT) ?? '{}');
-      setDraft((d) => ({ ...d, name: account.fullName ?? '', phone: account.phone ?? '', ...saved, city: knownCity(saved.city) }));
+      setDraft((d) => restored(d, saved, account));
     } catch { /* storage unavailable */ }
     setReady(true);
   }, []);
@@ -283,11 +297,11 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
                 ))}
               </fieldset>
               <div className="st-co-transfer">
-                <button type="button" aria-label={`${c.copy}: ${c.to(app.name)} ${app.number}`} onClick={() => copy('number', app.number.replace(/ /g, ''))}>
+                <button type="button" aria-label={labelled(c.copy, `${c.to(app.name)} ${app.number}`, locale)} onClick={() => copy('number', app.number.replace(/ /g, ''))}>
                   <span><small aria-live="polite">{copied === 'number' ? c.copied : c.to(app.name)}</small><strong dir="ltr" key={app.key} className="st-swap">{app.number}</strong></span>
                   {copied === 'number' ? <CheckIcon /> : <CopyIcon />}
                 </button>
-                <button type="button" aria-label={`${c.copy}: ${c.amount} ${money(total)}`} onClick={() => copy('amount', String(total))}>
+                <button type="button" aria-label={labelled(c.copy, `${c.amount} ${money(total)}`, locale)} onClick={() => copy('amount', String(total))}>
                   <span><small aria-live="polite">{copied === 'amount' ? c.copied : c.amount}</small><strong>{money(total)}</strong></span>
                   {copied === 'amount' ? <CheckIcon /> : <CopyIcon />}
                 </button>

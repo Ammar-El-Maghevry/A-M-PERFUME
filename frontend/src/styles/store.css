@@ -71,6 +71,9 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-nav-links a:hover { text-decoration: underline; text-underline-offset: 8px; }
 .st-nav-tools { grid-column: 3; justify-self: end; display: flex; align-items: center; margin-inline-end: -12px; }
 .st-nav-langs, .st-icon.st-wide-only { display: none; }
+.st-lang-pick { position: relative; width: auto; padding-inline: 4px; display: inline-flex; align-items: center; gap: 5px; font-size: 14px; }
+.st-lang-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.st-lang-pick:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: -4px; border-radius: 8px; }
 .st-langs { display: flex; font-size: 14px; }
 .st-langs a { padding: 10px 7px; color: var(--soft); }
 .st-langs a:is(:hover, [aria-current]) { color: var(--ink); }
@@ -555,6 +558,8 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-co-wide { grid-column: 1 / -1; }
 .st-co-fields > * > span { display: block; font-size: 13px; line-height: 1.5; color: var(--soft); white-space: nowrap; }
 .st-co-fields :is(input, select) { width: 100%; height: 28px; padding: 0; border: 0; background: none; font-size: 16px; color: inherit; appearance: none; outline: 0; }
+/* The box around the answer already shows the focus. */
+.st .st-co-fields :is(input, select):focus-visible { outline: 0; }
 .st-co-fields select { cursor: pointer; padding-inline-end: 24px; text-overflow: ellipsis; }
 .st-co-fields select + svg { position: absolute; inset-inline-end: 12px; bottom: 9px; pointer-events: none; }
 [dir='rtl'] .st-co-fields input[dir='ltr'] { text-align: right; }
@@ -658,4 +663,18 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
     .st-doors li { animation: st-door linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     @keyframes st-door { from { transform: translateY(46px); } }
   }
+}
+
+/* The smallest phones: French words and six-figure prices need the room. */
+@media (max-width: 359px) {
+  .st-card-prices li { gap: 3px; }
+  .st-card .st-card-prices small { font-size: 12.5px; }
+  .st-card .st-card-prices .st-price { font-size: 14.5px; }
+  .st-card .st-card-prices .st-price span { font-size: 10.5px; }
+  .st-lang-pick span { display: none; }
+  .st-house > * { min-width: 0; }
+  .st-house .st-btn { white-space: normal; text-align: center; }
+  .st-buy-more { grid-template-columns: 1fr 52px; }
+  .st-buy-more .st-qty { justify-self: start; }
+  .st-buy-more .st-btn { grid-column: 1 / -1; order: 1; }
 }

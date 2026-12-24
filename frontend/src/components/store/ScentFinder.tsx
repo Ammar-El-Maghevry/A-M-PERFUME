@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Dict } from '@/lib/dict';
-import { productName, type Locale } from '@/lib/i18n';
+import { labelled, productName, type Locale } from '@/lib/i18n';
 import type { StoreItem } from '@/lib/store/brands';
 import { STORE_ITEMS, allNotes, isOnSale, productText, term } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
@@ -131,7 +131,7 @@ export function ScentFinder({ locale, dict }: { locale: Locale; dict: Dict }) {
                       <p className="st-price">{formatPrice(best.price, locale)} <span>{currency(locale)}</span></p>
                       <div className="st-card-foot">
                         <button type="button" className="st-card-buy" onClick={() => buy(best)}>{c.buyNow}</button>
-                        <button type="button" className="st-card-add" aria-label={`${c.add}: ${productName(best, locale)}`} onClick={() => add(best)}><BagIcon /></button>
+                        <button type="button" className="st-card-add" aria-label={labelled(c.add, productName(best, locale), locale)} onClick={() => add(best)}><BagIcon /></button>
                       </div>
                     </>
                   )}

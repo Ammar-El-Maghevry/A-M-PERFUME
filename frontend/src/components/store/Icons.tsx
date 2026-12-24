@@ -2,6 +2,7 @@ const base = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke
 
 export const MenuIcon = () => <svg {...base}><path d="M3 8h18M3 16h18" /></svg>;
 export const CloseIcon = () => <svg {...base}><path d="M6 6l12 12M6 18 18 6" /></svg>;
+export const GlobeIcon = () => <svg {...base}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5.300 5 12.700 0 18M12 3c-5 5.300-5 12.700 0 18" /></svg>;
 export const SearchIcon = () => <svg {...base}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.8-3.8" /></svg>;
 export const BagIcon = () => <svg {...base}><path d="M5 8h14l-1.4 11.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5 8z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>;
 export const HeartIcon = ({ on = false }: { on?: boolean }) => (

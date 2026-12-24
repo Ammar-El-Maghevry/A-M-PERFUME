@@ -63,6 +63,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Known vulnerabilities in what customers get
         run: npm audit --omit=dev --audit-level=high
+      - run: npm run check:languages
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
