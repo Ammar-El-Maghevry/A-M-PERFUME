@@ -23,7 +23,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st :is(dl, dd) { margin: 0; }
 .st-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .st-wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
-.st-section { padding-block: clamp(64px, 8vw, 116px); }
+.st-section { padding-block: clamp(40px, 5vw, 72px); }
 .st-h2 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.35; text-wrap: balance; }
 .st-lead { font-size: 17px; max-width: 54ch; margin-top: 6px; color: var(--soft); }
 .st-muted { color: var(--soft); font-size: 15px; }
@@ -213,12 +213,13 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-tabs span { display: flex; align-items: center; min-height: 44px; padding: 0 14px; font-size: 16px; color: var(--soft); border-bottom: 3px solid transparent; }
 .st-tabs input:checked + span { color: var(--ink); border-color: var(--ink); }
 :is(.st-tabs, .st-chip) input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
-.st-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 14px; margin-top: clamp(22px, 3vw, 38px); }
-@media (min-width: 900px) { .st-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 52px 24px; } }
+.st-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; margin-top: clamp(18px, 2.4vw, 30px); }
+/* As many as fit, so a card never grows past its natural size */
+@media (min-width: 480px) { .st-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 36px 18px; } }
 .st-more-link { margin-top: 48px; text-align: center; }
 .st-card { position: relative; display: flex; flex-direction: column; }
 /* Rounded shoulders and a tighter base, like the bottle in the logo */
-.st-tile { position: relative; aspect-ratio: 5 / 6; background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--glow, transparent) 30%, transparent), transparent 66%) var(--tile); border-radius: 44px 44px 14px 14px; margin-bottom: 12px; transition: background-color 300ms; }
+.st-tile { position: relative; aspect-ratio: 5 / 6; background: radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--glow, transparent) 30%, transparent), transparent 66%) var(--tile); border-radius: 32px 32px 12px 12px; margin-bottom: 9px; transition: background-color 300ms; }
 .st-tile .st-bottle { position: absolute; inset: auto 11% 9%; width: 78%; height: 78%; object-fit: contain; object-position: bottom; transition: transform 500ms var(--ease); }
 .st-tile::before { content: ''; position: absolute; bottom: 6.5%; left: 22%; right: 22%; height: 6%; background: radial-gradient(closest-side, rgb(60 30 12 / 0.3), transparent); transition: transform 500ms var(--ease), opacity 500ms; }
 @media (hover: hover) {
@@ -226,11 +227,11 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   .st-card:hover .st-bottle { transform: translateY(-10px); }
   .st-card:hover .st-tile::before { transform: scaleX(0.82); opacity: 0.7; }
 }
-.st-card-name { font-size: clamp(20px, 2vw, 25px); line-height: 1.45; }
+.st-card-name { font-size: clamp(18.5px, 1.6vw, 21px); line-height: 1.4; }
 .st-card-name a::after { content: ''; position: absolute; inset: 0; }
 .st-card-name a:focus-visible { outline: none; }
 .st-card:has(.st-card-name a:focus-visible) .st-tile { outline: 2px solid var(--ink); outline-offset: 3px; }
-.st-card-meta { color: var(--soft); font-size: 15px; }
+.st-card-meta { color: var(--soft); font-size: 14px; }
 .st-card .st-price { font-size: 20px; margin-top: auto; padding-top: 4px; }
 .st-card-foot { display: grid; grid-template-columns: 1fr 46px; gap: 8px; margin-top: 8px; }
 .st-card-buy, .st-card-add { position: relative; z-index: 2; height: 46px; display: grid; place-items: center; border-radius: 12px; transition: transform 180ms var(--ease), background-color 180ms, color 180ms; }
@@ -253,7 +254,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-night .st-card-add { box-shadow: inset 0 0 0 1.5px var(--paper); }
 .st-night :focus-visible { outline-color: var(--paper); }
 @media (hover: hover) { .st-night .st-card-buy:hover { background: #fff; } .st-night .st-card-add:hover { background: var(--paper); color: var(--ink); } }
-.st-shelf { margin-top: 28px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; }
+.st-shelf { margin-top: 18px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; }
 .st-shelf > div { display: grid; grid-auto-flow: column; grid-auto-columns: var(--col); gap: 16px; width: max-content; padding-inline: max(20px, (100vw - 1240px) / 2); }
 .st-shelf .st-card { scroll-snap-align: start; }
 @media (min-width: 1240px) { .st-shelf > div { gap: 24px; } }
@@ -396,10 +397,10 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   [dir='rtl'] .st-shelf-step svg { transform: rotate(-90deg); }
   [dir='rtl'] .st-shelf-step:last-child svg { transform: rotate(90deg); }
 }
-.st-shelf { --col: min(64vw, 270px); }
+.st-shelf { --col: 190px; }
 .st-shelf[data-waiting] { height: calc(var(--col) * 1.2 + 253px); }
-@media (max-width: 899px) { .st-shelf { --col: 44vw; } .st-shelf > div { gap: 12px; } }
-@media (min-width: 1240px) { .st-shelf { --col: 229px; } .st-shelf[data-waiting] { height: 535px; } }
+@media (max-width: 899px) { .st-shelf { --col: clamp(140px, 40vw, 168px); } .st-shelf > div { gap: 12px; } }
+@media (min-width: 1240px) { .st-shelf { --col: 187px; } }
 :is(.st-price, .st-buy-price) s { font-size: 0.76em; font-weight: 400; color: var(--soft); margin-inline-end: 6px; text-decoration-thickness: 1.5px; }
 
 /* How to pay: each step shows the screen the shopper will meet */

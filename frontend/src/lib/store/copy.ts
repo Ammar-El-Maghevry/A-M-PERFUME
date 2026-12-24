@@ -18,7 +18,7 @@ const ar = {
   q1: 'لمن العطر؟', q2: 'أي رائحة تحب؟', q3: 'كم تريد أن تدفع؟',
   forHim: 'لرجل', forHer: 'لامرأة', forBoth: 'للجنسين',
   floral: 'زهور', wood: 'خشب وعود', fresh: 'انتعاش وحمضيات', sweet: 'فانيليا وحلاوة',
-  low: 'حتى 20,000', mid: 'من 20,000 إلى 60,000', high: 'أكثر من 60,000',
+  low: 'حتى 2,000', mid: 'من 2,000 إلى 6,000', high: 'أكثر من 6,000',
   favTitle: 'مفضلتي وطلباتي', favEmpty: 'لا يوجد عطر في مفضلتك بعد. المس القلب بجانب أي عطر لتحفظه هنا.', ordersTitle: 'طلباتك من هذا الهاتف', track: 'اسأل عن هذا الطلب', trackMsg: (n: string) => `السلام عليكم، أسأل عن طلبي رقم ${n}.`,
   best: 'الأقرب إلى ذوقك', also: 'قد يناسبك أيضاً', finderEmpty: 'اختر إجابة لتظهر العطور المناسبة لك.', restart: 'ابدأ من جديد',
   
@@ -60,7 +60,7 @@ const fr: StoreCopy = {
   q1: 'Pour qui ?', q2: 'Quelles senteurs aimez-vous ?', q3: 'Quel est votre budget ?',
   forHim: 'Un homme', forHer: 'Une femme', forBoth: 'Mixte',
   floral: 'Fleurs', wood: 'Bois et oud', fresh: 'Fraîcheur et agrumes', sweet: 'Vanille et notes sucrées',
-  low: 'Jusqu’à 20 000 MRU', mid: 'De 20 000 à 60 000 MRU', high: 'Plus de 60 000 MRU',
+  low: 'Jusqu’à 2 000 MRU', mid: 'De 2 000 à 6 000 MRU', high: 'Plus de 6 000 MRU',
   favTitle: 'Mes favoris et mes commandes', favEmpty: 'Vous n’avez pas encore de favori. Touchez le cœur à côté d’un parfum pour le garder ici.', ordersTitle: 'Vos commandes depuis cet appareil', track: 'Où en est ma commande ?', trackMsg: (n) => `Bonjour, je voudrais savoir où en est ma commande ${n}.`,
   best: 'Le plus proche de vos goûts', also: 'Ils pourraient aussi vous plaire', finderEmpty: 'Choisissez une réponse pour voir les parfums qui vous correspondent.', restart: 'Recommencer',
 
@@ -101,7 +101,7 @@ const en: StoreCopy = {
   q1: 'Who is it for?', q2: 'Which scents do you like?', q3: 'What is your budget?',
   forHim: 'A man', forHer: 'A woman', forBoth: 'Unisex',
   floral: 'Flowers', wood: 'Woods and oud', fresh: 'Fresh and citrus', sweet: 'Vanilla and sweet notes',
-  low: 'Up to 20,000 MRU', mid: '20,000 to 60,000 MRU', high: 'Over 60,000 MRU',
+  low: 'Up to 2,000 MRU', mid: '2,000 to 6,000 MRU', high: 'Over 6,000 MRU',
   favTitle: 'My favourites and orders', favEmpty: 'No favourites yet. Tap the heart next to a perfume to keep it here.', ordersTitle: 'Orders placed on this device', track: 'Ask about this order', trackMsg: (n) => `Hello, I’d like to ask about my order ${n}.`,
   best: 'Closest to your taste', also: 'You may also like', finderEmpty: 'Pick an answer to see the perfumes that suit you.', restart: 'Start again',
 

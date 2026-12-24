@@ -9,7 +9,7 @@ import { getCopy, perfumeCount } from '@/lib/store/copy';
 import { brandFacts } from '@/lib/store/facts';
 import { houseOf, housesOf } from '@/lib/store/houses';
 import { currency, formatPrice } from '@/lib/store/price';
-import { brandKeywords, brandWords, pageMeta } from '@/lib/store/search';
+import { brandWords, pageMeta } from '@/lib/store/search';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { Bottle } from '@/components/store/Bottle';
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   const brand = find(slug);
   if (!brand || !isLocale(locale)) return {};
-  return pageMeta(locale, `/brands/${brand.slug}`, brandWords(brand, locale), { preview: `brand-${brand.slug}`, words: brandKeywords(brand) });
+  return pageMeta(locale, `/brands/${brand.slug}`, brandWords(brand, locale), { preview: `brand-${brand.slug}` });
 }
 
 /** A company's own page: its logo over its bottles, its story, then everything the shop has from it. */

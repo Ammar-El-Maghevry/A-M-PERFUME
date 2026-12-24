@@ -7,7 +7,7 @@ import { getDict } from '@/lib/dict';
 import { STORE_ITEMS, allNotes, findItemBySlug } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { perfumeFacts } from '@/lib/store/facts';
-import { pageMeta, perfumeKeywords, perfumeWords } from '@/lib/store/search';
+import { pageMeta, perfumeWords } from '@/lib/store/search';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { BrandBox } from '@/components/store/BrandBox';
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   const product = findItemBySlug(slug);
   if (!product || !isLocale(locale)) return {};
-  return pageMeta(locale, `/products/${product.slug}`, perfumeWords(product, locale), { preview: product.slug, words: perfumeKeywords(product) });
+  return pageMeta(locale, `/products/${product.slug}`, perfumeWords(product, locale), { preview: product.slug });
 }
 
 export default async function ProductPage({ params }: PageProps) {

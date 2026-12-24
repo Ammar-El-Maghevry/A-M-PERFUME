@@ -15,8 +15,8 @@ import { StoreCard } from '@/components/store/StoreCard';
 
 type Sort = 'newest' | 'price_asc' | 'price_desc';
 
-const MIN_PRICE = 10000;
-const MAX_PRICE = 160000;
+const MIN_PRICE = 1000;
+const MAX_PRICE = 16000;
 /** The "in stock only" choice appears once a perfume really is sold out. */
 const SOLD_OUT = STORE_ITEMS.some((p) => p.stock !== null && p.stock < 1);
 /** Cards drawn at once, to stay light on a phone. */
@@ -132,7 +132,7 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
                 <label className="st-price-filter">
                   <span>{c.upTo} {formatPrice(priceMax, locale)} {currency(locale)}</span>
                   <input
-                    className="st-range" type="range" min={MIN_PRICE} max={MAX_PRICE} step={5000} value={priceMax}
+                    className="st-range" type="range" min={MIN_PRICE} max={MAX_PRICE} step={500} value={priceMax}
                     onChange={(e) => setPriceMax(+e.target.value)}
                     style={{ '--fill': `${((priceMax - MIN_PRICE) / (MAX_PRICE - MIN_PRICE)) * 100}%` } as React.CSSProperties}
                   />

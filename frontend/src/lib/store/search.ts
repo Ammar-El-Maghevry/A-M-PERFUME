@@ -142,8 +142,6 @@ const sentences = (text: string) => text.split(/(?<=\.) /).filter(Boolean);
 const list = (items: string[], locale: Locale) =>
   locale === 'ar' ? items.join(' و') : items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${locale === 'fr' ? 'et' : 'and'} ${items[items.length - 1]}`;
 
-export const perfumeKeywords = (p: StoreItem) => [fullName(p, 'en'), fullName(p, 'ar'), p.nameEn, brandOf(p)!.name, brandOf(p)!.ar];
-export const brandKeywords = (b: (typeof BRANDS)[number]) => [b.name, b.ar, `parfum ${b.name}`, `عطور ${b.ar}`, ...(SHORT[b.slug] ? [SHORT[b.slug]!] : [])];
 
 export const pageUrl = (locale: Locale, path = '') => `${SITE_URL}/${locale}${path}`;
 export const languageUrls = (path = '') => ({ ...Object.fromEntries(locales.map((l) => [l, pageUrl(l, path)])), 'x-default': pageUrl('ar', path) });
@@ -165,7 +163,7 @@ export function shareMeta(locale: Locale, words: PageWords, path?: string, previ
 }
 
 /** Everything the head of a page that may appear in search results needs. `path` comes after the language. */
-export const pageMeta = (locale: Locale, path: string, words: PageWords, { preview, words: more = [] }: { preview?: string; words?: string[] } = {}): Metadata => ({
+export const pageMeta = (locale: Locale, path: string, words: PageWords, { preview }: { preview?: string } = {}): Metadata => ({
   ...words,
   alternates: { canonical: pageUrl(locale, path), languages: languageUrls(path) },
   ...shareMeta(locale, words, path, preview),
