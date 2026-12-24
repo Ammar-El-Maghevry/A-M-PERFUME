@@ -18,6 +18,16 @@ cp .env.example .env.local
 npm run dev
 ```
 
+`.env.local` holds real values and never enters git (the repository is public). Only names that
+start with `NEXT_PUBLIC_` reach the browser, so never put a password, token or key in one.
+
+```bash
+node scripts/check-secrets.mjs                        # before a commit
+node scripts/check-secrets.mjs --bundle .next/static  # after a build
+```
+
+What to replace after a leak: [docs/security/secrets.md](../docs/security/secrets.md).
+
 Then open <http://localhost:3000>. The middleware redirects `/` to `/fr`.
 
 ## Routes

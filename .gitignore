@@ -1,1 +1,23 @@
 backend/target/
+
+# Real settings and keys. Only the empty examples belong in this public repository.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+.vercel/
+
+# Copies of the database
+*.dump
+*.sql.gz
+backups/
+
+# Logs can hold customer data
+*.log

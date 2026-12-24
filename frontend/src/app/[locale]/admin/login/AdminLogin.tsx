@@ -1,45 +1,44 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Logo } from '@/components/ui/Logo';
 import type { Locale } from '@/lib/i18n';
 
-const ADMIN_EMAIL = 'am_admin26566269@amperfume.mr';
-const ADMIN_PASSWORD = 'ammarmohamed@@26566269';
+const ERRORS: Record<number, string> = {
+  401: 'Identifiants invalides. Vérifiez votre e‑mail et mot de passe.',
+  429: 'Trop de tentatives. Réessayez dans quelques minutes.',
+};
+const ERROR_OTHER = 'Connexion indisponible pour le moment. Réessayez plus tard.';
 
 interface AdminLoginProps {
   locale: Locale;
 }
 
 export function AdminLogin({ locale }: AdminLoginProps) {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.sessionStorage.getItem('adminAuthenticated') === 'true') {
-      router.replace(`/${locale}/admin`);
-    }
-  }, [router, locale]);
-
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
     setSubmitting(true);
 
-    if (email.trim().toLowerCase() === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-      window.sessionStorage.setItem('adminAuthenticated', 'true');
-      router.replace(`/${locale}/admin`);
+    const status = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    }).then((res) => res.status, () => 0);
+
+    if (status === 200) {
+      // A full page load, so the server checks the new session.
+      window.location.replace(`/${locale}/admin`);
       return;
     }
-
     setSubmitting(false);
-    setError('Identifiants invalides. Vérifiez votre e‑mail et mot de passe.');
+    setError(ERRORS[status] ?? ERROR_OTHER);
   };
 
   return (

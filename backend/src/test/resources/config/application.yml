@@ -1,0 +1,4 @@
+# Tests use the local development settings unless they choose a profile themselves.
+spring:
+  profiles:
+    active: dev

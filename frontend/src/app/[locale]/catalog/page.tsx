@@ -9,7 +9,8 @@ import { CatalogView } from './CatalogView';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ category?: string; brand?: string; search?: string }>;
+  /** Repeating a name in the address gives a list instead of a text. */
+  searchParams: Promise<Record<'category' | 'brand' | 'search', string | string[] | undefined>>;
 }
 
 export default async function CatalogPage({ params, searchParams }: PageProps) {
@@ -17,18 +18,22 @@ export default async function CatalogPage({ params, searchParams }: PageProps) {
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
   const dict = getDict(locale);
+  // Only names the shop knows go further. Anything else shows the whole catalogue.
+  const category = CATEGORIES.find((c) => c.slug === sp.category)?.slug ?? 'all';
+  const brand = BRANDS.find((b) => b.slug === sp.brand)?.slug ?? 'all';
+  const focusSearch = Boolean(sp.search);
 
   return (
     <>
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <CatalogView
-          key={`${sp.category}-${sp.brand}-${sp.search}`}
+          key={`${category}-${brand}-${focusSearch}`}
           locale={locale}
           dict={dict}
-          initialCategory={CATEGORIES.some((c) => c.slug === sp.category) ? sp.category! : 'all'}
-          initialBrand={BRANDS.some((b) => b.slug === sp.brand) ? sp.brand! : 'all'}
-          focusSearch={Boolean(sp.search)}
+          initialCategory={category}
+          initialBrand={brand}
+          focusSearch={focusSearch}
         />
       </main>
       <Footer locale={locale} dict={dict} />

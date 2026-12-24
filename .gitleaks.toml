@@ -1,0 +1,12 @@
+# Optional second opinion for people who use gitleaks (https://github.com/gitleaks/gitleaks).
+# The check that CI relies on is frontend/scripts/check-secrets.mjs, which needs nothing installed.
+title = "A&M Perfume"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Package checksums, and lines marked as invented values"
+regexTarget = "line"
+regexes = ['''secret-scan:allow''']
+paths = ['''(^|/)package-lock\.json$''']

@@ -1,0 +1,39 @@
+# Dependabot opens pull requests; nothing is merged or deployed by itself.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    # Security fixes ignore this wait; other releases get a few days to show problems
+    cooldown: { default-days: 5 }
+    open-pull-requests-limit: 5
+    groups:
+      framework:
+        patterns: [next, eslint-config-next, react, react-dom, '@types/react', '@types/react-dom']
+      other:
+        patterns: ['*']
+        update-types: [minor, patch]
+  - package-ecosystem: maven
+    directory: /backend
+    schedule: { interval: weekly }
+    cooldown: { default-days: 5 }
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directory: /backend
+    schedule: { interval: monthly }
+    ignore:
+      # The API is built for Java 17
+      - dependency-name: eclipse-temurin
+        update-types: ['version-update:semver-major']
+      - dependency-name: maven
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions:
+        patterns: ['*']

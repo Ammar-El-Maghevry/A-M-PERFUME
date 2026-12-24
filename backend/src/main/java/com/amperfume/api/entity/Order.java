@@ -4,6 +4,7 @@ import com.amperfume.api.enums.OrderStatus;
 import com.amperfume.api.enums.PaymentMethod;
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
+@DynamicUpdate
 @Table(name = "orders", indexes = {
         @Index(name = "idx_orders_number", columnList = "orderNumber", unique = true),
         @Index(name = "idx_orders_user", columnList = "user_id"),

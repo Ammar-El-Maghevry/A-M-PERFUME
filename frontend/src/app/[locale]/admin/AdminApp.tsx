@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   CATEGORIES, DEMO_ORDERS, HUE_BG, HUE_BOTTLE, PAYMENT_METHODS, PRODUCTS,
@@ -22,30 +22,20 @@ interface AdminAppProps {
 type Section = 'dashboard' | 'products' | 'orders' | 'customers' | 'categories' | 'settings';
 
 export function AdminApp({ locale, dict }: AdminAppProps) {
-  const router = useRouter();
-  const [authChecked, setAuthChecked] = useState(false);
+  // The server has already checked the session. Dates and prices use the browser's own formats, so draw them there.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [section, setSection] = useState<Section>('dashboard');
   const [orderId, setOrderId] = useState<number | null>(null);
   const [orders, setOrders] = useState<DemoOrder[]>(DEMO_ORDERS);
   const [openProductForm, setOpenProductForm] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (window.sessionStorage.getItem('adminAuthenticated') !== 'true') {
-      router.replace(`/${locale}/admin/login`);
-      return;
-    }
-    setAuthChecked(true);
-  }, [router, locale]);
-
-  const logout = () => {
-    if (typeof window !== 'undefined') {
-      window.sessionStorage.removeItem('adminAuthenticated');
-    }
-    router.replace(`/${locale}/admin/login`);
+  const logout = async () => {
+    await fetch('/api/admin/logout', { method: 'POST' }).catch(() => undefined);
+    window.location.replace(`/${locale}/admin/login`);
   };
 
-  if (!authChecked) {
+  if (!ready) {
     return (
       <div
         style={{

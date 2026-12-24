@@ -36,7 +36,8 @@ public class CartService {
     public CartResponse addItem(Long userId, CartItemRequest req) {
         Product product = activeProduct(req.productId());
         CartItem existing = cartItemRepository.findByUserIdAndProductId(userId, req.productId()).orElse(null);
-        int desired = (existing == null ? 0 : existing.getQuantity()) + req.quantity();
+        int already = existing == null ? 0 : existing.getQuantity();
+        int desired = already + OrderService.checkedQuantity(req.quantity(), already);
         ensureStock(product, desired);
         if (existing == null) {
             User u = userRepository.findById(userId)
@@ -54,6 +55,8 @@ public class CartService {
     public CartResponse updateQuantity(Long userId, Long productId, CartItemQuantityRequest req) {
         CartItem item = cartItemRepository.findByUserIdAndProductId(userId, productId)
                 .orElseThrow(() -> new NotFoundException("Cart item not found"));
+        OrderService.checkedQuantity(req.quantity(), 0);
+        activeProduct(productId);
         ensureStock(item.getProduct(), req.quantity());
         item.setQuantity(req.quantity());
         cartItemRepository.save(item);

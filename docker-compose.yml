@@ -1,5 +1,5 @@
-version: "3.9"
-
+# Local development only. Every secret comes from the environment:
+# see backend/db/compose.env.example and backend/db/README.md.
 services:
   postgres:
     image: postgres:16-alpine
@@ -8,11 +8,19 @@ services:
     environment:
       POSTGRES_DB: amperfume
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in the environment}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?set it in the environment}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?set it in the environment}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - amperfume_pgdata:/var/lib/postgresql/data
+      - ./backend/db/00_roles.sql:/docker-entrypoint-initdb.d/00_roles.sql:ro
+      - ./backend/db/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./backend/db/02_grants.sql:/docker-entrypoint-initdb.d/02_grants.sql:ro
+    security_opt:
+      - no-new-privileges:true
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d amperfume"]
       interval: 10s
@@ -29,16 +37,27 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: dev
+      SERVER_ADDRESS: 0.0.0.0 # inside the container; published on 127.0.0.1 only
       DATABASE_URL: jdbc:postgresql://postgres:5432/amperfume
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
-      JWT_SECRET: amperfume_super_secret_key_2024_minimum_32_chars
-      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-dj4rvikm2}
-      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-498815649885781}
-      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-your_secret_here}
+      DB_USERNAME: amperfume_app
+      DB_PASSWORD: ${DB_APP_PASSWORD:?set it in the environment}
+      DDL_AUTO: validate
+      JWT_SECRET: ${JWT_SECRET:?set it in the environment}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
       BASE_URL: http://localhost:8080
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
 
 volumes:
   amperfume_pgdata:

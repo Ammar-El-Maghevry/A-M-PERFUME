@@ -1,0 +1,4 @@
+Contact: https://wa.me/22226566269
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: ar, fr, en
+Canonical: https://am-perfume.store/.well-known/security.txt

@@ -43,6 +43,7 @@ public class WishlistService {
     public WishlistResponse add(Long userId, Long productId) {
         if (!wishlistRepository.existsByUserIdAndProductId(userId, productId)) {
             Product p = productRepository.findById(productId)
+                    .filter(Product::isActive)
                     .orElseThrow(() -> new NotFoundException("Product not found: " + productId));
             User u = userRepository.findById(userId)
                     .orElseThrow(() -> new NotFoundException("User not found: " + userId));

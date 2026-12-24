@@ -1,5 +1,6 @@
 package com.amperfume.api.service;
 
+import com.amperfume.api.audit.AuditService;
 import com.amperfume.api.dto.request.CategoryRequest;
 import com.amperfume.api.dto.response.CategoryResponse;
 import com.amperfume.api.entity.Category;
@@ -17,6 +18,7 @@ import java.util.List;
 public class CategoryService {
 
     private final CategoryRepository categoryRepository;
+    private final AuditService auditService;
 
     @Transactional(readOnly = true)
     public List<CategoryResponse> listActive() {
@@ -44,7 +46,9 @@ public class CategoryService {
                 .position(req.position())
                 .active(req.active() == null || req.active())
                 .build();
-        return CategoryResponse.from(categoryRepository.save(c));
+        Category saved = categoryRepository.save(c);
+        auditService.categoryCreated(saved.getId());
+        return CategoryResponse.from(saved);
     }
 
     @Transactional
@@ -61,7 +65,9 @@ public class CategoryService {
         c.setNameEn(req.nameEn().trim());
         c.setPosition(req.position());
         if (req.active() != null) c.setActive(req.active());
-        return CategoryResponse.from(categoryRepository.save(c));
+        Category saved = categoryRepository.save(c);
+        auditService.categoryUpdated(saved.getId());
+        return CategoryResponse.from(saved);
     }
 
     @Transactional
@@ -70,5 +76,6 @@ public class CategoryService {
                 .orElseThrow(() -> new NotFoundException("Category not found: " + id));
         c.setActive(false);
         categoryRepository.save(c);
+        auditService.categoryHidden(id);
     }
 }

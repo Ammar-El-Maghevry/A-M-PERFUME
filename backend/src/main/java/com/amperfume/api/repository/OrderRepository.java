@@ -2,9 +2,11 @@ package com.amperfume.api.repository;
 
 import com.amperfume.api.entity.Order;
 import com.amperfume.api.enums.OrderStatus;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -47,9 +49,14 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Query("select o from Order o order by o.createdAt desc")
     List<Order> findRecent(Pageable pageable);
 
-    @Query("""
-            select count(o) from Order o
-            where function('to_char', o.createdAt, 'YYYY') = :year
-            """)
-    long countByYear(@Param("year") String year);
+    boolean existsByOrderNumber(String orderNumber);
+
+    /** Holds the order until the transaction ends, so two people cannot change its status at the same time. */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select o from Order o where o.id = :id")
+    Optional<Order> findForUpdate(@Param("id") Long id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select o from Order o where o.id = :id and o.user.id = :userId")
+    Optional<Order> findOwnForUpdate(@Param("id") Long id, @Param("userId") Long userId);
 }

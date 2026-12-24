@@ -31,4 +31,11 @@ public class AuthController {
     public AuthResponse refresh(@Valid @RequestBody RefreshTokenRequest req) {
         return authService.refresh(req);
     }
+
+    /** Ends this sign-in on the server. The answer is the same whether or not the token was still good. */
+    @PostMapping("/logout")
+    public ResponseEntity<Void> logout(@Valid @RequestBody RefreshTokenRequest req) {
+        authService.logout(req);
+        return ResponseEntity.noContent().build();
+    }
 }

@@ -1,0 +1,2 @@
+org.springframework.boot.env.EnvironmentPostProcessor=\
+com.amperfume.api.config.AppProperties$StartupGuard

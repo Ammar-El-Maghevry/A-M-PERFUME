@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.parameters.P;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,7 +20,8 @@ public class CategoryController {
     private final CategoryService categoryService;
 
     @GetMapping
-    public List<CategoryResponse> list(@RequestParam(value = "all", required = false, defaultValue = "false") boolean all) {
+    @PreAuthorize("!#all or hasRole('ADMIN')")
+    public List<CategoryResponse> list(@P("all") @RequestParam(value = "all", required = false, defaultValue = "false") boolean all) {
         return all ? categoryService.listAll() : categoryService.listActive();
     }
 

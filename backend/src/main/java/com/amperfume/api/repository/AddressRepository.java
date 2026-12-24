@@ -14,7 +14,7 @@ public interface AddressRepository extends JpaRepository<Address, Long> {
     List<Address> findByUserIdOrderByIsDefaultDescIdAsc(Long userId);
     Optional<Address> findByIdAndUserId(Long id, Long userId);
 
-    @Modifying
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update Address a set a.isDefault = false where a.user.id = :userId")
     void clearDefaultsForUser(@Param("userId") Long userId);
 }

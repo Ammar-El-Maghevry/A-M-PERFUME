@@ -17,7 +17,7 @@ public class FileController {
     @PostMapping("/upload")
     @PreAuthorize("hasRole('ADMIN')")
     public FileUploadResponse upload(@RequestParam("file") MultipartFile file,
-                                     @RequestParam(value = "folder", required = false) String folder) {
+                                     @RequestParam(value = "folder", defaultValue = "products") String folder) {
         return fileStorageService.upload(file, folder);
     }
 }

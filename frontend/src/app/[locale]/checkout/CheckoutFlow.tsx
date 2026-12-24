@@ -7,9 +7,9 @@ import { LogoMark } from '@/components/store/BrandLogo';
 import { CheckIcon, ChevronIcon, CopyIcon, ImageIcon, PinIcon, WhatsAppIcon } from '@/components/store/Icons';
 import type { Dict } from '@/lib/dict';
 import { productName, type Locale } from '@/lib/i18n';
-import { checkoutCopy, newOrderNumber, payApps, shrink, type AppKey } from '@/lib/store/checkout';
-import { cityOptions, knownCity, OTHER_CITY } from '@/lib/store/cities';
-import { whatsappOrder, cartLines, sizeLabel } from '@/lib/store/content';
+import { checkoutCopy, LIMITS, payApps, shrink, type AppKey } from '@/lib/store/checkout';
+import { cityOptions, knownCity } from '@/lib/store/cities';
+import { cartLines, sizeLabel } from '@/lib/store/content';
 import { rememberOrder } from '@/lib/store/orders';
 import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
@@ -36,6 +36,37 @@ type Missing = Partial<Record<'phone' | 'proof', string>>;
 /** A number typed with +222, 00222 or spaces still counts as its last 8 digits. */
 const localNumber = (phone: string) => phone.replace(/\D/g, '').replace(/^(00)?222(?=\d{8}$)/, '');
 
+/** Opens the WhatsApp tab while the tap still allows it. The order's address comes a moment later. */
+function openTab(text: string, dir: string): Window | null {
+  const tab = window.open('', '_blank');
+  // Browsers inside other apps may block the tab, or hand back this very page.
+  if (!tab || tab === window) return null;
+  try {
+    tab.opener = null;
+    tab.document.title = text;
+    tab.document.body.dir = dir;
+    tab.document.body.style.cssText = 'margin:40vh 24px 0;text-align:center;font:18px system-ui';
+    tab.document.body.textContent = text;
+  } catch { /* the tab stays blank until WhatsApp opens */ }
+  return tab;
+}
+
+/** Asks the server to price the order. A slow connection gives up after 20 seconds. */
+async function requestOrder(order: object): Promise<{ number: string; total: number; link: string } | { error: string }> {
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 20000);
+  try {
+    const res = await fetch('/api/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(order), signal: stop.signal });
+    const answer = await res.json();
+    if (res.ok) return answer;
+    return { error: typeof answer?.error === 'string' ? answer.error : 'server' };
+  } catch {
+    return { error: 'network' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
   const c = checkoutCopy(locale);
   const apps = payApps(locale);
@@ -48,6 +79,8 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
   const [place, setPlace] = useState<'idle' | 'busy' | 'failed'>('idle');
   const [copied, setCopied] = useState('');
   const [sent, setSent] = useState<{ number: string; link: string; attach: boolean } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState('');
   const [showItems, setShowItems] = useState(false);
   const form = useRef<HTMLFormElement>(null);
 
@@ -138,7 +171,9 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     } catch { setUpload('failed'); }
   };
 
-  const submit = () => {
+  const submit = async () => {
+    if (busy) return;
+    setProblem('');
     const gaps: Missing = {};
     if (!/^\d{8}$/.test(localNumber(draft.phone))) gaps.phone = c.needPhone;
     if (draft.way === 'upload' && !draft.proof) gaps.proof = c.needProof;
@@ -146,20 +181,29 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     const first = Object.keys(gaps)[0];
     if (first) return form.current?.querySelector<HTMLElement>(`[data-field='${first}']`)?.focus();
 
-    const number = newOrderNumber();
-    const m = c.msg;
     const uploaded = draft.way === 'upload';
-    const link = whatsappOrder([
-      `${m.head} ${number}`, '',
-      ...lines.map((l) => `• ${productName(l.product, locale)} (${sizeLabel(l.size, locale)}) × ${l.quantity}: ${money(l.price * l.quantity)}`),
-      `${m.total}: ${money(total)}`, '',
-      ...(draft.name.trim() ? [`${m.name}: ${draft.name.trim()}`] : []), `${m.phone}: ${localNumber(draft.phone)}`,
-      `${m.place}: ${[draft.city === OTHER_CITY && draft.area.trim() ? '' : cities.find((o) => o.value === draft.city)!.label, draft.area.trim()].filter(Boolean).join(', ')}`,
-      ...(draft.map ? [`${m.map}: ${draft.map}`] : []), '',
-      `${m.paid}: ${app.name} (${app.number.replace(/ /g, '')})`,
-      uploaded ? `${m.proof}: ${draft.proof}` : m.later,
-    ].join('\n'));
-    window.open(link, '_blank', 'noopener');
+    const tab = openTab(c.sending, locale === 'ar' ? 'rtl' : 'ltr');
+    setBusy(true);
+    // Only what was chosen is sent. The server takes the prices from the catalogue and writes the message.
+    const answer = await requestOrder({
+      locale, items: lines.map((l) => ({ id: l.product.id, size: l.size, quantity: l.quantity })),
+      name: draft.name.slice(0, LIMITS.name), phone: localNumber(draft.phone), city: draft.city, area: draft.area.slice(0, LIMITS.area),
+      map: draft.map, app: draft.app, proof: uploaded ? draft.proof : '',
+    });
+    setBusy(false);
+    // The customer was shown one total and may have paid it, so an order with another total is not sent.
+    const error = 'error' in answer ? answer.error : answer.total === total ? '' : 'product';
+    if ('error' in answer || error) {
+      tab?.close();
+      if (error === 'phone') return setMissing({ phone: c.needPhone });
+      if (error === 'proof') {
+        set({ proof: '' });
+        return setMissing({ proof: c.proofGone });
+      }
+      return setProblem({ product: c.priceChanged, quantity: c.tooMuch(LIMITS.quantity), rate: c.tooFast }[error] ?? c.sendFail);
+    }
+    const { number, link } = answer;
+    if (tab && !tab.closed) tab.location.href = link;
     try { localStorage.removeItem(DRAFT); } catch { /* storage unavailable */ }
     rememberOrder({ number, at: Date.now(), total, items: lines.map((l) => ({ id: l.product.id, quantity: l.quantity })) });
     setSent({ number, link, attach: !uploaded });
@@ -208,7 +252,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
               </label>
               <label>
                 <span>{c.name} {optional}</span>
-                <input data-field="name" autoComplete="name" value={draft.name} onChange={(e) => set({ name: e.target.value })} />
+                <input data-field="name" autoComplete="name" maxLength={LIMITS.name} value={draft.name} onChange={(e) => set({ name: e.target.value })} />
               </label>
               <label>
                 <span>{c.city}</span>
@@ -223,7 +267,7 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
               </button>
               <label className="st-co-wide">
                 <span>{c.area} {optional}</span>
-                <input data-field="area" autoComplete="address-line1" placeholder={c.areaHint} value={draft.area} onChange={(e) => set({ area: e.target.value })} />
+                <input data-field="area" autoComplete="address-line1" maxLength={LIMITS.area} placeholder={c.areaHint} value={draft.area} onChange={(e) => set({ area: e.target.value })} />
               </label>
             </div>
             {place === 'failed' && <p className="st-co-note st-error" role="alert">{c.locateFail}</p>}
@@ -273,8 +317,8 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
         </div>
 
         <div className="st-co-go">
-          <button type="submit" className="st-btn st-btn-solid" disabled={uploading}><WhatsAppIcon />{c.submit}</button>
-          <p className="st-co-note">{c.submitHint}</p>
+          <button type="submit" className="st-btn st-btn-solid" disabled={uploading || busy} aria-busy={busy}><WhatsAppIcon />{busy ? c.sending : c.submit}</button>
+          <p className={problem ? 'st-co-note st-error' : 'st-co-note'} role={problem ? 'alert' : undefined}>{problem || c.submitHint}</p>
         </div>
       </form>
     </section>

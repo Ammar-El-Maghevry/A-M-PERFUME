@@ -1,5 +1,6 @@
 package com.amperfume.api.service;
 
+import com.amperfume.api.audit.AuditService;
 import com.amperfume.api.dto.request.SettingsUpdateRequest;
 import com.amperfume.api.dto.response.DashboardResponse;
 import com.amperfume.api.dto.response.OrderResponse;
@@ -46,6 +47,7 @@ public class AdminService {
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
     private final SiteSettingsRepository siteSettingsRepository;
+    private final AuditService auditService;
 
     @Transactional(readOnly = true)
     public DashboardResponse dashboard() {
@@ -94,10 +96,14 @@ public class AdminService {
 
     @Transactional
     public UserResponse toggleCustomerActive(Long id) {
+        // Customers only: an admin account can never be locked out through this endpoint.
         User u = userRepository.findById(id)
+                .filter(found -> found.getRole() == Role.USER)
                 .orElseThrow(() -> new NotFoundException("User not found: " + id));
         u.setActive(!u.isActive());
-        return UserResponse.from(userRepository.save(u));
+        User saved = userRepository.save(u);
+        auditService.customerAccessChanged(saved.getId(), saved.isActive());
+        return UserResponse.from(saved);
     }
 
     @Transactional(readOnly = true)
@@ -114,8 +120,10 @@ public class AdminService {
         req.settings().forEach((key, value) -> {
             SiteSettings s = siteSettingsRepository.findBySettingKey(key)
                     .orElseGet(() -> SiteSettings.builder().settingKey(key).build());
+            String old = s.getValue();
             s.setValue(value);
             siteSettingsRepository.save(s);
+            auditService.settingChanged(key, old, value);
         });
         return getSettings();
     }

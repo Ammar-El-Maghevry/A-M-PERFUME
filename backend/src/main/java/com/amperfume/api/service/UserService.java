@@ -45,6 +45,11 @@ public class UserService {
         if (!passwordEncoder.matches(req.currentPassword(), u.getPasswordHash())) {
             throw new BadRequestException("Current password is incorrect");
         }
+        if (passwordEncoder.matches(req.newPassword(), u.getPasswordHash())) {
+            throw new BadRequestException("Choose a password you are not using now");
+        }
+        AuthService.requireStrongPassword(req.newPassword(), u.getEmail());
+        // Every token issued before this carries a mark of the old hash and stops working.
         u.setPasswordHash(passwordEncoder.encode(req.newPassword()));
         userRepository.save(u);
     }

@@ -35,10 +35,10 @@ export const OpenBottle = forwardRef<OpenBottleHandle, OpenBottleProps>(function
   const shade = useRef<HTMLSpanElement>(null);
   const button = useRef<HTMLImageElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const mist = useRef<ReturnType<typeof createMist>>();
+  const mist = useRef<ReturnType<typeof createMist> | undefined>(undefined);
   const moves = useRef<Animation[]>([]);
   const isOpen = useRef(false);
-  const press = useRef<ReturnType<typeof setTimeout>>();
+  const press = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     if (open === isOpen.current) return;

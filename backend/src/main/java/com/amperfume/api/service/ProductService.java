@@ -38,6 +38,9 @@ public class ProductService {
     private final ProductImageRepository productImageRepository;
     private final FileStorageService fileStorageService;
 
+    private static final BigDecimal MAX_PRICE = new BigDecimal("1000000");
+    private static final int MAX_STOCK = 100_000;
+
     @Transactional(readOnly = true)
     public PageResponse<ProductResponse> list(int page, int size,
                                               String category, String family,
@@ -97,8 +100,8 @@ public class ProductService {
                 .tagline(req.tagline())
                 .description(req.description())
                 .family(req.family())
-                .price(req.price())
-                .stock(req.stock())
+                .price(validatePrice(req.price()))
+                .stock(validateStock(req.stock()))
                 .concentration(req.concentration())
                 .size(req.size())
                 .longevity(req.longevity())
@@ -139,8 +142,8 @@ public class ProductService {
         p.setTagline(req.tagline());
         p.setDescription(req.description());
         p.setFamily(req.family());
-        p.setPrice(req.price());
-        p.setStock(req.stock());
+        p.setPrice(validatePrice(req.price()));
+        p.setStock(validateStock(req.stock()));
         p.setConcentration(req.concentration());
         p.setSize(req.size());
         p.setLongevity(req.longevity());
@@ -185,7 +188,17 @@ public class ProductService {
         if (price == null || price.signum() <= 0) {
             throw new BadRequestException("Price must be greater than zero");
         }
+        if (price.compareTo(MAX_PRICE) > 0 || price.stripTrailingZeros().scale() > 2) {
+            throw new BadRequestException("Price is too large or has more than two decimals");
+        }
         return price;
+    }
+
+    private static Integer validateStock(Integer stock) {
+        if (stock == null || stock < 0 || stock > MAX_STOCK) {
+            throw new BadRequestException("Stock must be between 0 and " + MAX_STOCK);
+        }
+        return stock;
     }
 
     private String ensureUniqueSlug(String base, Long ignoreId) {

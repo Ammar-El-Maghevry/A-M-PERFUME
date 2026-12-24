@@ -2,6 +2,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { savedIds } from './saved';
 
 interface WishlistState {
   ids: number[];
@@ -21,6 +22,6 @@ export const useWishlist = create<WishlistState>()(
       isIn: (id) => get().ids.includes(id),
       clear: () => set({ ids: [] }),
     }),
-    { name: 'am-wishlist' },
+    { name: 'am-wishlist', merge: (saved, now) => ({ ...now, ids: savedIds(saved, 500) }) },
   ),
 );

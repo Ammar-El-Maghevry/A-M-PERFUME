@@ -2,6 +2,7 @@ package com.amperfume.api.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.DynamicUpdate;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
@@ -10,7 +11,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Only changed columns are written, so editing a perfume never puts back an old stock count. */
 @Entity
+@DynamicUpdate
 @Table(name = "products", indexes = {
         @Index(name = "idx_products_slug", columnList = "slug", unique = true),
         @Index(name = "idx_products_sku", columnList = "sku", unique = true),

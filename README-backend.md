@@ -21,7 +21,7 @@ docker compose up --build
 This brings up:
 
 - **PostgreSQL 16** on `localhost:5432`
-  - db `amperfume`, user `postgres`, password `postgres`, persisted in a named volume
+  - db `amperfume`, user `postgres`, password from your own `.env`, persisted in a named volume
 - **Spring Boot API** on `localhost:8080`
 
 | URL                                          | What |
@@ -34,7 +34,8 @@ This brings up:
 
 A `CommandLineRunner` (`DataSeeder.java`) seeds the database on the first start:
 
-- Admin user — **`admin@amperfume.mr` / `Admin@2024`** (bcrypt-hashed at runtime)
+- One admin user, only when `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set and no admin exists yet
+  (stored as a bcrypt hash). There is no default sign-in.
 - 12 fragrances from the catalogue
 - 5 categories (Femme, Homme, Unisexe, Oriental, Édition Limitée)
 
@@ -49,10 +50,10 @@ are skipped when records already exist.
 curl -s http://localhost:8080/api/health
 # {"status":"ok","service":"A&M Perfume API"}
 
-# Login as the seeded admin
+# Login as the first admin (ADMIN_EMAIL and ADMIN_PASSWORD exported in this terminal)
 curl -s -X POST http://localhost:8080/api/auth/login \
   -H 'Content-Type: application/json' \
-  -d '{"email":"admin@amperfume.mr","password":"Admin@2024"}' | jq
+  -d "$(jq -n '{email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD}')" | jq
 
 # Public catalogue
 curl -s 'http://localhost:8080/api/products?size=4' | jq
@@ -80,16 +81,19 @@ The default profile is `dev`. Override anything via env vars listed below.
 
 ## ENVIRONMENT VARIABLES
 
-All vars have sensible local defaults in `application.yml` so the API runs
-out-of-the-box with `docker compose up`. In production (Render / managed
-Postgres) supply them explicitly.
+This repository is public. Real values live only in an untracked `.env` file on
+your machine, or in the host's environment settings, never in a tracked file.
+`node frontend/scripts/check-secrets.mjs` fails when one slips in; what to
+replace after a leak is in [docs/security/secrets.md](./docs/security/secrets.md).
+In production (Render / managed Postgres) every variable is supplied explicitly.
 
 | Variable                    | Purpose                                        |
 |-----------------------------|------------------------------------------------|
 | `SPRING_PROFILES_ACTIVE`    | `dev` (default) or `prod`                      |
 | `DATABASE_URL`              | `jdbc:postgresql://host:5432/db`               |
 | `DB_USERNAME` / `DB_PASSWORD` | Postgres credentials                         |
-| `JWT_SECRET`                | ≥ 32 chars, used to sign access + refresh tokens |
+| `JWT_SECRET`                | ≥ 32 random chars (`openssl rand -base64 48`), signs access + refresh tokens |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | First admin only; remove the password after the first start |
 | `CLOUDINARY_CLOUD_NAME`     | Cloudinary cloud name                          |
 | `CLOUDINARY_API_KEY`        | Cloudinary API key                             |
 | `CLOUDINARY_API_SECRET`     | Cloudinary API secret                          |
@@ -156,7 +160,8 @@ Errors are normalised to:
    - `DATABASE_URL`
    - `DB_USERNAME`
    - `DB_PASSWORD`
-   - `JWT_SECRET` (≥ 32 chars; rotate per environment)
+   - `JWT_SECRET` (≥ 32 random chars; a different one per environment)
+   - `ADMIN_EMAIL` and `ADMIN_PASSWORD` (first start only)
    - `CLOUDINARY_CLOUD_NAME`
    - `CLOUDINARY_API_KEY`
    - `CLOUDINARY_API_SECRET`
@@ -165,8 +170,10 @@ Errors are normalised to:
    - `CORS_ALLOWED_ORIGIN_PATTERNS=https://*.vercel.app`
 5. **Deploy.** Render builds the multi-stage Docker image (`backend/Dockerfile`)
    or, if you skip Docker, falls back to native Maven build.
-6. **First boot** runs `DataSeeder.java` which creates the admin user.
-   **Immediately log in and change the password** (`PUT /api/users/me/password`).
+6. **First boot** runs `DataSeeder.java`, which creates the admin user from
+   `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+   Sign in, change the password (`PUT /api/users/me/password`), then remove
+   `ADMIN_PASSWORD` from the service's environment.
 
 ---
 
@@ -239,7 +246,7 @@ docker-compose.yml             # postgres + backend + named volume
 
 | Symptom | Fix |
 |---------|-----|
-| `JWT secret must be at least 32 characters` on startup | Set `JWT_SECRET` to a string ≥ 32 chars. |
+| `JWT secret must be at least 32 characters` on startup | Set `JWT_SECRET` to ≥ 32 random chars. |
 | `relation "users" does not exist` | First-run only. Hibernate creates schemas via `ddl-auto=update`; restart once. |
 | Cloudinary uploads return 400 | Confirm `CLOUDINARY_*` env vars are set; the SDK is happy with empty strings locally but won't actually upload. |
 | CORS error from the SPA | Add the origin to `CORS_ALLOWED_ORIGINS` or `CORS_ALLOWED_ORIGIN_PATTERNS`. |

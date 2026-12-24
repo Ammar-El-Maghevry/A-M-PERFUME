@@ -1,0 +1,119 @@
+# Checks every pull request and every push. It never deploys and needs no secret.
+# Actions are pinned to a full commit; Dependabot proposes newer ones.
+name: CI
+
+on:
+  pull_request:
+  push:
+  schedule:
+    - cron: '17 5 * * 1' # Monday: finds advisories published since the last change
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  secrets:
+    name: No secrets in the repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Files
+        run: node frontend/scripts/check-secrets.mjs
+      - name: New commits, even where a later one removed the value
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            node frontend/scripts/check-secrets.mjs --commits "$BASE..$HEAD"
+          elif git cat-file -e "origin/main^{commit}" 2>/dev/null; then
+            node frontend/scripts/check-secrets.mjs --commits "origin/main..$HEAD"
+          fi
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      # No package may run its own code while it is being installed
+      - run: npm ci --ignore-scripts
+      - name: Known vulnerabilities in what customers get
+        run: npm audit --omit=dev --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: No secrets in the browser files
+        run: node scripts/check-secrets.mjs --bundle .next/static
+
+  backend:
+    name: Backend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    services:
+      # Empty, reachable only from this job, and gone when it ends
+      postgres:
+        image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
+        env:
+          POSTGRES_DB: amperfume
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d amperfume"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+          cache-dependency-path: backend/pom.xml
+      - name: Prepare the test database as docs describe
+        working-directory: backend/db
+        env:
+          PGHOST: 127.0.0.1
+          PGDATABASE: amperfume
+        run: |
+          DB_OWNER_PASSWORD=$(openssl rand -hex 24)
+          DB_APP_PASSWORD=$(openssl rand -hex 24)
+          export DB_OWNER_PASSWORD DB_APP_PASSWORD
+          psql -q -U postgres -f 00_roles.sql
+          psql -q -U amperfume_owner -f 01_schema.sql
+          psql -q -U amperfume_owner -f 02_grants.sql
+          echo "::add-mask::$DB_APP_PASSWORD"
+          echo "DB_TEST_PASSWORD=$DB_APP_PASSWORD" >> "$GITHUB_ENV"
+          echo "DB_TEST_URL=jdbc:postgresql://127.0.0.1:5432/amperfume" >> "$GITHUB_ENV"
+      - name: Build and test
+        working-directory: backend
+        run: mvn -B -ntp verify

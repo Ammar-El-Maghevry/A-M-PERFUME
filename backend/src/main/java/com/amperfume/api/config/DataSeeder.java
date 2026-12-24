@@ -17,6 +17,7 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 @Component
@@ -24,21 +25,22 @@ import java.util.Map;
 @Slf4j
 public class DataSeeder implements CommandLineRunner {
 
-    private static final String ADMIN_EMAIL = "am_admin26566269@amperfume.mr";
-    private static final String ADMIN_PASSWORD = "ammarmohamed@@26566269";
-
     private final UserRepository userRepository;
     private final CategoryRepository categoryRepository;
     private final ProductRepository productRepository;
     private final SiteSettingsRepository siteSettingsRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AppProperties appProperties;
 
     @Override
     public void run(String... args) {
-        seedCategories();
-        seedAdmin();
-        seedProducts();
-        seedSiteSettings();
+        createFirstAdmin();
+        // Invented catalogue, phone and payment numbers: never in a real shop's database.
+        if (appProperties.getSeed().isSampleData()) {
+            seedCategories();
+            seedProducts();
+            seedSiteSettings();
+        }
     }
 
     private void seedCategories() {
@@ -83,18 +85,30 @@ public class DataSeeder implements CommandLineRunner {
         log.info("Site settings verified");
     }
 
-    private void seedAdmin() {
-        if (userRepository.findByEmailIgnoreCase(ADMIN_EMAIL).isPresent()) return;
-        User admin = User.builder()
+    /** Creates one administrator from ADMIN_EMAIL and ADMIN_PASSWORD, only while there is none. */
+    private void createFirstAdmin() {
+        if (userRepository.countByRole(Role.ADMIN) > 0) return;
+
+        String email = appProperties.getAdmin().getEmail();
+        String password = appProperties.getAdmin().getPassword();
+        if (email == null || email.isBlank() || password == null || password.isBlank()) {
+            log.warn("There is no administrator. Set ADMIN_EMAIL and ADMIN_PASSWORD to create the first one");
+            return;
+        }
+        email = email.trim().toLowerCase(Locale.ROOT);
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            // Anyone may have registered this address, so it is never promoted.
+            log.error("ADMIN_EMAIL already belongs to a customer account. No administrator was created");
+            return;
+        }
+        userRepository.save(User.builder()
                 .fullName("A&M Admin")
-                .email(ADMIN_EMAIL)
-                .phone("+222 38 12 04 04")
-                .passwordHash(passwordEncoder.encode(ADMIN_PASSWORD))
+                .email(email)
+                .passwordHash(passwordEncoder.encode(password))
                 .role(Role.ADMIN)
                 .active(true)
-                .build();
-        userRepository.save(admin);
-        log.info("Seeded admin user {} — change the default password immediately after first login", ADMIN_EMAIL);
+                .build());
+        log.info("First administrator created. Remove ADMIN_PASSWORD from the environment");
     }
 
     private void seedProducts() {

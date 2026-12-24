@@ -23,9 +23,11 @@ const ar = {
   viaWa: 'على واتساب', viaWaHint: 'ترفق الصورة في المحادثة بعد إرسال الطلب.',
   submit: 'أرسل الطلب على واتساب', submitHint: 'يُفتح واتساب وطلبك مكتوب فيه. اضغط إرسال ليصلنا.',
   needPhone: 'اكتب رقماً من 8 أرقام', needProof: 'اختر صورة التحويل، أو اختر إرسالها على واتساب.',
+  sending: 'جارٍ تجهيز طلبك', sendFail: 'لم يُجهَّز الطلب. تحقق من الاتصال ثم حاول مرة أخرى.', tooFast: 'محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى.',
+  priceChanged: 'تغيّر سعر أحد العطور أو لم يعد متوفراً. حدّث الصفحة لترى المجموع الجديد.', tooMuch: (n: number) => `يمكن طلب ${n} قطعة كحد أقصى من كل حجم. عدّل الكمية في السلة.`, proofGone: 'تعذر التحقق من الصورة. اخترها مرة أخرى، أو أرسلها على واتساب.',
   delivery: 'التوصيل', later: 'يُحدد عند التأكيد', total: 'المجموع', yours: 'طلبك',
   doneTitle: 'بقيت خطوة واحدة', doneText: 'اضغط إرسال في واتساب ليصلنا طلبك. نتحقق من التحويل ثم نؤكد لك.', order: 'رقم الطلب', open: 'افتح واتساب', attach: 'لا تنسَ إرفاق صورة التحويل في المحادثة.', home: 'العودة إلى المتجر',
-  msg: { head: 'السلام عليكم، طلب جديد', total: 'المجموع', name: 'الاسم', phone: 'الهاتف', place: 'العنوان', map: 'الموقع', paid: 'الدفع', proof: 'صورة التحويل', later: 'سأرسل صورة التحويل هنا.' },
+  msg: { head: 'السلام عليكم، طلب جديد', total: 'المجموع', name: 'الاسم', phone: 'الهاتف', place: 'العنوان', map: 'الموقع', paid: 'الدفع', proof: 'صورة التحويل', later: 'سأرسل صورة التحويل هنا.', code: 'رمز التأكد من الطلب' },
 };
 export type CheckoutCopy = typeof ar;
 
@@ -39,9 +41,11 @@ const fr: CheckoutCopy = {
   viaWa: 'WhatsApp', viaWaHint: "Vous joignez l'image dans la conversation après l'envoi.",
   submit: 'Envoyer la commande sur WhatsApp', submitHint: "WhatsApp s'ouvre avec votre commande écrite. Appuyez sur envoyer.",
   needPhone: 'Il faut 8 chiffres', needProof: "Choisissez l'image du transfert, ou l'envoi sur WhatsApp.",
+  sending: 'Préparation de votre commande', sendFail: "La commande n'a pas pu être préparée. Vérifiez la connexion, puis réessayez.", tooFast: 'Trop de tentatives. Attendez quelques minutes, puis réessayez.',
+  priceChanged: "Un prix a changé ou un parfum n'est plus disponible. Actualisez la page pour voir le nouveau total.", tooMuch: (n) => `${n} pièces au maximum par format. Modifiez la quantité dans le panier.`, proofGone: "L'image n'a pas pu être vérifiée. Choisissez-la à nouveau, ou envoyez-la sur WhatsApp.",
   delivery: 'Livraison', later: 'à confirmer', total: 'Total', yours: 'Commande',
   doneTitle: 'Plus qu’une étape', doneText: 'Appuyez sur envoyer dans WhatsApp pour nous transmettre la commande. Nous vérifions le transfert puis nous confirmons.', order: 'Commande', open: 'Ouvrir WhatsApp', attach: "N'oubliez pas de joindre la capture dans la conversation.", home: 'Retour à la boutique',
-  msg: { head: 'Bonjour, nouvelle commande', total: 'Total', name: 'Nom', phone: 'Téléphone', place: 'Adresse', map: 'Position', paid: 'Paiement', proof: 'Capture du transfert', later: "J'envoie la capture du transfert ici." },
+  msg: { head: 'Bonjour, nouvelle commande', total: 'Total', name: 'Nom', phone: 'Téléphone', place: 'Adresse', map: 'Position', paid: 'Paiement', proof: 'Capture du transfert', later: "J'envoie la capture du transfert ici.", code: 'Code de contrôle' },
 };
 
 const en: CheckoutCopy = {
@@ -54,19 +58,17 @@ const en: CheckoutCopy = {
   viaWa: 'WhatsApp', viaWaHint: 'You attach the image in the chat after sending the order.',
   submit: 'Send the order on WhatsApp', submitHint: 'WhatsApp opens with your order written. Press send so it reaches us.',
   needPhone: 'Enter 8 digits', needProof: 'Choose the transfer image, or choose to send it on WhatsApp.',
+  sending: 'Preparing your order', sendFail: 'Your order could not be prepared. Check your connection, then try again.', tooFast: 'Too many attempts. Wait a few minutes, then try again.',
+  priceChanged: 'A price has changed or a perfume is no longer available. Refresh the page to see the new total.', tooMuch: (n) => `You can order up to ${n} of each size. Change the quantity in your cart.`, proofGone: 'The image could not be checked. Choose it again, or send it on WhatsApp.',
   delivery: 'Delivery', later: 'to be confirmed', total: 'Total', yours: 'Your order',
   doneTitle: 'One step left', doneText: 'Press send in WhatsApp so your order reaches us. We check the transfer, then confirm.', order: 'Order', open: 'Open WhatsApp', attach: 'Remember to attach the transfer screenshot in the chat.', home: 'Back to the shop',
-  msg: { head: 'Hello, new order', total: 'Total', name: 'Name', phone: 'Phone', place: 'Address', map: 'Location', paid: 'Payment', proof: 'Transfer screenshot', later: 'I will send the transfer screenshot here.' },
+  msg: { head: 'Hello, new order', total: 'Total', name: 'Name', phone: 'Phone', place: 'Address', map: 'Location', paid: 'Payment', proof: 'Transfer screenshot', later: 'I will send the transfer screenshot here.', code: 'Check code' },
 };
 
 export const checkoutCopy = (l: Locale): CheckoutCopy => ({ ar, fr, en })[l];
 
-/** AM-261223-K7Q2: the date, then four characters that are hard to confuse when read aloud. */
-export function newOrderNumber(now = new Date()) {
-  const letters = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-  const tail = Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => letters[n % letters.length]).join('');
-  return `AM-${now.toISOString().slice(2, 10).replace(/-/g, '')}-${tail}`;
-}
+/** The most one order can hold. The server refuses more, and the form stops there. */
+export const LIMITS = { lines: 60, quantity: 20, name: 80, area: 200 };
 
 /** Shrinks a screenshot to a small JPEG so it uploads quickly on a phone connection. */
 export async function shrink(file: File): Promise<Blob> {
