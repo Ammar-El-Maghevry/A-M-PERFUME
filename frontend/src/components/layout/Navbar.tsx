@@ -167,15 +167,13 @@ export function Navbar({ locale, dict }: NavbarProps) {
         </div>
       </dialog>
 
-      {/* The product and checkout pages end in their own buy bar, so the tabs step aside there. */}
-      {!/\/(products|checkout)(\/|$)/.test(pathname ?? '') && (
-        <nav className="st st-dock" aria-label={c.menu}>
-          <Link href={home} aria-current={pathname === home ? 'page' : undefined}><HomeIcon />{c.home}</Link>
-          <Link href={`${home}/catalog`} aria-current={pathname === `${home}/catalog` ? 'page' : undefined}><PerfumeIcon />{c.perfumes}</Link>
-          <Link href={`${home}/account`} aria-current={pathname === `${home}/account` ? 'page' : undefined}><i><HeartIcon />{wishCount > 0 && <b key={wishCount}>{wishCount}</b>}</i>{c.mine}</Link>
-          <button type="button" onClick={() => openCart(true)}><i><BagIcon />{cartCount > 0 && <b key={cartCount}>{cartCount}</b>}</i>{dict.nav.cart}</button>
-        </nav>
-      )}
+      {/* On every page: a page's own buy bar sits just above it. */}
+      <nav className="st st-dock" aria-label={c.menu}>
+        <Link href={home} aria-current={pathname === home ? 'page' : undefined}><HomeIcon />{c.home}</Link>
+        <Link href={`${home}/catalog`} aria-current={pathname === `${home}/catalog` ? 'page' : undefined}><PerfumeIcon />{c.perfumes}</Link>
+        <Link href={`${home}/account`} aria-current={pathname === `${home}/account` ? 'page' : undefined}><i><HeartIcon />{wishCount > 0 && <b key={wishCount}>{wishCount}</b>}</i>{c.mine}</Link>
+        <button type="button" onClick={() => openCart(true)}><i><BagIcon />{cartCount > 0 && <b key={cartCount}>{cartCount}</b>}</i>{dict.nav.cart}</button>
+      </nav>
 
       <CartDrawer locale={locale} dict={dict} />
     </>

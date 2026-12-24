@@ -1,5 +1,5 @@
 """Usage: make-marks.py src/fonts <folder of original fonts>. Needs fonttools and brotli.
-Build the small lettering fonts and the name marks (src/lib/store/marks.ts).
+Build the small lettering fonts and the name marks (src/lib/store/marks.ts)."""
 import re,json,sys,os
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont as inst
