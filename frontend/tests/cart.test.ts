@@ -1,6 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BUNDLES } from '@/lib/store/bundles';
-import { useCart } from '@/store/cartStore';
+
+// The cart is only kept where there is browser storage, and Node has none.
+vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} });
+const { useCart } = await import('@/store/cartStore');
 
 const merge = (items: unknown) => useCart.persist.getOptions().merge!({ items }, useCart.getState()).items;
 
