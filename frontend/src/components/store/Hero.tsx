@@ -11,13 +11,14 @@ import { Bottle } from './Bottle';
 import { LogoLetters } from './BrandLogo';
 import { BagIcon, PauseIcon, PlayIcon, WhatsAppIcon } from './Icons';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from './OpenBottle';
+import { PutBack } from './PutBack';
 import { SizePicker, shortSize, useSize } from './SizePicker';
 import { useAddToCart } from './useAddToCart';
 import { useBuyNow } from './useBuyNow';
 
 /** Creed opens in the middle, with the next one to its right and the last one, Naxos, to its left. */
 const RING = [
-  'creed-green-irish-tweed', 'goldfield-ingenious-ginger', 'ysl-myslf-le-parfum', 'sospiro-vibrato', 'jpg-le-male-elixir', 'nishane-hacivat',
+  'creed-green-irish-tweed', 'goldfield-ingenious-ginger', 'ysl-myslf-le-parfum', 'sospiro-vibrato', 'jpg-le-male-elixir', 'jpg-le-beau-paradise-garden', 'nishane-hacivat',
   'afnan-turathi-blue', 'xerjoff-erba-pura', 'afnan-supremacy-collectors', 'kosmala-no4-apres-lamour', 'afnan-lynked-freedom', 'xerjoff-naxos',
 ].map((slug) => findItemBySlug(slug)!);
 const N = RING.length;
@@ -107,6 +108,8 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
     if (open) front.current?.spray();
     else { clear(); openAndSpray(0); }
   };
+  /** The cap goes back on and stays on: the show waits until it is started again. */
+  const putBack = () => { play(false); clear(); setOpen(false); };
   const drop = (e: PointerEvent) => {
     if (dragFrom.current === null) return;
     const moved = e.clientX - dragFrom.current;
@@ -151,6 +154,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dict }) {
             </div>
           );
         })}
+        <PutBack slug={product.slug} open={open} onPress={putBack} onFocus={() => play(false)} locale={locale} />
       </div>
 
       <div className="st-hero-buy">

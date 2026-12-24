@@ -14,6 +14,7 @@ import { Gallery } from '@/components/store/Gallery';
 import { BagIcon, HeartIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from '@/components/store/OpenBottle';
 import { Price } from '@/components/store/Price';
+import { PutBack } from '@/components/store/PutBack';
 import { Quantity } from '@/components/store/Quantity';
 import { useAddToCart } from '@/components/store/useAddToCart';
 import { useBuyNow } from '@/components/store/useBuyNow';
@@ -74,6 +75,7 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
       <Gallery slug={product.slug} name={name} c={c} locale={locale}>
         <OpenBottle ref={bottle} slug={product.slug} alt={fullName(product, locale)} sizes="(min-width: 900px) 420px, 60vw" open={open} priority />
         {opening && <button type="button" className="st-stand-press" aria-label={`${c.pressLabel} ${name}`} onClick={press}><span>{c.press}</span></button>}
+        <PutBack slug={product.slug} open={open} onPress={() => setOpen(false)} locale={locale} />
       </Gallery>
 
       <div className="st-buy">
