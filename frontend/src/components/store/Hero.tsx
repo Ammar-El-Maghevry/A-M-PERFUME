@@ -17,7 +17,7 @@ import { useBuyNow } from './useBuyNow';
 
 /** Creed opens in the middle, with the next one to its right and the last one, Naxos, to its left. */
 const RING = [
-  'creed-green-irish-tweed', 'goldfield-ingenious-ginger', 'ysl-myslf-le-parfum', 'sospiro-vibrato', 'jpg-le-male-elixir', 'nishane-hacivat',
+  'creed-green-irish-tweed', 'goldfield-ingenious-ginger', 'ysl-myslf-le-parfum', 'sospiro-vibrato', 'jpg-le-male-elixir', 'jpg-le-beau-paradise-garden', 'nishane-hacivat',
   'afnan-turathi-blue', 'xerjoff-erba-pura', 'afnan-supremacy-collectors', 'kosmala-no4-apres-lamour', 'afnan-lynked-freedom', 'xerjoff-naxos',
 ].map((slug) => findItemBySlug(slug)!);
 const N = RING.length;

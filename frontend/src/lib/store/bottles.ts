@@ -68,7 +68,7 @@ const BOTTLES: Record<string, Row> = {
   'hawas-black': [466, 856, '#b8b2af', 191, 112, 2, 229, 193, 194, 230, 107, 'hawas-chrome'],
   'hawas-chrome': [543, 921, '#cfcecb', 215, 137, 1, 257, 216, 216, 266, 117, 'hawas-chrome'],
   'hawas-elixir': [540, 960, '#d59661', 218, 129, 0, 269, 236, 235, 270, 116, 'hawas-satin'],
-  'hawas-for-him': [496, 945, '#848498', 214, 139, 2, 248, 214, 215, 258, 109, 'hawas-chrome'],
+  'hawas-for-him': [439, 793, '#a8a4c2', 172, 113, 0, 210, 183, 182, 218, 103, 'hawas-chrome'],
   'hawas-ice': [514, 897, '#5078a3', 206, 129, 1, 246, 208, 208, 253, 113, 'hawas-satin'],
   'hawas-kobra': [394, 712, '#373432', 162, 101, 2, 189, 161, 162, 197, 87, 'hawas-chrome'],
   'hawas-malibu': [473, 860, '#5da6b4', 198, 121, 0, 231, 202, 201, 234, 102, 'hawas-satin'],
