@@ -2,14 +2,14 @@ package com.amperfume.api.ratelimit;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 
 import java.net.URI;
 
@@ -108,11 +108,11 @@ class RateLimitWebTest {
         return "{\"email\":\"" + email + "\",\"password\":\"wrong-on-purpose\"}";
     }
 
-    private static MockHttpServletRequestBuilder json(String path, String body) {
+    private static AbstractMockHttpServletRequestBuilder<?> json(String path, String body) {
         return post(path).contentType(MediaType.APPLICATION_JSON).content(body);
     }
 
-    private MockHttpServletResponse send(MockHttpServletRequestBuilder builder, String address) throws Exception {
+    private MockHttpServletResponse send(AbstractMockHttpServletRequestBuilder<?> builder, String address) throws Exception {
         return mvc.perform(builder.with(r -> { r.setRemoteAddr(address); return r; })).andReturn().getResponse();
     }
 }

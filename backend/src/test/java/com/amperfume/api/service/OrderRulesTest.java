@@ -1,5 +1,9 @@
 package com.amperfume.api.service;
 
+import com.amperfume.api.audit.AuditAction;
+import com.amperfume.api.audit.AuditEntry;
+import com.amperfume.api.audit.AuditRepository;
+import com.amperfume.api.audit.AuditService;
 import com.amperfume.api.dto.request.*;
 import com.amperfume.api.dto.response.FileUploadResponse;
 import com.amperfume.api.dto.response.OrderResponse;
@@ -15,10 +19,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.ImportAutoConfiguration;
-import org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
-import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.jackson.autoconfigure.JacksonAutoConfiguration;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.context.annotation.Import;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -47,7 +51,7 @@ import static org.mockito.Mockito.when;
 @DataJpaTest(properties = {"spring.jpa.hibernate.ddl-auto=create-drop", "spring.sql.init.mode=never"})
 @AutoConfigureTestDatabase
 @ImportAutoConfiguration(JacksonAutoConfiguration.class)
-@Import({OrderService.class, CartService.class, ProductService.class})
+@Import({AuditService.class, OrderService.class, CartService.class, ProductService.class})
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class OrderRulesTest {
 
@@ -60,8 +64,9 @@ class OrderRulesTest {
     @Autowired CartItemRepository cartItemRepository;
     @Autowired UserRepository userRepository;
     @Autowired SiteSettingsRepository settings;
-    @MockBean NotificationService notifications;
-    @MockBean FileStorageService files;
+    @Autowired AuditRepository audit;
+    @MockitoBean NotificationService notifications;
+    @MockitoBean FileStorageService files;
 
     Category category;
     Product perfume;
@@ -172,6 +177,22 @@ class OrderRulesTest {
             assertThatThrownBy(() -> move(id, s)).isInstanceOf(BadRequestException.class);
         }
         assertThat(stock(perfume)).isEqualTo(9);
+    }
+
+    @Test
+    void everyAdminDecisionOnAnOrderIsRecordedOnce() {
+        Long id = order(perfume, 1).id();
+        orders.adminConfirm(id);
+        move(id, OrderStatus.CANCELLED);
+        assertThatThrownBy(() -> move(id, OrderStatus.DELIVERED)).isInstanceOf(BadRequestException.class);
+        List<AuditEntry> entries = audit.findAllByOrderByIdDesc(org.springframework.data.domain.Pageable.unpaged()).stream()
+                .filter(e -> e.getAction() == AuditAction.ORDER_STATUS_CHANGED && id.equals(e.getTargetId())).toList();
+        assertThat(entries).extracting(AuditEntry::getOldValue, AuditEntry::getNewValue).containsExactly(
+                org.assertj.core.groups.Tuple.tuple("CONFIRMED", "CANCELLED"),
+                org.assertj.core.groups.Tuple.tuple("PENDING_VERIFICATION", "CONFIRMED"));
+        products.softDelete(perfume.getId());
+        assertThat(audit.findAllByOrderByIdDesc(org.springframework.data.domain.Pageable.unpaged()).getContent().get(0).getAction())
+                .isEqualTo(AuditAction.PRODUCT_VISIBILITY_CHANGED);
     }
 
     @Test

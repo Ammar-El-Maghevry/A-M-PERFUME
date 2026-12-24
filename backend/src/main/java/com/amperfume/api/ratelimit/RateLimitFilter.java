@@ -2,7 +2,7 @@ package com.amperfume.api.ratelimit;
 
 import com.amperfume.api.dto.response.ApiErrorResponse;
 import com.amperfume.api.ratelimit.RateLimitProperties.Rule;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

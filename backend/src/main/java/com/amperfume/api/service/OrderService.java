@@ -14,7 +14,7 @@ import com.amperfume.api.exception.BadRequestException;
 import com.amperfume.api.exception.NotFoundException;
 import com.amperfume.api.repository.*;
 import com.amperfume.api.security.SecurityUtils;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.persistence.EntityManager;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

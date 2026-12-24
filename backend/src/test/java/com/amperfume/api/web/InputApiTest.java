@@ -11,9 +11,9 @@ import io.jsonwebtoken.MalformedJwtException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -47,7 +47,7 @@ class InputApiTest {
     @Autowired MockMvc mvc;
     @Autowired ProductRepository products;
     @Autowired CategoryRepository categories;
-    @MockBean Cloudinary cloudinary;
+    @MockitoBean Cloudinary cloudinary;
 
     private final GlobalExceptionHandler handler = new GlobalExceptionHandler();
 
@@ -94,6 +94,13 @@ class InputApiTest {
     void sortTakesOnlyKnownNamesAndSizeIsCapped() throws Exception {
         mvc.perform(get("/api/products").param("sort", "category.id,desc").param("size", "100000").param("page", "-5"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.size").value(60)).andExpect(jsonPath("$.page").value(0));
+    }
+
+    @Test
+    void largeJsonIsRefusedBeforeItIsRead() throws Exception {
+        String big = "{\"guestName\":\"" + "a".repeat(70_000) + "\"}";
+        mvc.perform(post("/api/orders").contentType(MediaType.APPLICATION_JSON).content(big)).andExpect(status().isContentTooLarge());
+        mvc.perform(post("/api/orders").contentType(MediaType.TEXT_PLAIN).content(big)).andExpect(status().isContentTooLarge());
     }
 
     @Test

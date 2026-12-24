@@ -12,7 +12,6 @@ import com.amperfume.api.service.OrderService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -43,7 +42,7 @@ public class OrderController {
     }
 
     @GetMapping("/my")
-    public PageResponse<CustomerOrderResponse> myOrders(@RequestParam(defaultValue = "0") @Min(0) @Max(1000) int page,
+    public PageResponse<CustomerOrderResponse> myOrders(@RequestParam(defaultValue = "0") @Max(1000) int page,
                                                         @RequestParam(defaultValue = "20") int size) {
         PageResponse<OrderResponse> p = orderService.myOrders(SecurityUtils.currentUserId(), page, size);
         return new PageResponse<>(p.content().stream().map(CustomerOrderResponse::from).toList(),

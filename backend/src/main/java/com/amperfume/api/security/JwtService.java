@@ -99,7 +99,7 @@ public class JwtService {
 
     public Claims parse(String token) {
         try {
-            Claims claims = Jwts.parser().verifyWith(signingKey).requireIssuer(ISSUER).build()
+            Claims claims = Jwts.parser().zip().clear().and().enc().clear().and().verifyWith(signingKey).requireIssuer(ISSUER).build()
                     .parseSignedClaims(token).getPayload();
             if (claims.getExpiration() == null || claims.getId() == null || family(claims) == null) {
                 throw new JwtException("Incomplete token");

@@ -24,36 +24,36 @@ public final class ProductSpecifications {
     }
 
     public static Specification<Product> categorySlug(String slug) {
-        if (slug == null || slug.isBlank() || "all".equalsIgnoreCase(slug)) return null;
+        if (slug == null || slug.isBlank() || "all".equalsIgnoreCase(slug)) return Specification.unrestricted();
         String s = text("category", slug);
         return (root, q, cb) -> cb.equal(cb.lower(root.get("category").get("slug")), s);
     }
 
     public static Specification<Product> family(String family) {
-        if (family == null || family.isBlank()) return null;
+        if (family == null || family.isBlank()) return Specification.unrestricted();
         String f = contains(text("family", family));
         return (root, q, cb) -> cb.like(cb.lower(root.get("family")), f, ESCAPE);
     }
 
     public static Specification<Product> minPrice(BigDecimal min) {
-        if (min == null) return null;
+        if (min == null) return Specification.unrestricted();
         price("minPrice", min);
         return (root, q, cb) -> cb.greaterThanOrEqualTo(root.get("price"), min);
     }
 
     public static Specification<Product> maxPrice(BigDecimal max) {
-        if (max == null) return null;
+        if (max == null) return Specification.unrestricted();
         price("maxPrice", max);
         return (root, q, cb) -> cb.lessThanOrEqualTo(root.get("price"), max);
     }
 
     public static Specification<Product> inStock(Boolean inStock) {
-        if (inStock == null || !inStock) return null;
+        if (inStock == null || !inStock) return Specification.unrestricted();
         return (root, q, cb) -> cb.greaterThan(root.get("stock"), 0);
     }
 
     public static Specification<Product> search(String term) {
-        if (term == null || term.isBlank()) return null;
+        if (term == null || term.isBlank()) return Specification.unrestricted();
         String t = contains(text("search", term));
         return (root, q, cb) -> {
             List<Predicate> ors = new ArrayList<>();

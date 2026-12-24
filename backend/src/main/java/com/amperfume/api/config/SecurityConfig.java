@@ -1,7 +1,7 @@
 package com.amperfume.api.config;
 
 import com.amperfume.api.security.JwtAuthFilter;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,7 +23,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.security.web.header.writers.DelegatingRequestMatcherHeaderWriter;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.security.web.header.writers.StaticHeadersWriter;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 import org.springframework.security.web.util.matcher.NegatedRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -65,7 +65,7 @@ public class SecurityConfig {
             // Every route is listed. A new route is refused until someone decides who may use it.
             .authorizeHttpRequests(auth -> {
                 auth.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll();
-                auth.requestMatchers(AntPathRequestMatcher.antMatcher("/h2-console/**")).denyAll();
+                auth.requestMatchers(PathPatternRequestMatcher.pathPattern("/h2-console/**")).denyAll();
 
                 if (publicApiDocs) auth.requestMatchers(API_DOCS).permitAll();
                 else auth.requestMatchers(API_DOCS).hasRole("ADMIN");
@@ -105,7 +105,7 @@ public class SecurityConfig {
             .addHeaderWriter(new StaticHeadersWriter("Permissions-Policy", "camera=(), microphone=(), geolocation=()"))
             // JSON never needs to load anything; the Swagger page is the only HTML here
             .addHeaderWriter(new DelegatingRequestMatcherHeaderWriter(
-                    new NegatedRequestMatcher(AntPathRequestMatcher.antMatcher("/swagger-ui/**")),
+                    new NegatedRequestMatcher(PathPatternRequestMatcher.pathPattern("/swagger-ui/**")),
                     new StaticHeadersWriter("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")));
     }
 

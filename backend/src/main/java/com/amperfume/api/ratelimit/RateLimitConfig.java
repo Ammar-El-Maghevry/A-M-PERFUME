@@ -1,7 +1,7 @@
 package com.amperfume.api.ratelimit;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.boot.autoconfigure.security.SecurityProperties;
+import tools.jackson.databind.ObjectMapper;
+import org.springframework.boot.security.autoconfigure.web.servlet.SecurityFilterProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -28,7 +28,7 @@ public class RateLimitConfig {
     public FilterRegistrationBean<RateLimitFilter> rateLimitFilter(
             RateLimitProperties props, RateLimitStore store, ClientAddress clientAddress, ObjectMapper objectMapper) {
         var registration = new FilterRegistrationBean<>(new RateLimitFilter(props, store, clientAddress, objectMapper));
-        registration.setOrder(SecurityProperties.DEFAULT_FILTER_ORDER + 1);
+        registration.setOrder(SecurityFilterProperties.DEFAULT_FILTER_ORDER + 1);
         registration.setEnabled(props.enabled());
         return registration;
     }
