@@ -107,8 +107,11 @@ export function newOrderNumber(now = new Date()): string {
 const CODE_LETTERS = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const BULLET = '•';
 
-/** Copying a message can change its spaces and drop invisible marks, so neither counts. */
-const plain = (text: string) => text.replace(/\p{Cf}/gu, '').split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+/**
+ * Copying a message can change its spaces and add or drop invisible marks, so neither counts.
+ * Marks that turn the letters around do count: they could show 2100 as 0012.
+ */
+const plain = (text: string) => text.replace(/[\u200e\u200f\u061c\u2068\u2069\ufeff]/g, '').split(/\r?\n/).map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
 
 /** The code for the order number, lines and total. Null while no usable secret is set: orders work without it. */
 function codeFor(signed: string[]): string | null {
@@ -151,11 +154,13 @@ export function writeOrder(order: Order, number = newOrderNumber()): { number: s
  */
 export function verifyOrderMessage(message: string): 'genuine' | 'edited' | 'no-code' {
   const lines = plain(message);
-  const labels = (['ar', 'fr', 'en'] as const).map((l) => plain(labelled(checkoutCopy(l).msg.code, '0', l))[0].slice(0, -1));
+  const labelsOf = (key: 'code' | 'total') => (['ar', 'fr', 'en'] as const).map((l) => plain(labelled(checkoutCopy(l).msg[key], '0', l))[0].slice(0, -1));
+  const labels = labelsOf('code');
   const at = lines.findIndex((l) => labels.some((label) => l.startsWith(label)));
   if (at < 0) return 'no-code';
   const rest = lines.slice(at + 1);
-  if (rest.some((l) => l.startsWith(BULLET) || labels.some((label) => l.startsWith(label)))) return 'edited';
+  // The code covers only what is above it, so a perfume, total or second code below it was added.
+  if (rest.some((l) => [BULLET, ...labels, ...labelsOf('total')].some((start) => l.startsWith(start)))) return 'edited';
   const given = Buffer.from(lines[at].slice(lines[at].indexOf(': ') + 2));
   const code = codeFor(lines.slice(0, at));
   if (!code) return 'no-code';

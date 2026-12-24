@@ -11,7 +11,11 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.springframework.mock.web.MockMultipartFile;
 
+import javax.imageio.IIOImage;
 import javax.imageio.ImageIO;
+import javax.imageio.ImageWriteParam;
+import javax.imageio.ImageWriter;
+import javax.imageio.stream.MemoryCacheImageOutputStream;
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
@@ -128,6 +132,36 @@ class UploadFileStorageTest {
         header.putInt(29, (int) crc.getValue());
         assertThatThrownBy(() -> send(png, "proofs")).isInstanceOf(BadRequestException.class).hasMessage("The image is too large");
         verifyNoInteractions(uploader);
+    }
+
+    @Test
+    void refusesAJpegDrawnInTooManyPasses() throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        ImageWriter writer = ImageIO.getImageWritersByFormatName("jpeg").next();
+        try (var stream = new MemoryCacheImageOutputStream(out)) {
+            writer.setOutput(stream);
+            ImageWriteParam param = writer.getDefaultWriteParam();
+            param.setProgressiveMode(ImageWriteParam.MODE_DEFAULT);
+            writer.write(null, new IIOImage(ImageIO.read(new ByteArrayInputStream(picture("jpeg"))), null, null), param);
+        } finally {
+            writer.dispose();
+        }
+        byte[] progressive = out.toByteArray();
+        assertThat(ImageCleaner.passes(progressive)).isBetween(2, ImageCleaner.MAX_PASSES);
+        send(progressive, "proofs");
+        verify(uploader).upload(any(), anyMap());
+
+        int end = progressive.length - 2;
+        int last = end - 1;
+        while ((progressive[last] & 0xff) != 0xff || (progressive[last + 1] & 0xff) != 0xda) last--;
+        // A stray byte before each pass: the decoder skips it, so the count must too.
+        ByteBuffer many = ByteBuffer.allocate(progressive.length + 50 * (end - last + 1)).put(progressive, 0, end);
+        for (int n = 0; n < 50; n++) many.put((byte) 1).put(progressive, last, end - last);
+        many.put(progressive, end, 2);
+        assertThat(ImageCleaner.passes(many.array())).isEqualTo(ImageCleaner.passes(progressive) + 50);
+        // Refused by the count, before any pass is decoded.
+        assertThatThrownBy(() -> send(many.array(), "proofs")).isInstanceOf(BadRequestException.class).hasMessage("The image is too complex");
+        verify(uploader).upload(any(), anyMap());
     }
 
     @ParameterizedTest

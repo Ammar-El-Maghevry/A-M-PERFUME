@@ -31,6 +31,8 @@ final class ImageCleaner {
 
     static final int MAX_SIDE = 8000;
     static final long MAX_PIXELS = 16_000_000;
+    /** A JPEG can draw its picture again and again in passes of a few bytes, each costing a full decode. Real ones use about ten. */
+    static final int MAX_PASSES = 32;
 
     /** A decoded picture can take over 100 MB, so only one is held at a time. */
     private static final Semaphore ONE_AT_A_TIME = new Semaphore(1);
@@ -39,6 +41,7 @@ final class ImageCleaner {
 
     static byte[] clean(byte[] data) {
         String format = formatOf(data);
+        if (format.equals("jpeg") && passes(data) > MAX_PASSES) throw new BadRequestException("The image is too complex");
         try {
             if (!ONE_AT_A_TIME.tryAcquire(10, TimeUnit.SECONDS)) {
                 throw new BadRequestException("The server is busy, please try again");
@@ -129,6 +132,27 @@ final class ImageCleaner {
             writer.dispose();
         }
         return bytes.toByteArray();
+    }
+
+    /** How many passes a JPEG holds. Finds the next marker the way the decoder does, past any stray bytes, so both see the same ones. */
+    static int passes(byte[] b) {
+        int count = 0;
+        int at = 2;
+        while (at + 1 < b.length) {
+            int marker = b[at + 1] & 0xff;
+            if ((b[at] & 0xff) != 0xff || marker == 0x00 || marker == 0xff) {
+                at++;
+            } else if (marker == 0xd9) {
+                return count;
+            } else if (marker == 0x01 || (marker >= 0xd0 && marker <= 0xd8)) {
+                at += 2;
+            } else {
+                if (marker == 0xda) count++;
+                if (at + 3 >= b.length) return count;
+                at += 2 + Math.max(((b[at + 2] & 0xff) << 8) | (b[at + 3] & 0xff), 2);
+            }
+        }
+        return count;
     }
 
     /** The turn recorded by the camera (EXIF tag 0x0112), from 1 to 8; 1 when there is none or it is unreadable. */

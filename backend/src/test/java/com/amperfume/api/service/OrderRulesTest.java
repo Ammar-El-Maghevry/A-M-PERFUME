@@ -196,6 +196,23 @@ class OrderRulesTest {
     }
 
     @Test
+    void addingAndEditingAPerfumeIsRecordedWithOldAndNewValues() {
+        Long id = products.create(perfumeRequest("1000", 5, true)).id();
+        products.update(id, perfumeRequest("1200", 3, false));
+        List<AuditEntry> entries = audit.findAllByOrderByIdDesc(org.springframework.data.domain.Pageable.unpaged()).stream()
+                .filter(e -> e.getAction().name().startsWith("PRODUCT_") && id.equals(e.getTargetId())).toList();
+        assertThat(entries).extracting(e -> e.getAction() + " " + e.getOldValue() + " " + e.getNewValue()).containsExactlyInAnyOrder(
+                "PRODUCT_CREATED null null", "PRODUCT_PRICE_CHANGED null 1000", "PRODUCT_STOCK_CHANGED null 5",
+                "PRODUCT_UPDATED null null", "PRODUCT_PRICE_CHANGED 1000.00 1200", "PRODUCT_STOCK_CHANGED 5 3",
+                "PRODUCT_VISIBILITY_CHANGED true false");
+    }
+
+    private ProductRequest perfumeRequest(String price, int stock, boolean active) {
+        return new ProductRequest(null, "AUDIT-1", category.getId(), "A", "A", "A", null, null, null, new BigDecimal(price), stock,
+                null, null, null, null, null, null, null, null, null, null, null, false, active);
+    }
+
+    @Test
     void stockComesBackOnlyOnce() throws Exception {
         Long id = order(perfume, 4).id();
         assertThat(stock(perfume)).isEqualTo(6);

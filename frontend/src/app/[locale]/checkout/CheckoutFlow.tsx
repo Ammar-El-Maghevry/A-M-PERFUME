@@ -70,6 +70,11 @@ async function requestOrder(order: object): Promise<{ number: string; total: num
 const text = (value: unknown, max: number) => (typeof value === 'string' ? value.slice(0, max) : '');
 const matching = (value: unknown, shape: RegExp) => (typeof value === 'string' && shape.test(value) ? value : '');
 
+/** One saved entry, or null when it is missing or damaged, so that one bad entry does not lose the other. */
+function savedEntry(key: string): Record<string, unknown> | null {
+  try { return JSON.parse(localStorage.getItem(key) ?? 'null'); } catch { return null; }
+}
+
 /** Storage can hold an old or altered draft, so each field is checked before it is used. */
 function restored(d: Draft, saved: Record<string, unknown> | null, account: Record<string, unknown> | null): Draft {
   return {
@@ -100,11 +105,8 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
 
   // The phone may drop this page while the customer is in the banking app, so keep what they typed.
   useEffect(() => {
-    try {
-      const account = JSON.parse(localStorage.getItem('amAccount') ?? '{}');
-      const saved = JSON.parse(localStorage.getItem(DRAFT) ?? '{}');
-      setDraft((d) => restored(d, saved, account));
-    } catch { /* storage unavailable */ }
+    const saved = savedEntry(DRAFT), account = savedEntry('amAccount');
+    setDraft((d) => restored(d, saved, account));
     setReady(true);
   }, []);
   useEffect(() => {

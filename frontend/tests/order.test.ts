@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST } from '@/app/api/order/route';
 import { newOrderNumber, readOrder, verifyOrderMessage, writeOrder } from '@/lib/server/order';
 import { BRAND_PERFUMES } from '@/lib/store/brands';
-import { LIMITS } from '@/lib/store/checkout';
+import { checkoutCopy, LIMITS } from '@/lib/store/checkout';
 import { isOnSale } from '@/lib/store/content';
 
 const priced = BRAND_PERFUMES.filter(isOnSale);
@@ -137,6 +137,24 @@ describe('order check code', () => {
     expect(verifyOrderMessage(m.replace(/AM-\d{6}-/, 'AM-200101-'))).toBe('edited');
     expect(verifyOrderMessage(m.replace(/Check code: .*/, 'Check code: 0000-0000'))).toBe('edited');
     expect(verifyOrderMessage(`${m}\n• Another perfume × 1`)).toBe('edited');
+  });
+
+  it('puts the French no-break space before the colon, and only there', () => {
+    expect(written('fr')).toMatch(/\nTotal\u00a0: .*\nCode de contrôle\u00a0: /);
+    expect(written('en')).toMatch(/\nTotal: .*\nCheck code: /);
+    expect(written('ar')).not.toMatch(/\s:/);
+  });
+
+  it('notices a second total, and marks that turn the digits around on screen', () => {
+    for (const l of ['ar', 'fr', 'en'] as const) {
+      const m = written(l);
+      const total = m.split('\n').find((x) => x.startsWith(checkoutCopy(l).msg.total))!;
+      expect(verifyOrderMessage(`${m}\n${total.replace(/\d/g, '1')}`), l).toBe('edited');
+      for (const mark of ['\u202e', '\u202d', '\u202b', '\u2067']) {
+        expect(verifyOrderMessage(m.replace(total, total.replace(/(\d)/, `${mark}$1`))), l).toBe('edited');
+      }
+      expect(verifyOrderMessage(m.replace(total, `\u200f\u2068${total}\u2069`)), l).toBe('genuine');
+    }
   });
 
   it('still takes orders without a secret, only without a code', async () => {
