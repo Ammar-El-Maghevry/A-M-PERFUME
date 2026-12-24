@@ -85,6 +85,39 @@ class AuthSessionTest {
         assertThat(me(second.get("accessToken").asText())).isEqualTo(401);
     }
 
+    /** Each request has its own transaction here, so this reads what was really stored. */
+    @Test
+    void choosingTheDefaultAddressAgainKeepsItInTheDatabase() throws Exception {
+        String signIn = "Bearer " + signIn().get("accessToken").asText();
+        JsonNode created = body(mvc.perform(post("/api/users/me/addresses").header("Authorization", signIn)
+                .contentType(MediaType.APPLICATION_JSON).content("""
+                        {"fullName":"Test","phone":"22000000","city":"Testville","neighborhood":"Q1"}""")).andReturn().getResponse());
+        String url = "/api/users/me/addresses/" + created.get("id").asLong() + "/default";
+        assertThat(mvc.perform(put(url).header("Authorization", signIn)).andReturn().getResponse().getStatus()).isEqualTo(200);
+        JsonNode stored = body(mvc.perform(get("/api/users/me/addresses").header("Authorization", signIn)).andReturn().getResponse());
+        assertThat(stored.get(0).get("isDefault").asBoolean()).isTrue();
+    }
+
+    /** Otherwise the app cannot tell it must refresh, and the order is stored as a guest's. */
+    @Test
+    void anEndedSessionIsToldSoWhenOrderingAndSendingAProof() throws Exception {
+        JsonNode s = signIn();
+        send("/api/auth/logout", Map.of("refreshToken", s.get("refreshToken").asText()));
+        String ended = "Bearer " + s.get("accessToken").asText();
+        String order = """
+                {"paymentMethod":"%s","items":[{"productId":999999999,"quantity":1}],"newAddress":
+                 {"fullName":"Test","phone":"22000000","city":"Testville","neighborhood":"Q1"}}"""
+                .formatted(com.amperfume.api.enums.PaymentMethod.values()[0]);
+        var proof = new org.springframework.mock.web.MockMultipartFile("file", "p.png", "image/png", new byte[]{1});
+
+        assertThat(mvc.perform(post("/api/orders").header("Authorization", ended).contentType(MediaType.APPLICATION_JSON)
+                .content(order)).andReturn().getResponse().getStatus()).isEqualTo(401);
+        assertThat(mvc.perform(post("/api/orders").contentType(MediaType.APPLICATION_JSON)
+                .content(order)).andReturn().getResponse().getStatus()).isEqualTo(404);
+        assertThat(mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart("/api/orders/999999999/proof")
+                .file(proof).header("Authorization", ended)).andReturn().getResponse().getStatus()).isEqualTo(401);
+    }
+
     @Test
     void signingOutEndsThisSessionOnly() throws Exception {
         JsonNode phone = signIn();
