@@ -3,9 +3,9 @@ import type { Dict } from '@/lib/dict';
 import { categoryName, productName, type Locale } from '@/lib/i18n';
 import { Bottle } from '@/components/store/Bottle';
 import { BrandLogo } from '@/components/store/BrandLogo';
-import { WhatsAppIcon } from '@/components/store/Icons';
+import { PinIcon, TikTokIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { getAbout } from '@/lib/store/about';
-import { EVERYTHING, STORE_CATEGORIES, WHATSAPP_CHAT } from '@/lib/store/content';
+import { EVERYTHING, SHOP_MAP, STORE_CATEGORIES, TIKTOK_NAME, TIKTOK_PAGE, WHATSAPP_CHAT } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 
 interface FooterProps {
@@ -30,6 +30,10 @@ export function Footer({ locale, dict }: FooterProps) {
           <div>
             <BrandLogo stacked />
             <a className="st-footer-wa" href={WHATSAPP_CHAT} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 26566269"><WhatsAppIcon /><span dir="ltr">26566269</span></a>
+            <div className="st-footer-find">
+              <a href={TIKTOK_PAGE} target="_blank" rel="noopener noreferrer"><TikTokIcon /><span><small>{c.tiktok}</small> <bdi dir="ltr">{TIKTOK_NAME}</bdi></span></a>
+              <a href={SHOP_MAP} target="_blank" rel="noopener noreferrer"><PinIcon /><span><small>{c.shopAt}</small> <bdi>{c.shopPlace}</bdi></span></a>
+            </div>
           </div>
           <nav aria-label={dict.home.footerShop}>
             <h2>{dict.home.footerShop}</h2>

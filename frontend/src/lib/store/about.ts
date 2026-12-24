@@ -1,6 +1,6 @@
 import type { Locale } from '@/lib/i18n';
 import { BRANDS } from './brands';
-import { STORE_ITEMS } from './content';
+import { SHOP_MAP, STORE_ITEMS } from './content';
 import { perfumeCount } from './copy';
 
 /**
@@ -10,7 +10,7 @@ import { perfumeCount } from './copy';
  * The steps follow the real checkout, so change them together with CheckoutFlow.tsx.
  */
 /** The shop on Google Maps, as its owner sent it. The address in words is in each language below. */
-export const SHOP_PLACE = { map: 'https://maps.app.goo.gl/TXtcaqAjB6jtkD6n9', latitude: 18.1366238, longitude: -15.9392163 };
+export const SHOP_PLACE = { map: SHOP_MAP, latitude: 18.1366238, longitude: -15.9392163 };
 
 const brands = BRANDS.length;
 const count = (locale: Locale) => perfumeCount(STORE_ITEMS.length, locale);

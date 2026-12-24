@@ -787,6 +787,13 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-footer-grid > :first-child { grid-column: 1 / -1; display: grid; justify-items: center; gap: 14px; }
 .st-footer-grid a.st-footer-wa { display: inline-flex; align-items: center; gap: 8px; font-size: 25px; font-weight: 500; direction: ltr; }
 .st-footer-wa svg { width: 32px; height: 32px; }
+.st-footer-find { display: grid; gap: 10px; max-width: 100%; }
+.st-footer-grid .st-footer-find a { display: flex; align-items: center; gap: 12px; width: auto; min-height: 56px; padding: 7px 20px; border: 1px solid var(--rim); border-radius: 28px; color: var(--ink); line-height: 1.4; transition: border-color 200ms; }
+.st-footer-find svg { flex: none; width: 22px; height: 22px; }
+.st-footer-find :is(small, bdi) { display: block; }
+.st-footer-find small { font-size: 14px; color: #5c493e; }
+.st-footer-find bdi { width: fit-content; font-weight: 500; }
+.st-footer .st-footer-find a:hover { text-decoration: none; border-color: var(--ink); }
 .st-footer h2 { font-size: 22px; line-height: 1.5; margin-bottom: 6px; }
 .st-footer-grid a { display: block; padding-block: 6px; width: fit-content; }
 .st-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }

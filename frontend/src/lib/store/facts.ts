@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { SHOP_PLACE, getAbout } from './about';
 import { bottleOf } from './bottles';
 import type { BRANDS, StoreItem } from './brands';
-import { brandOf, fullName, productText, sizeLabel, term } from './content';
+import { TIKTOK_PAGE, brandOf, fullName, productText, sizeLabel, term } from './content';
 import { getCopy } from './copy';
 import { PREVIEWS } from './previews';
 import { NAME_VARIANTS, aboutWords, homeWords, pageUrl } from './search';
@@ -31,6 +31,7 @@ export const storeFacts = (locale: Locale) => ({
       logo: `${SITE_URL}/share/icon-512.png`, image: `${SITE_URL}/share/${PREVIEWS[`shop-${locale}`]}`,
       telephone: `+${WHATSAPP_NUMBER}`,
       geo: { '@type': 'GeoCoordinates', latitude: SHOP_PLACE.latitude, longitude: SHOP_PLACE.longitude }, hasMap: SHOP_PLACE.map,
+      sameAs: [TIKTOK_PAGE],
       areaServed: { '@type': 'City', name: 'Nouakchott' },
     },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_NAME, alternateName: NAME_VARIANTS, url: `${SITE_URL}/`, inLanguage: ['ar', 'fr', 'en'], publisher: { '@id': STORE_ID } },

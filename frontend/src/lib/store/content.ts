@@ -218,4 +218,9 @@ export function relatedProducts(p: StoreItem, all: StoreItem[], n = 4): StoreIte
 }
 
 export const WHATSAPP_CHAT = `https://wa.me/${WHATSAPP_NUMBER}`;
+/** The shop's TikTok page, given by the owner. */
+export const TIKTOK_NAME = '@a_m.perfume';
+export const TIKTOK_PAGE = `https://www.tiktok.com/${TIKTOK_NAME}`;
+/** The shop on Google Maps, given by the owner. */
+export const SHOP_MAP = 'https://maps.app.goo.gl/TXtcaqAjB6jtkD6n9';
 export const whatsappOrder = (message: string) => `${WHATSAPP_CHAT}?text=${encodeURIComponent(message)}`;
