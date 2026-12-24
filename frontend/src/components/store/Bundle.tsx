@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
 import type { Dict } from '@/lib/dict';
 import { labelled, productName, type Locale } from '@/lib/i18n';
 import { bottleOf } from '@/lib/store/bottles';
-import { bundleCopy, contentsOf, findBundle, picturesOf, type Bundle } from '@/lib/store/bundles';
+import { bundleCopy, contentsOf, findBundle, offerPath, picturesOf, type Bundle } from '@/lib/store/bundles';
 import { sizeLabel, type CartLine } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
@@ -34,14 +34,14 @@ export function LineName({ product, size, locale }: Pick<CartLine, 'product' | '
   }
   return (
     <>
-      <b className="st-bundle-line">{productName(bundle, locale)}</b>
+      <Link href={`/${locale}${offerPath(bundle)}`} className="st-bundle-line">{productName(bundle, locale)}</Link>
       <p className="st-kicker">{contentsOf(bundle, locale)}</p>
       <p className="st-kicker">{bundleCopy(locale).each}</p>
     </>
   );
 }
 
-/** An offer in a shelf. It has no page of its own, so its perfumes lead to theirs. */
+/** An offer in a shelf. */
 export function BundleCard({ bundle, locale, dict }: { bundle: Bundle; locale: Locale; dict: Dict }) {
   const c = getCopy(locale);
   const b = bundleCopy(locale);
@@ -54,8 +54,8 @@ export function BundleCard({ bundle, locale, dict }: { bundle: Bundle; locale: L
 
   return (
     <article className="st-card st-bundle" style={{ '--glow': bottleOf(bundle.parts[0].slug).mist } as CSSProperties}>
-      <div className="st-tile"><LineBottles product={bundle} sizes="110px" /></div>
-      <h3 className="st-card-name">{name}</h3>
+      <Link href={`/${locale}${offerPath(bundle)}`} className="st-tile" tabIndex={-1} aria-hidden><LineBottles product={bundle} sizes="110px" /></Link>
+      <h3 className="st-card-name"><Link href={`/${locale}${offerPath(bundle)}`}>{name}</Link></h3>
       <p className="st-card-meta">{b.each}</p>
       <ul aria-label={labelled(b.inside, name, locale)}>
         {bundle.parts.map((p) => <li key={p.id}><Link href={`/${locale}/products/${p.slug}`}>{productName(p, locale)}</Link></li>)}

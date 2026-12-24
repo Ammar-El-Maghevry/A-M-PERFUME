@@ -39,6 +39,7 @@ function load(path) {
 
 const { BRANDS } = load(join(src, 'lib/store/brands'));
 const { STORE_ITEMS, ofBrand } = load(join(src, 'lib/store/content'));
+const { BUNDLES } = load(join(src, 'lib/store/bundles'));
 const { bottleOf } = load(join(src, 'lib/store/bottles'));
 const { shareLine } = load(join(src, 'lib/store/search'));
 const { LogoMark, LogoLetters, BrandLogo } = load(join(src, 'components/store/BrandLogo'));
@@ -129,12 +130,26 @@ function house(brand) {
     .logo{position:absolute;left:48px;top:44px;opacity:.92}.st-logo-mark{height:54px}.st-logo-text{width:80px}`);
 }
 
+/** One offer: its bottles together, and its name in both scripts. */
+function offer(b) {
+  const row = b.parts.map((p, i) => bottle(p.slug, b.parts.length === 3 && i === 1 ? 330 : b.parts.length === 3 ? 262 : 340)).join('');
+  return page(`<div class="logo">${svg(BrandLogo)}</div><h1 dir="rtl">${b.nameAr}</h1><h2>${clean(b.nameEn)}</h2><div class="row">${row}</div>`, `
+    body{${PAPER}}
+    body:after{content:'';position:absolute;inset:auto 0 0;height:74px;background:linear-gradient(#ecd3c3,#f4e0d3);z-index:-1}
+    h1{position:absolute;inset:34px 0 auto;text-align:center;font:400 62px/1.4 Amiri}
+    h2{position:absolute;inset:130px 0 auto;text-align:center;font:400 34px/1.4 Amiri;color:#5c483c}
+    .row{position:absolute;inset:auto 0 36px;display:flex;justify-content:center;align-items:flex-end;gap:18px}
+    .bottle{filter:drop-shadow(0 14px 12px rgb(74 45 28/.3))}
+    .logo{position:absolute;right:52px;bottom:44px}`);
+}
+
 const icon = (size, pad) => `<!doctype html><style>*{margin:0}body{width:${size}px;height:${size}px;display:grid;place-items:center;background:#fef5f0;color:#0c0a09}svg{display:block;height:${size * (1 - 2 * pad)}px;width:auto}</style>${svg(LogoMark)}`;
 
 const only = process.argv.slice(2);
 const jobs = [
   ...['ar', 'fr', 'en'].map((l) => ({ id: `shop-${l}`, html: () => shop(l) })),
   ...STORE_ITEMS.map((p) => ({ id: p.slug, html: () => perfume(p) })),
+  ...BUNDLES.map((b) => ({ id: b.slug, html: () => offer(b) })),
   ...BRANDS.map((b) => ({ id: `brand-${b.slug}`, html: () => house(b) })),
 ].filter((j) => !only.length || only.includes(j.id));
 

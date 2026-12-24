@@ -100,6 +100,20 @@ const join = (items: string[], locale: Locale) => {
 };
 
 /** Brand perfumes are described only by their published notes. */
+/** What each gift box holds, as printed on the box itself. */
+const SET_TEXT: Record<string, Record<Locale, string>> = {
+  'afnan-9-collection': {
+    ar: 'خمس قوارير، كل واحدة 20 مل، في علبة هدية تُفتح من الأمام. فيها \u20669 PM\u2069 و\u20669 PM\u2069 ريبل و\u20669 PM\u2069 نايت آوت و\u20669 PM\u2069 إليكسير و\u20669 AM\u2069 دايف.',
+    fr: 'Cinq flacons de 20\u00a0ml dans un coffret qui s’ouvre par l’avant. On y trouve 9 PM, 9 PM Rebel, 9 PM Night Out, 9 PM Elixir et 9 AM Dive.',
+    en: 'Five 20\u00a0ml bottles in a gift box that opens at the front. Inside are 9 PM, 9 PM Rebel, 9 PM Night Out, 9 PM Elixir and 9 AM Dive.',
+  },
+  'afnan-summer-collection': {
+    ar: 'خمس قوارير، كل واحدة 20 مل، في علبة هدية تُفتح من الأمام. فيها تراثي بلو وتراثي إلكتريك ولينكد فريدم وريير ريف وهيستوريك أولميدا.',
+    fr: 'Cinq flacons de 20\u00a0ml dans un coffret qui s’ouvre par l’avant. On y trouve Turathi Blue, Turathi Electric, Lynked Freedom, Rare Reef et Historic Olmeda.',
+    en: 'Five 20\u00a0ml bottles in a gift box that opens at the front. Inside are Turathi Blue, Turathi Electric, Lynked Freedom, Rare Reef and Historic Olmeda.',
+  },
+};
+
 export function productText(p: StoreItem, locale: Locale): { tagline: string; description: string } {
   const { top, heart, base } = p.notes;
   const lines = {
@@ -107,7 +121,7 @@ export function productText(p: StoreItem, locale: Locale): { tagline: string; de
   }[locale];
   const parts = [top, heart, base].flatMap((n, i) => (n.length ? [`${lines[i]}${locale === 'ar' && i === 0 ? '' : ' '}${join(n, locale)}.`] : []));
   const brand = brandOf(p)!;
-  return { tagline: locale === 'ar' ? brand.ar : brand.name, description: parts.join(' ') };
+  return { tagline: locale === 'ar' ? brand.ar : brand.name, description: SET_TEXT[p.slug]?.[locale] ?? parts.join(' ') };
 }
 
 export const brandOf = (p: StoreItem) => BRANDS.find((b) => b.slug === p.brand);

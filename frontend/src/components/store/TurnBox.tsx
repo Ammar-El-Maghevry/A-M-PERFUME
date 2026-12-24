@@ -11,6 +11,24 @@ interface TurnBoxProps {
   active: boolean;
 }
 
+/** The six sides and the shadow, for an element with the class st-turn-box. */
+export function BoxFaces({ front, side, eager }: { front: string; side: string; eager?: boolean }) {
+  const loading = eager ? 'eager' : 'lazy';
+  return (
+    <>
+      <i data-face="floor" />
+      {/* eslint-disable @next/next/no-img-element -- faces of a CSS box, already the right size */}
+      <img data-face="front" src={front} alt="" loading={loading} draggable={false} />
+      <img data-face="back" src={side} alt="" loading={loading} draggable={false} />
+      <img data-face="left" src={side} alt="" loading={loading} draggable={false} />
+      <img data-face="right" src={side} alt="" loading={loading} draggable={false} />
+      {/* eslint-enable @next/next/no-img-element */}
+      <i data-face="top" />
+      <i data-face="bottom" />
+    </>
+  );
+}
+
 const TILT = 34;
 
 /** A gift box built from its own photographed faces, turned by dragging. Plain CSS, so it costs a phone nothing while it stands still. */
@@ -90,15 +108,7 @@ export function TurnBox({ front, side, lid, label, active }: TurnBoxProps) {
   return (
     <div className="st-turn" style={{ '--lid': lid } as CSSProperties} role="img" aria-label={label} tabIndex={active ? 0 : -1} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key}>
       <div ref={box} className="st-turn-box" style={{ transform: 'rotateX(-14deg) rotateY(32deg)' }}>
-        <i data-face="floor" />
-        {/* eslint-disable @next/next/no-img-element -- faces of a CSS box, already the right size */}
-        <img data-face="front" src={front} alt="" loading="lazy" draggable={false} />
-        <img data-face="back" src={side} alt="" loading="lazy" draggable={false} />
-        <img data-face="left" src={side} alt="" loading="lazy" draggable={false} />
-        <img data-face="right" src={side} alt="" loading="lazy" draggable={false} />
-        {/* eslint-enable @next/next/no-img-element */}
-        <i data-face="top" />
-        <i data-face="bottom" />
+        <BoxFaces front={front} side={side} />
       </div>
     </div>
   );

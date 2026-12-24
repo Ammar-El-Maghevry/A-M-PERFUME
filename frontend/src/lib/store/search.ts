@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import type { CategorySlug } from '@/lib/data';
-import { locales, type Locale } from '@/lib/i18n';
+import { locales, productName, type Locale } from '@/lib/i18n';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { BRANDS, type StoreItem } from './brands';
 import { STORE_ITEMS, brandOf, fullName, lowestPrice, ofBrand, productText, sizeLabel } from './content';
 import { perfumeCount } from './copy';
 import { houseOf } from './houses';
+import type { Bundle } from './bundles';
 import { PREVIEWS } from './previews';
 import { currency, formatPrice } from './price';
 
@@ -131,6 +132,17 @@ export function perfumeWords(p: StoreItem, locale: Locale): PageWords {
     ar: { title: perfumeTitle(isSet ? [named] : [...(prices ? [`سعر عطر ${named}`] : []), `عطر ${named}`, named], 'في نواكشوط', house.name, SHORT[house.slug]), description: fit([`${arabic}${who} في نواكشوط: ${prices || ask}.`, opening, ...pay]) },
     fr: { title: perfumeTitle([...(prices && !isPerfume ? [`${latin}\u00a0: parfum et prix`] : []), `${latin}${isPerfume ? '' : ', parfum'}${who}`, `${latin}${isPerfume ? '' : ', parfum'}`, latin], 'à Nouakchott', house.name, SHORT[house.slug]), description: fit([`${latin}${who} à Nouakchott\u00a0: ${prices || ask}.`, opening, ...pay]) },
     en: { title: perfumeTitle([...(prices && !isPerfume ? [`${latin} perfume price`] : []), `${latin}${isPerfume ? '' : ' perfume'}${who}`, `${latin}${isPerfume ? '' : ' perfume'}`, latin], 'in Nouakchott', house.name, SHORT[house.slug]), description: fit([`${latin}${who} in Nouakchott: ${prices || ask}.`, opening, ...pay]) },
+  }[locale];
+}
+
+export function offerWords(b: Bundle, locale: Locale): PageWords {
+  const name = productName(b, locale);
+  const inside = list(b.parts.map((p) => fullName(p, locale)), locale);
+  const price = `${formatPrice(b.price, locale)} ${currency(locale)}`;
+  return {
+    ar: { title: `عرض ${name} في نواكشوط | ${SITE_NAME}`, description: fit([`قارورة 10 مل من ${inside} بـ${price}.`, 'التوصيل مجاني.', 'الدفع ببنكيلي أو مصرفي أو سداد.']) },
+    fr: { title: `${name}, offre à Nouakchott | ${SITE_NAME}`, description: fit([`10\u00a0ml de ${inside} pour ${price}.`, 'Livraison gratuite.', 'Paiement par Bankily, Masrvi ou Sedad.']) },
+    en: { title: `${name}, offer in Nouakchott | ${SITE_NAME}`, description: fit([`10\u00a0ml each of ${inside} for ${price}.`, 'Free delivery.', 'Pay with Bankily, Masrvi or Sedad.']) },
   }[locale];
 }
 

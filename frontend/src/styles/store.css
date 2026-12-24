@@ -454,7 +454,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 .st-bundle li a { display: block; padding-block: 3px; text-decoration: underline; text-decoration-color: var(--rim); text-underline-offset: 5px; }
 .st-bundle-price { margin-top: auto; padding: 8px 6px; border-radius: 12px; text-align: center; font-size: 14px; line-height: 1.4; background: color-mix(in srgb, var(--rim) 24%, transparent); }
 .st-bundle-price .st-price { padding: 0; }
-.st-bundle-line { font-size: 18px; font-weight: 500; }
+.st-bundle-line { display: block; font-size: 18px; font-weight: 500; }
 .st-drawer-foot .st-drawer-free { font-size: 15px; color: var(--soft); }
 /* On the smallest phones a cart line keeps its "remove" inside the drawer. */
 @media (max-width: 359px) { .st-lines li { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; } .st-lines .st-thumb { width: 64px; padding: 6px 2px; } }
@@ -941,3 +941,55 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   .st-hero-text .st-mark { --mark: 52px; grid-area: 1 / 2; display: grid; align-content: end; min-height: 56px; }
   .st-hero-text:has(.st-mark) .st-hero-notes { grid-area: 3 / 1 / auto / -1; text-align: start; }
 }
+
+/* Short films: an offer's bottles open one by one, a gift box turns and opens */
+.st-film { container-type: size; }
+.st-film > svg { opacity: 0.55; }
+.st-film-wash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--glow) 88%, #fff), color-mix(in srgb, var(--glow) 30%, transparent) 62%, transparent 88%); transition: opacity 900ms ease; }
+.st-film-wash[data-on] { opacity: 1; }
+.st-film-bottle { --solo: min(62cqh, 82cqw / (var(--ratio) * var(--span))); position: absolute; z-index: 2; left: 50%; bottom: 52px; height: var(--solo); translate: -50% 0; transform-origin: 50% 100%; transform: translateX(calc((1 - var(--span)) * 50%)); transition: transform 900ms cubic-bezier(.5,0,.2,1), opacity 420ms; }
+.st-film-bottle::before { content: ''; position: absolute; inset: auto -8% -12px; height: 26px; background: radial-gradient(closest-side, rgb(60 30 12 / 0.36), transparent); }
+.st-film-bottle[data-state='wait'] { opacity: 0; transform: translateX(46cqw) scale(0.86); }
+.st-film-bottle[data-state='rest'] { transform: translateX(calc(var(--place) * var(--gap))) scale(var(--small)); }
+.st-film:not([data-done]) .st-film-bottle[data-state='rest'] { opacity: 0; transition-duration: 700ms, 300ms; }
+.st-film[data-count='2'] { --gap: min(38cqw, 210px); --small: 0.86; }
+.st-film[data-count='3'] { --gap: min(31cqw, 180px); --small: 0.64; }
+.st-film-name { position: absolute; z-index: 3; top: 26px; inset-inline: 26px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font: 400 clamp(22px, 6.4cqw, 34px)/1.35 var(--st-display), serif; opacity: 0; transform: translateY(8px); transition: opacity 300ms, transform 500ms var(--ease); }
+.st-film-name[data-on] { opacity: 1; transform: none; transition-delay: 260ms; }
+.st-film-name .st-mark { --mark: 46px; width: 42%; flex: none; }
+.st-film-end { position: absolute; z-index: 3; top: 20px; inset-inline: 20px; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity 200ms; pointer-events: none; }
+.st-film[data-done] .st-film-end { opacity: 1; transform: none; transition: opacity 600ms 350ms, transform 700ms 350ms var(--ease); }
+.st-film-end b { display: block; font: 400 clamp(24px, 7.2cqw, 40px)/1.4 var(--st-display), serif; }
+.st-film-end span { font-size: 18px; font-weight: 500; }
+.st-film-end small { margin-inline-start: 10px; font-size: 15px; font-weight: 400; }
+.st-film-button { position: absolute; z-index: 5; bottom: 4px; left: 50%; translate: -50% 0; min-height: 40px; padding-inline: 16px; font-size: 14px; color: var(--soft); }
+.st-film-button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 5px; }
+.st-film-set { position: absolute; inset: 0; z-index: 2; background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--lid) 46%, #fff6f0), var(--tile) 78%); overflow: hidden; }
+.st-film-spin { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1300px; transition: opacity 500ms; }
+.st-film-spin .st-turn-box { animation: st-film-spin 2700ms cubic-bezier(.4,.1,.45,1) both; }
+.st-film-pan { position: absolute; inset: 0 auto 0 0; height: 100%; width: auto; max-width: none; aspect-ratio: 1100 / 397; opacity: 0; transform: translateX(-20%); transition: opacity 500ms; }
+[data-scene='1'] > .st-film-pan { opacity: 1; animation: st-film-pan 3900ms cubic-bezier(.35,0,.4,1) both; }
+.st-film-open { position: absolute; inset: 104px 5% 46px; display: grid; place-items: end center; opacity: 0; transform: translateY(24px) scale(1.12); }
+.st-film-open .st-bottle { width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+[data-done] > .st-film-open { opacity: 1; transform: none; transition: opacity 600ms, transform 1100ms var(--ease); }
+[data-done] > :is(.st-film-spin, .st-film-pan), [data-scene='1'] > .st-film-spin { opacity: 0; }
+.st-film:not([data-done]) > .st-film-button { bottom: 8px; min-height: 36px; border-radius: 18px; background: rgb(254 244 238 / 0.86); color: var(--ink); }
+@keyframes st-film-spin { from { transform: translateY(30%) rotateX(-26deg) rotateY(-222deg) scale(0.72); opacity: 0; } 14% { opacity: 1; } 78% { transform: rotateX(-15deg) rotateY(27deg) scale(0.92); } to { transform: rotateX(-10deg) rotateY(14deg) scale(1); } }
+@keyframes st-film-pan { from { transform: translateX(-20%); } to { transform: translateX(calc(-80% + 100cqw)); } }
+@media (prefers-reduced-motion: reduce) { .st-film *, .st-film { transition: none !important; animation: none !important; } }
+
+.st-offer-free { display: inline-block; margin-top: 6px; padding: 4px 14px; border-radius: 16px; background: var(--tile); font-size: 15px; }
+.st-offer-parts { border-block: 1px solid var(--line); }
+.st-offer-parts li + li { border-top: 1px solid var(--line); }
+.st-offer-parts a { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding-block: 14px; }
+.st-offer-parts a:has(.st-mark) { grid-template-columns: 64px minmax(0, 1fr) 96px; }
+.st-offer-parts a > span:first-child { display: grid; place-items: center; height: 84px; border-radius: 32px 32px 10px 10px; background: var(--tile); }
+.st-offer-parts .st-bottle { width: auto; height: 66px; max-width: 54px; object-fit: contain; }
+.st-offer-parts small { font-size: 14px; color: var(--soft); }
+.st-offer-parts b { display: block; font: 400 21px/1.4 var(--st-display), serif; }
+.st-offer-parts p { font-size: 14px; line-height: 1.55; color: var(--soft); }
+.st-offer-parts a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.st-buy > .st-offer-parts { margin-block: 12px 22px; }
+.st-buy > .st-offer-parts ~ .st-buy-more { grid-template-columns: auto minmax(0, 1fr); }
+/* The offer's name covers its whole card, so the perfumes inside stay above it. */
+.st-bundle li a { position: relative; z-index: 1; }

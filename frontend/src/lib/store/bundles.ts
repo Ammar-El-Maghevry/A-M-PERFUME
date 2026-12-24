@@ -24,6 +24,10 @@ export const BUNDLES: Bundle[] = [
   bundle(9002, 'offer-armani-afnan-trio', ['ثلاثي أرماني وأفنان', 'Trio Armani et Afnan', 'Armani and Afnan trio'], 1350, ['armani-stronger-with-you-intensely', 'afnan-lynked-freedom', 'afnan-turathi-blue']),
 ];
 
+/** Every offer's slug starts with this. Its page's address leaves it out. */
+export const OFFER = 'offer-';
+export const offerPath = (b: Bundle) => `/offers/${b.slug.slice(OFFER.length)}`;
+
 export const findBundle = (id: number) => BUNDLES.find((b) => b.id === id);
 export const findBundleBySlug = (slug: string) => BUNDLES.find((b) => b.slug === slug);
 
@@ -37,8 +41,8 @@ export const deliversFree = (lines: { product: StoreItem }[]) => lines.some((l) 
 export const contentsOf = (b: Bundle, locale: Locale) => b.parts.map((p) => productName(p, locale)).join(locale === 'ar' ? '، ' : ', ');
 
 const COPY = {
-  ar: { each: 'قارورة 10 مل من كل عطر', vials: (n: number) => `${n} × 10 مل`, inside: 'العطور في العرض', free: 'مجاني', freeDelivery: 'التوصيل مجاني' },
-  fr: { each: 'Flacons de 10\u00a0ml', vials: (n: number) => `${n} × 10\u00a0ml`, inside: 'Parfums de l’offre', free: 'gratuite', freeDelivery: 'Livraison gratuite' },
-  en: { each: '10\u00a0ml vials', vials: (n: number) => `${n} × 10\u00a0ml`, inside: 'Perfumes in this offer', free: 'free', freeDelivery: 'Free delivery' },
+  ar: { each: 'قارورة 10 مل من كل عطر', vials: (n: number) => `${n} × 10 مل`, inside: 'العطور في العرض', free: 'مجاني', freeDelivery: 'التوصيل مجاني', replay: 'أعد المشهد', skip: 'تخطَّ المشهد', others: 'عروض أخرى', othersLead: 'عروض ومجموعات هدايا من المتجر.' },
+  fr: { each: 'Flacons de 10\u00a0ml', vials: (n: number) => `${n} × 10\u00a0ml`, inside: 'Parfums de l’offre', free: 'gratuite', freeDelivery: 'Livraison gratuite', replay: 'Revoir la scène', skip: 'Passer', others: 'Autres offres', othersLead: 'Offres et coffrets cadeaux de la boutique.' },
+  en: { each: '10\u00a0ml vials', vials: (n: number) => `${n} × 10\u00a0ml`, inside: 'Perfumes in this offer', free: 'free', freeDelivery: 'Free delivery', replay: 'Play again', skip: 'Skip', others: 'Other offers', othersLead: 'Offers and gift sets from the shop.' },
 };
 export const bundleCopy = (locale: Locale) => COPY[locale];

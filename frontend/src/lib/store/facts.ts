@@ -1,14 +1,15 @@
-import { categoryName, type Locale } from '@/lib/i18n';
+import { categoryName, productName, type Locale } from '@/lib/i18n';
 import { CATEGORIES, WHATSAPP_NUMBER } from '@/lib/data';
 import { getDict } from '@/lib/dict';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { SHOP_PLACE, getAbout } from './about';
 import { bottleOf } from './bottles';
 import type { BRANDS, StoreItem } from './brands';
+import { offerPath, type Bundle } from './bundles';
 import { TIKTOK_PAGE, brandOf, fullName, productText, sizeLabel, term } from './content';
 import { getCopy } from './copy';
 import { PREVIEWS } from './previews';
-import { NAME_VARIANTS, aboutWords, homeWords, pageUrl } from './search';
+import { NAME_VARIANTS, aboutWords, homeWords, offerWords, pageUrl } from './search';
 
 /**
  * Structured data (schema.org) for search engines. It only repeats what the pages say: no ratings,
@@ -63,6 +64,22 @@ export const brandFacts = (locale: Locale, brand: (typeof BRANDS)[number]) => ({
   '@context': 'https://schema.org',
   ...trail(locale, [[getCopy(locale).allBrandsPage, '/brands'], [locale === 'ar' ? brand.ar : brand.name, `/brands/${brand.slug}`]]),
 });
+
+export function offerFacts(b: Bundle, locale: Locale) {
+  const url = pageUrl(locale, offerPath(b));
+  const name = plain(productName(b, locale));
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      trail(locale, [[name, offerPath(b)]]),
+      {
+        '@type': 'Product', '@id': `${url}#product`, name, url, sku: b.sku,
+        image: b.parts.map((p) => `${SITE_URL}${bottleOf(p.slug).src}`), description: plain(offerWords(b, locale).description),
+        offers: { '@type': 'Offer', price: b.price, priceCurrency: 'MRU', url, seller: shop(locale) },
+      },
+    ],
+  };
+}
 
 export function perfumeFacts(p: StoreItem, locale: Locale) {
   const path = `/products/${p.slug}`;

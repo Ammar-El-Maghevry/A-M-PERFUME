@@ -118,6 +118,8 @@ export const PREVIEWS: Record<string, string> = {
   'lattafa-yara': 'lattafa-yara.121419.jpg',
   'montblanc-explorer': 'montblanc-explorer.98957c.jpg',
   'nishane-hacivat': 'nishane-hacivat.544505.jpg',
+  'offer-armani-afnan-trio': 'offer-armani-afnan-trio.f36723.jpg',
+  'offer-french-avenue-duo': 'offer-french-avenue-duo.2502dc.jpg',
   'prada-paradoxe': 'prada-paradoxe.cb3cff.jpg',
   'rasasi-daarej': 'rasasi-daarej.5cd20d.jpg',
   'rave-now': 'rave-now.55a6c3.jpg',
