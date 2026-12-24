@@ -2,13 +2,13 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { Dict } from '@/lib/dict';
-import { categoryName, locales, type Locale } from '@/lib/i18n';
+import { categoryName, dir, labelled, locales, type Locale } from '@/lib/i18n';
 import { getCopy } from '@/lib/store/copy';
 import { BrandLogo } from '@/components/store/BrandLogo';
 import { CartDrawer } from '@/components/store/CartDrawer';
-import { BagIcon, CloseIcon, GlobeIcon, HeartIcon, HomeIcon, MenuIcon, PerfumeIcon, SearchIcon } from '@/components/store/Icons';
+import { BagIcon, CheckIcon, ChevronIcon, CloseIcon, GlobeIcon, HeartIcon, HomeIcon, MenuIcon, PerfumeIcon, SearchIcon } from '@/components/store/Icons';
 import { STORE_CATEGORIES, WHATSAPP_CHAT, cartLines } from '@/lib/store/content';
 import { useCart } from '@/store/cartStore';
 import { useCartUi } from '@/store/cartUi';
@@ -21,7 +21,7 @@ interface NavbarProps {
 
 const LANGUAGE: Record<Locale, string> = { ar: 'العربية', fr: 'Français', en: 'English' };
 
-const SHORT: Record<Locale, string> = { ar: 'ع', fr: 'FR', en: 'EN' };
+const SHORT: Record<Locale, string> = { ar: 'ع', fr: 'Fr', en: 'En' };
 
 /** The same page in another language, with its filters and its place on the page. */
 function useSwitch(locale: Locale) {
@@ -31,31 +31,57 @@ function useSwitch(locale: Locale) {
   return { to, go: (l: Locale) => router.push(to(l) + window.location.search + window.location.hash, { scroll: false }) };
 }
 
-/** On a phone the language sits in the header, for visitors who cannot read the menu to find it. */
-function LanguagePick({ locale }: { locale: Locale }) {
-  const { go } = useSwitch(locale);
+function LanguageLink({ to, go, l, locale, children }: ReturnType<typeof useSwitch> & { l: Locale; locale: Locale; children: ReactNode }) {
   return (
-    <label className="st-icon st-lang-pick">
-      <GlobeIcon /><span aria-hidden>{SHORT[locale]}</span>
-      <select aria-label={getCopy(locale).language} value={locale} onChange={(e) => go(e.target.value as Locale)}>
-        {locales.map((l) => <option key={l} value={l} lang={l}>{LANGUAGE[l]}</option>)}
-      </select>
-    </label>
+    <Link
+      href={to(l)} lang={l} dir={dir(l)} aria-current={l === locale ? 'true' : undefined}
+      onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (l !== locale) go(l); }}
+    >
+      {children}
+    </Link>
+  );
+}
+
+/** In the header at every size, so a visitor who cannot read the page finds their language at once. */
+function LanguagePick({ locale }: { locale: Locale }) {
+  const way = useSwitch(locale);
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const escape = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(false); button.current?.focus(); } };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('focusin', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('focusin', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+  return (
+    <div ref={box} className="st-lang">
+      <button ref={button} type="button" className="st-lang-btn" aria-label={labelled(getCopy(locale).language, LANGUAGE[locale], locale)} aria-expanded={open} onClick={() => setOpen(!open)}>
+        <GlobeIcon /><span className="st-lang-short">{SHORT[locale]}</span><span className="st-lang-full">{LANGUAGE[locale]}</span><ChevronIcon />
+      </button>
+      <ul className="st-lang-list" hidden={!open} onClick={() => setOpen(false)}>
+        {locales.map((l) => (
+          <li key={l}>
+            <LanguageLink {...way} l={l} locale={locale}><i aria-hidden>{SHORT[l]}</i><span>{LANGUAGE[l]}</span>{l === locale && <CheckIcon />}</LanguageLink>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
 function Languages({ locale }: { locale: Locale }) {
-  const { to, go } = useSwitch(locale);
+  const way = useSwitch(locale);
   return (
     <div className="st-langs" role="group" aria-label={getCopy(locale).language}>
-      {locales.map((l) => (
-        <Link
-          key={l} href={to(l)} lang={l} aria-current={l === locale ? 'true' : undefined}
-          onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); go(l); }}
-        >
-          {LANGUAGE[l]}
-        </Link>
-      ))}
+      {locales.map((l) => <LanguageLink key={l} {...way} l={l} locale={locale}>{LANGUAGE[l]}</LanguageLink>)}
     </div>
   );
 }
@@ -92,7 +118,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
           </nav>
           <Link href={home} className="st-nav-logo" aria-label="A&M Perfume"><BrandLogo /></Link>
           <div className="st-nav-tools">
-            <div className="st-nav-langs"><Languages locale={locale} /></div>
+            <div className="st-nav-langs"><LanguagePick locale={locale} /></div>
             <Link href={`${home}/catalog?search=1`} className="st-icon" aria-label={c.search}><SearchIcon /></Link>
             <Link href={`${home}/account`} className="st-icon st-wide-only" aria-label={c.mine}>
               <HeartIcon />{wishCount > 0 && <b>{wishCount}</b>}
