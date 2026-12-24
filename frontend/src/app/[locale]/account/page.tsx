@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { isLocale, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
 import { getCopy } from '@/lib/store/copy';
+import { PRIVATE } from '@/lib/store/search';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { AccountView } from './AccountView';
@@ -14,7 +15,7 @@ interface PageProps {
 export async function generateMetadata({ params }: Pick<PageProps, 'params'>): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: `${getCopy(locale).favTitle} | A&M Perfume` };
+  return { ...PRIVATE, title: `${getCopy(locale).favTitle} | A&M Perfume` };
 }
 
 export default async function AccountPage({ params }: PageProps) {
