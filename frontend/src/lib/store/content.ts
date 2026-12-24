@@ -1,6 +1,6 @@
 import { CATEGORIES, WHATSAPP_NUMBER, type Product } from '@/lib/data';
 import { BRANDS, BRAND_PERFUMES, type Size, type StoreItem } from './brands';
-import type { Locale } from '@/lib/i18n';
+import { productName, type Locale } from '@/lib/i18n';
 import { kindOf } from './houses';
 import type { CartItem } from '@/store/cartStore';
 
@@ -110,6 +110,14 @@ export function productText(p: StoreItem, locale: Locale): { tagline: string; de
 }
 
 export const brandOf = (p: StoreItem) => BRANDS.find((b) => b.slug === p.brand);
+
+/** "Rasasi Hawas Ice": the name with its company, unless the name already says it. */
+export function fullName(p: StoreItem, locale: Locale) {
+  const name = productName(p, locale);
+  const { ar, name: latin } = brandOf(p)!;
+  const brand = locale === 'ar' ? ar : latin;
+  return brand.split(' ').some((w) => w.length > 2 && name.includes(w)) ? name : locale === 'ar' ? `${name} من ${brand}` : `${brand} ${name}`;
+}
 
 const pick = (slug: string) => BRAND_PERFUMES.find((p) => p.slug === slug)!;
 

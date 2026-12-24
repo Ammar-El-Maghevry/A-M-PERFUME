@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, productName, type Locale } from '@/lib/i18n';
@@ -6,11 +7,14 @@ import { BRANDS, type StoreItem } from '@/lib/store/brands';
 import { payApps } from '@/lib/store/checkout';
 import { ARAB, BEST, COLLECTION, DESIGNER, LUXURY, NICHE, NINE, OFFERS, PICKS, STORE_ITEMS, WHATSAPP_CHAT, findItemBySlug, lowestPrice } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
+import { storeFacts } from '@/lib/store/facts';
 import { currency, formatPrice } from '@/lib/store/price';
+import { homeWords, pageMeta } from '@/lib/store/search';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Bottle } from '@/components/store/Bottle';
 import { BrandDoors } from '@/components/store/BrandDoors';
+import { Facts } from '@/components/store/Facts';
 import { Hero } from '@/components/store/Hero';
 import { CheckIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { ScentFinder } from '@/components/store/ScentFinder';
@@ -19,6 +23,11 @@ import { StoreCard } from '@/components/store/StoreCard';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { locale } = await params;
+  return isLocale(locale) ? pageMeta(locale, '', homeWords(locale)) : {};
 }
 
 export default async function HomePage({ params }: PageProps) {
@@ -53,6 +62,7 @@ export default async function HomePage({ params }: PageProps) {
 
   return (
     <>
+      <Facts data={storeFacts(locale)} />
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <Hero locale={locale} dict={dict} />

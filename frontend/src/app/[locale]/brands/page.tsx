@@ -3,18 +3,19 @@ import { notFound } from 'next/navigation';
 import { getDict } from '@/lib/dict';
 import { isLocale } from '@/lib/i18n';
 import { getCopy } from '@/lib/store/copy';
+import { listFacts } from '@/lib/store/facts';
 import { KINDS, housesOf } from '@/lib/store/houses';
+import { brandsWords, pageMeta } from '@/lib/store/search';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { BrandDoors } from '@/components/store/BrandDoors';
+import { Facts } from '@/components/store/Facts';
 
 interface PageProps { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  if (!isLocale(locale)) return {};
-  const c = getCopy(locale);
-  return { title: `${c.allBrandsPage} | A&M Perfume`, description: c.brandsLead };
+  return isLocale(locale) ? pageMeta(locale, '/brands', brandsWords(locale)) : {};
 }
 
 /** Every company the shop carries, in three lists. */
@@ -27,6 +28,7 @@ export default async function BrandsPage({ params }: PageProps) {
 
   return (
     <>
+      <Facts data={listFacts(locale, c.allBrandsPage, '/brands')} />
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <header className="st-wrap st-houses-head">

@@ -6,13 +6,16 @@ import { isLocale } from '@/lib/i18n';
 import { BRANDS } from '@/lib/store/brands';
 import { NINE, lowestPrice, ofBrand } from '@/lib/store/content';
 import { getCopy, perfumeCount } from '@/lib/store/copy';
+import { brandFacts } from '@/lib/store/facts';
 import { houseOf, housesOf } from '@/lib/store/houses';
 import { currency, formatPrice } from '@/lib/store/price';
+import { brandKeywords, brandWords, pageMeta } from '@/lib/store/search';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { Bottle } from '@/components/store/Bottle';
 import { BrandDoors } from '@/components/store/BrandDoors';
 import { BrandMark } from '@/components/store/BrandMark';
+import { Facts } from '@/components/store/Facts';
 import { StoreCard } from '@/components/store/StoreCard';
 
 interface PageProps { params: Promise<{ locale: string; slug: string }> }
@@ -27,7 +30,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   const brand = find(slug);
   if (!brand || !isLocale(locale)) return {};
-  return { title: `${getCopy(locale).brandAll(locale === 'ar' ? brand.ar : brand.name)} | A&M Perfume`, description: houseOf(brand.slug, locale).about };
+  return pageMeta(locale, `/brands/${brand.slug}`, brandWords(brand, locale), { preview: `brand-${brand.slug}`, words: brandKeywords(brand) });
 }
 
 /** A company's own page: its logo over its bottles, its story, then everything the shop has from it. */
@@ -51,6 +54,7 @@ export default async function BrandPage({ params }: PageProps) {
 
   return (
     <>
+      <Facts data={brandFacts(locale, brand)} />
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <header className="st-maison">

@@ -7,7 +7,8 @@ import '@/styles/globals.css';
 import '@/styles/store.css';
 import { isLocale, locales, dir, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
-import { getCopy } from '@/lib/store/copy';
+import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { homeWords, shareMeta } from '@/lib/store/search';
 
 const display = Amiri({ subsets: ['arabic', 'latin'], weight: '400', variable: '--st-display', display: 'swap' });
 const body = IBM_Plex_Sans_Arabic({
@@ -22,7 +23,9 @@ interface LocaleLayoutProps {
 export async function generateMetadata({ params }: Pick<LocaleLayoutProps, 'params'>): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
-  return { title: 'A&M Perfume | Nouakchott', description: getCopy(locale).heroSub };
+  const words = homeWords(locale);
+  // Each page adds its own address and languages. Set here, they would be wrong on every other page.
+  return { metadataBase: new URL(SITE_URL), applicationName: SITE_NAME, ...words, ...shareMeta(locale, words) };
 }
 
 export function generateStaticParams() {
