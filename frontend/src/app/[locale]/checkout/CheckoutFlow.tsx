@@ -4,12 +4,16 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
-import { CheckIcon, ChevronIcon, CopyIcon, ImageIcon, PinIcon, WhatsAppIcon } from '@/components/store/Icons';
+import { LineBottles } from '@/components/store/Bundle';
+import { CheckIcon, ChevronIcon, CopyIcon, ImageIcon, PinIcon, TrashIcon, WhatsAppIcon } from '@/components/store/Icons';
+import { Quantity } from '@/components/store/Quantity';
 import type { Dict } from '@/lib/dict';
 import { labelled, productName, type Locale } from '@/lib/i18n';
+import { bundleCopy, deliversFree, findBundle, picturesOf } from '@/lib/store/bundles';
 import { checkoutCopy, LIMITS, payApps, shrink, type AppKey } from '@/lib/store/checkout';
 import { cityOptions, knownCity } from '@/lib/store/cities';
-import { cartLines, sizeLabel } from '@/lib/store/content';
+import { cartLines, lineDetail } from '@/lib/store/content';
+import { getCopy } from '@/lib/store/copy';
 import { rememberOrder } from '@/lib/store/orders';
 import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
@@ -88,9 +92,13 @@ function restored(d: Draft, saved: Record<string, unknown> | null, account: Reco
 
 export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
   const c = checkoutCopy(locale);
+  const shop = getCopy(locale);
   const apps = payApps(locale);
   const items = useCart((s) => s.items);
   const clear = useCart((s) => s.clear);
+  const updateQty = useCart((s) => s.updateQty);
+  const remove = useCart((s) => s.remove);
+  const bar = useRef<HTMLButtonElement>(null);
   const [ready, setReady] = useState(false);
   const [draft, setDraft] = useState<Draft>({ name: '', phone: '', city: knownCity(), area: '', map: '', app: 'BANKILY', way: 'upload', proof: '' });
   const [missing, setMissing] = useState<Missing>({});
@@ -121,6 +129,8 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
 
   const lines = cartLines(items);
   const total = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
+  const offer = bundleCopy(locale);
+  const free = deliversFree(lines);
   const money = (n: number) => `${formatPrice(n, locale)} ${currency(locale)}`;
   const app = apps.find((a) => a.key === draft.app)!;
   const cities = cityOptions(locale);
@@ -236,23 +246,28 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
       <h1>{c.title}</h1>
       <form ref={form} className="st-co-grid" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <section className="st-co-sum" aria-label={c.yours}>
-          <button type="button" className="st-co-bar" aria-expanded={showItems} aria-controls="co-items" onClick={() => setShowItems(!showItems)}>
-            <span className="st-co-minis">{lines.slice(0, 3).map(({ key, product }) => <Bottle key={key} slug={product.slug} sizes="40px" />)}</span>
-            <span><b>{c.yours}</b><small>{c.delivery} {c.later}</small></span>
+          <button ref={bar} type="button" className="st-co-bar" aria-expanded={showItems} aria-controls="co-items" onClick={() => setShowItems(!showItems)}>
+            <span className="st-co-minis">{lines.flatMap((l) => picturesOf(l.product).map((slug) => [l.key, slug])).slice(0, 3).map(([key, slug]) => <Bottle key={key + slug} slug={slug} sizes="40px" />)}</span>
+            <span><b>{c.yours}</b><small>{free ? offer.freeDelivery : `${c.delivery} ${c.later}`}</small></span>
             <strong>{money(total)}</strong>
             <ChevronIcon />
           </button>
           <h2>{c.yours}</h2>
           <div id="co-items" className="st-co-items" data-open={showItems}>
             <ul>
-              {lines.map(({ key, product, size, price, quantity }) => (
-                <li key={key}>
-                  <Bottle slug={product.slug} sizes="50px" />
-                  <span><b>{productName(product, locale)}</b><small>{sizeLabel(size, locale)}, {quantity} × {money(price)}</small></span>
+              {lines.map((l) => (
+                <li key={l.key}>
+                  <LineBottles product={l.product} sizes="50px" />
+                  <span><b>{productName(l.product, locale)}</b><small>{lineDetail(l.product, l.size, locale)}</small></span>
+                  <div className="st-co-edit">
+                    <Quantity value={l.quantity} max={l.product.stock} onChange={(n) => updateQty(l.product.id, l.size, n)} locale={locale} />
+                    <strong>{money(l.price * l.quantity)}</strong>
+                    <button type="button" className="st-co-del" aria-label={labelled(shop.remove, productName(l.product, locale), locale)} onClick={() => { remove(l.product.id, l.size); bar.current?.focus(); }}><TrashIcon /></button>
+                  </div>
                 </li>
               ))}
             </ul>
-            <p><span>{c.delivery}</span><span>{c.later}</span></p>
+            <p><span>{c.delivery}</span><span>{free ? offer.free : c.later}</span></p>
             <p className="st-co-total"><span>{c.total}</span><span>{money(total)}</span></p>
           </div>
         </section>

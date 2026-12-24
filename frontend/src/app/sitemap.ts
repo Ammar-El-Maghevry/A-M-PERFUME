@@ -7,7 +7,7 @@ import { languageUrls, pageUrl } from '@/lib/store/search';
 /** Every page that may appear in search results, in the three languages. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
-    '', '/catalog', ...STORE_CATEGORIES.map((c) => `/catalog?category=${c.slug}`), '/brands',
+    '', '/catalog', ...STORE_CATEGORIES.map((c) => `/catalog?category=${c.slug}`), '/brands', '/about',
     ...BRANDS.map((b) => `/brands/${b.slug}`), ...STORE_ITEMS.map((p) => `/products/${p.slug}`),
   ];
   return paths.flatMap((path) => locales.map((l) => ({ url: pageUrl(l, path), alternates: { languages: languageUrls(path) } })));

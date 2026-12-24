@@ -23,9 +23,9 @@ const HOUSES: Record<BrandSlug, House> = {
     'Tout commence par une boutique du souk de Deira, ouverte par Abdul Razzak Kalsekar puis développée par ses fils. Hawas est aujourd’hui sa ligne la plus connue.',
     'It began as Abdul Razzak Kalsekar’s shop in the Deira souk and grew with his sons. Hawas is its best-known line today.'] },
   lattafa: { kind: 'arab', since: 1980, place: UAE, about: [
-    'أسسها الشيخ شهيد أحمد. من أكثر دور العطور العربية انتشاراً في العالم، وأشهر عطورها خمرة ويارا وأسد.',
-    'Fondée par Sheikh Shahid Ahmad, c’est l’une des maisons arabes les plus vendues dans le monde. Khamrah, Yara et Asad ont fait son succès.',
-    'Founded by Sheikh Shahid Ahmad, it is one of the most widely sold Arabian houses in the world. Khamrah, Yara and Asad made its name.'] },
+    'أسسها الشيخ شهيد أحمد. دار عطور عربية من الإمارات، وأشهر عطورها خمرة ويارا وأسد.',
+    'Fondée par Sheikh Shahid Ahmad, c’est une maison de parfums des Émirats. Khamrah, Yara et Asad ont fait son succès.',
+    'Founded by Sheikh Shahid Ahmad, it is a perfume house from the Emirates. Khamrah, Yara and Asad made its name.'] },
   ysl: { kind: 'designer', since: 1961, place: PARIS, about: [
     'أسسها المصمم إيف سان لوران وبيير بيرجيه. خرج عطرها الأول «واي» عام 1964، وتبعه أوبيوم وليبر وماي سيلف.',
     'Fondée par Yves Saint Laurent et Pierre Bergé. Son premier parfum, Y, date de 1964. Opium, Libre et MYSLF ont suivi.',
@@ -51,7 +51,7 @@ const HOUSES: Record<BrandSlug, House> = {
     'Fondée à Turin par Sergio Momo et Dominique Salvo. Elle est connue pour ses matières précieuses et ses flacons ouvragés. Naxos et Erba Pura sont ses parfums les plus célèbres.',
     'Founded in Turin by Sergio Momo and Dominique Salvo. It is known for precious materials and finely crafted bottles. Naxos and Erba Pura are its best-known scents.'] },
   hersh: { kind: 'arab', place: ['السعودية', 'Arabie saoudite', 'Saudi Arabia'], about: [
-    'دار عطور سعودية تُقدَّم عطورها لدى العز للعود. تعرفها من غطاء القارورة الذي يأخذ شكل التاج.',
+    'دار عطور سعودية تُقدَّم عطورها لدى العز للعود، ويُكتب اسمها أيضاً «هيرش». تعرفها من غطاء القارورة الذي يأخذ شكل التاج.',
     'Maison saoudienne présentée par Al Ezz Oud. On la reconnaît à ses bouchons en forme de couronne.',
     'A Saudi house presented by Al Ezz Oud. You can recognise it by its crown-shaped caps.'] },
   armaf: { kind: 'arab', since: 2010, place: DUBAI, about: [

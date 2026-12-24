@@ -16,7 +16,8 @@ export function middleware(req: NextRequest) {
 
   const url = req.nextUrl.clone();
   url.pathname = `/${defaultLocale}${pathname === '/' ? '' : pathname}`;
-  return NextResponse.redirect(url);
+  // The bare address always means the Arabic home, so that move is permanent. The others may still change.
+  return NextResponse.redirect(url, pathname === '/' ? 308 : 307);
 }
 
 export const config = {

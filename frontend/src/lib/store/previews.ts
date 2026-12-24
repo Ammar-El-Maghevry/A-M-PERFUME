@@ -87,7 +87,7 @@ export const PREVIEWS: Record<string, string> = {
   'hawas-black': 'hawas-black.747849.jpg',
   'hawas-chrome': 'hawas-chrome.f92fcb.jpg',
   'hawas-elixir': 'hawas-elixir.15e17b.jpg',
-  'hawas-for-him': 'hawas-for-him.7da931.jpg',
+  'hawas-for-him': 'hawas-for-him.9b07e8.jpg',
   'hawas-ice': 'hawas-ice.61e23e.jpg',
   'hawas-kobra': 'hawas-kobra.3763e9.jpg',
   'hawas-malibu': 'hawas-malibu.44a1b2.jpg',

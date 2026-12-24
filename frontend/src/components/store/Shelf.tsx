@@ -4,8 +4,10 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { Dict } from '@/lib/dict';
 import { labelled, type Locale } from '@/lib/i18n';
+import { findBundleBySlug } from '@/lib/store/bundles';
 import { findItemBySlug } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
+import { BundleCard } from './Bundle';
 import { ChevronIcon } from './Icons';
 import { StoreCard } from './StoreCard';
 
@@ -72,7 +74,14 @@ export function Shelf({ slugs, locale, dict, title, lead, all }: ShelfProps) {
         </div>
       </div>
       <div ref={rail} className="st-shelf" data-waiting={!near || undefined} onScroll={measure}>
-        {near && <div>{slugs.map((s) => <StoreCard key={s} product={findItemBySlug(s)!} locale={locale} dict={dict} />)}</div>}
+        {near && (
+          <div>
+            {slugs.map((s) => {
+              const bundle = findBundleBySlug(s);
+              return bundle ? <BundleCard key={s} bundle={bundle} locale={locale} dict={dict} /> : <StoreCard key={s} product={findItemBySlug(s)!} locale={locale} dict={dict} />;
+            })}
+          </div>
+        )}
       </div>
     </>
   );

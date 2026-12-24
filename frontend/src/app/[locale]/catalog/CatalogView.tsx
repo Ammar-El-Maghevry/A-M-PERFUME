@@ -15,8 +15,10 @@ import { StoreCard } from '@/components/store/StoreCard';
 
 type Sort = 'newest' | 'price_asc' | 'price_desc';
 
-const MIN_PRICE = 10000;
-const MAX_PRICE = 160000;
+const MIN_PRICE = 1000;
+const MAX_PRICE = 16000;
+/** The "in stock only" choice appears once a perfume really is sold out. */
+const SOLD_OUT = STORE_ITEMS.some((p) => p.stock !== null && p.stock < 1);
 /** Cards drawn at once, to stay light on a phone. */
 const PAGE = 24;
 const USED_FAMILIES = [...FAMILIES, 'Fruité'].filter((f) => STORE_ITEMS.some((p) => p.family.includes(f)));
@@ -24,12 +26,14 @@ const USED_FAMILIES = [...FAMILIES, 'Fruité'].filter((f) => STORE_ITEMS.some((p
 interface CatalogViewProps {
   locale: Locale;
   dict: Dict;
+  /** The page title for each category. */
+  titles: Record<string, string>;
   initialCategory: string;
   initialBrand: string;
   focusSearch: boolean;
 }
 
-export function CatalogView({ locale, dict, initialCategory, initialBrand, focusSearch }: CatalogViewProps) {
+export function CatalogView({ locale, dict, titles, initialCategory, initialBrand, focusSearch }: CatalogViewProps) {
   const c = getCopy(locale);
   const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
@@ -77,7 +81,7 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
     <>
       <section className="st-cat-head">
         <div className="st-wrap">
-          <h1>{dict.catalog.title}</h1>
+          <h1>{titles[category] ?? dict.catalog.title}</h1>
           <p>{c.catalogLead}</p>
           <label className="st-search">
             <SearchIcon />
@@ -130,15 +134,17 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
                 <label className="st-price-filter">
                   <span>{c.upTo} {formatPrice(priceMax, locale)} {currency(locale)}</span>
                   <input
-                    className="st-range" type="range" min={MIN_PRICE} max={MAX_PRICE} step={5000} value={priceMax}
+                    className="st-range" type="range" min={MIN_PRICE} max={MAX_PRICE} step={500} value={priceMax}
                     onChange={(e) => setPriceMax(+e.target.value)}
                     style={{ '--fill': `${((priceMax - MIN_PRICE) / (MAX_PRICE - MIN_PRICE)) * 100}%` } as React.CSSProperties}
                   />
                 </label>
-                <label className="st-check">
-                  <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />
-                  <span>{dict.catalog.inStock}</span>
-                </label>
+                {SOLD_OUT && (
+                  <label className="st-check">
+                    <input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} />
+                    <span>{dict.catalog.inStock}</span>
+                  </label>
+                )}
               </div>
             </div>
           </details>

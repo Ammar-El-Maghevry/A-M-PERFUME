@@ -8,6 +8,7 @@ import { WhatsAppIcon } from '@/components/store/Icons';
 import { StoreCard } from '@/components/store/StoreCard';
 import type { Dict } from '@/lib/dict';
 import type { Locale } from '@/lib/i18n';
+import { findBundle, picturesOf } from '@/lib/store/bundles';
 import { findItem, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { sentOrders, type SentOrder } from '@/lib/store/orders';
@@ -44,7 +45,7 @@ export function AccountView({ locale, dict }: { locale: Locale; dict: Dict }) {
               {orders.map((o) => (
                 <li key={o.number}>
                   <div className="st-orders-bottles">
-                    {o.items.flatMap((i) => findItem(i.id) ?? []).slice(0, 4).map((p) => <Bottle key={p.id} slug={p.slug} sizes="60px" />)}
+                    {o.items.flatMap((i) => findItem(i.id) ?? findBundle(i.id) ?? []).flatMap(picturesOf).slice(0, 4).map((slug, n) => <Bottle key={n} slug={slug} sizes="60px" />)}
                   </div>
                   <div>
                     <strong dir="ltr">{o.number}</strong>

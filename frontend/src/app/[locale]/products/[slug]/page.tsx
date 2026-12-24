@@ -4,17 +4,17 @@ import { notFound } from 'next/navigation';
 import { CATEGORIES } from '@/lib/data';
 import { categoryName, isLocale, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
-import { STORE_ITEMS, allNotes, findItemBySlug, relatedProducts } from '@/lib/store/content';
+import { STORE_ITEMS, allNotes, findItemBySlug } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { perfumeFacts } from '@/lib/store/facts';
-import { pageMeta, perfumeKeywords, perfumeWords } from '@/lib/store/search';
+import { pageMeta, perfumeWords } from '@/lib/store/search';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { BrandBox } from '@/components/store/BrandBox';
 import { Facts } from '@/components/store/Facts';
 import { NotesTimeline } from '@/components/store/NotesTimeline';
 import { RecentlyViewed } from '@/components/store/RecentlyViewed';
-import { StoreCard } from '@/components/store/StoreCard';
+import { RelatedProducts } from '@/components/store/RelatedProducts';
 import { ProductDetail } from './ProductDetail';
 
 interface PageProps {
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   const product = findItemBySlug(slug);
   if (!product || !isLocale(locale)) return {};
-  return pageMeta(locale, `/products/${product.slug}`, perfumeWords(product, locale), { preview: product.slug, words: perfumeKeywords(product) });
+  return pageMeta(locale, `/products/${product.slug}`, perfumeWords(product, locale), { preview: product.slug });
 }
 
 export default async function ProductPage({ params }: PageProps) {
@@ -55,14 +55,7 @@ export default async function ProductPage({ params }: PageProps) {
         <ProductDetail key={product.slug} product={product} locale={locale} dict={dict} />
         {allNotes(product).length > 0 && <NotesTimeline product={product} locale={locale} dict={dict} />}
         <BrandBox product={product} locale={locale} />
-        <section className="st-section">
-          <div className="st-wrap">
-            <h2 className="st-h2">{dict.product.related}</h2>
-            <div className="st-grid st-grid-4">
-              {relatedProducts(product, STORE_ITEMS).map((p) => <StoreCard key={p.id} product={p} locale={locale} dict={dict} />)}
-            </div>
-          </div>
-        </section>
+        <RelatedProducts product={product} locale={locale} dict={dict} />
         <RecentlyViewed current={product.id} locale={locale} dict={dict} />
       </main>
       <Footer locale={locale} dict={dict} />

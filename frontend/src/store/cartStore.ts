@@ -3,6 +3,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { BRAND_PERFUMES, type Size } from '@/lib/store/brands';
+import { findBundle } from '@/lib/store/bundles';
 import { isId, savedList } from './saved';
 
 export interface CartItem {
@@ -23,7 +24,8 @@ interface CartState {
 /** The same limits as an order. Written here so that every page does not load the checkout's texts. */
 export const CART_LIMITS = { lines: 60, quantity: 20 };
 
-const perfume = (id: number) => BRAND_PERFUMES.find((p) => p.id === id);
+/** A perfume, or an offer of several. */
+const perfume = (id: number) => BRAND_PERFUMES.find((p) => p.id === id) ?? findBundle(id);
 const firstSize = (id: number) => perfume(id)?.offers[0]?.[0];
 /** A whole number from 1 to what the shop has. */
 const allowed = (id: number, quantity: number) =>

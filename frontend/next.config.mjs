@@ -54,6 +54,8 @@ const rule = (source, headers) => ({ source, headers: Object.entries(headers).ma
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
+  // The catalogue is built on each visit. Without this, its title and link preview would arrive after the page's head.
+  htmlLimitedBots: /.*/,
   images: {
     // Only the site's own photos are resized, to no more widths and qualities than its layouts use. Every other
     // spelling of an address would be a new paid conversion on Vercel, and past the plan's limit photos stop.

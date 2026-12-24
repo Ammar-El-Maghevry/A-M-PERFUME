@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST } from '@/app/api/order/route';
 import { newOrderNumber, readOrder, verifyOrderMessage, writeOrder } from '@/lib/server/order';
 import { BRAND_PERFUMES } from '@/lib/store/brands';
+import { BUNDLES } from '@/lib/store/bundles';
 import { checkoutCopy, LIMITS } from '@/lib/store/checkout';
 import { isOnSale } from '@/lib/store/content';
 
@@ -54,6 +55,19 @@ describe('order prices', () => {
     for (const p of priced) for (const [s, cost] of p.offers) {
       expect(readOrder(order({ items: [{ id: p.id, size: s, quantity: 3 }] })).total).toBe(cost * 3);
     }
+  });
+
+  it('prices the offers and writes what they hold, with free delivery', async () => {
+    for (const b of BUNDLES) {
+      const res = await send(order({ items: [{ id: b.id, size: '10ml', quantity: 2 }] }));
+      const answer = await res.json();
+      expect(answer.total).toBe(b.price * 2);
+      expect(text(answer.link)).toContain(b.parts[0].nameEn);
+      expect(text(answer.link)).toContain('Delivery: free');
+      expect(verifyOrderMessage(text(answer.link))).toBe('genuine');
+    }
+    expect(await problem(order({ items: [{ id: BUNDLES[0].id, size: '100ml', quantity: 1 }] }))).toEqual([400, 'product']);
+    expect(text((await (await send(order())).json()).link)).not.toContain('Delivery:');
   });
 
   it('refuses a price or total sent by the browser', async () => {

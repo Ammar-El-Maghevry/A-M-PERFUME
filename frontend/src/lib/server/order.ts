@@ -1,8 +1,10 @@
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import { isLocale, labelled, productName, type Locale } from '@/lib/i18n';
+import { bundleCopy, deliversFree, findBundle } from '@/lib/store/bundles';
 import { checkoutCopy, LIMITS, payApps, type AppKey } from '@/lib/store/checkout';
+import type { Size } from '@/lib/store/brands';
 import { cityOptions, OTHER_CITY } from '@/lib/store/cities';
-import { findItem, isOnSale, sizeLabel, whatsappOrder, type SaleItem } from '@/lib/store/content';
+import { findItem, isOnSale, lineDetail, whatsappOrder, type SaleItem } from '@/lib/store/content';
 import { currency, formatPrice } from '@/lib/store/price';
 
 /** Which part of an order was refused. The checkout turns it into a message for the customer. */
@@ -12,7 +14,7 @@ export class OrderError extends Error {
   constructor(readonly problem: OrderProblem) { super(problem); }
 }
 
-interface Line { product: SaleItem; size: string; price: number; quantity: number }
+interface Line { product: SaleItem; size: Size; price: number; quantity: number }
 
 export interface Order {
   locale: Locale;
@@ -49,7 +51,7 @@ function readLines(value: unknown): Line[] {
   const lines = new Map<string, Line>();
   for (const raw of value) {
     const { id, size, quantity } = fields(raw, ['id', 'size', 'quantity']);
-    const product = typeof id === 'number' ? findItem(id) : undefined;
+    const product = typeof id === 'number' ? findItem(id) ?? findBundle(id) : undefined;
     if (!product || !isOnSale(product)) return refuse('product');
     const offer = product.offers.find(([s]) => s === size);
     if (!offer || !Number.isSafeInteger(offer[1]) || offer[1] <= 0) return refuse('product');
@@ -133,7 +135,8 @@ export function writeOrder(order: Order, number = newOrderNumber()): { number: s
 
   const signed = [
     `${m.head} ${number}`, '',
-    ...lines.map((l) => say(`${BULLET} ${productName(l.product, locale)} (${sizeLabel(l.size, locale)}) × ${l.quantity}`, money(l.price * l.quantity))),
+    ...lines.map((l) => say(`${BULLET} ${productName(l.product, locale)} (${lineDetail(l.product, l.size, locale)}) × ${l.quantity}`, money(l.price * l.quantity))),
+    ...(deliversFree(lines) ? [say(checkoutCopy(locale).delivery, bundleCopy(locale).free)] : []),
     say(m.total, money(total)),
   ];
   const code = codeFor(plain(signed.join('\n')));

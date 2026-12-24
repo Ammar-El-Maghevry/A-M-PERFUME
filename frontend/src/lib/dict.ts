@@ -25,7 +25,7 @@ export interface Dict {
     topNotes: string; heartNotes: string; baseNotes: string; pyramid: string; composition: string;
     concentration: string; size: string; longevity: string; sillage: string;
     occasions: string; seasons: string; quantity: string;
-    inStock: string; lowStock: string; outOfStock: string;
+    lowStock: string; outOfStock: string;
     delivery: string; payment: string; related: string; back: string;
   };
   cart: {
@@ -132,7 +132,7 @@ const fr: Dict = {
     footerShop: 'Boutique', footerHelp: 'Aide', footerFollow: 'Suivre',
   },
   catalog: { title: 'Tous les parfums', subtitle: 'Douze fragrances, composées en petites séries.', filters: 'Filtres', sort: 'Trier par', sortNewest: 'Plus récents', sortPriceAsc: 'Prix croissant', sortPriceDesc: 'Prix décroissant', category: 'Catégorie', family: 'Famille olfactive', price: 'Prix', inStock: 'En stock uniquement', clearAll: 'Effacer les filtres', results: 'résultats', noResults: 'Aucun parfum ne correspond.' },
-  product: { addToCart: 'Ajouter au panier', addToWishlist: 'Ajouter aux favoris', addedToCart: 'Ajouté au panier', topNotes: 'Notes de tête', heartNotes: 'Notes de cœur', baseNotes: 'Notes de fond', pyramid: 'Pyramide olfactive', composition: 'Composition', concentration: 'Concentration', size: 'Contenance', longevity: 'Tenue', sillage: 'Sillage', occasions: 'Occasions', seasons: 'Saisons', quantity: 'Quantité', inStock: 'En stock', lowStock: 'Stock limité', outOfStock: 'Épuisé', delivery: 'Livraison à Nouakchott sous 48 h', payment: 'Paiement par Bankily, Masrvi ou Sedad', related: 'Vous aimerez aussi', back: 'Retour à la collection' },
+  product: { addToCart: 'Ajouter au panier', addToWishlist: 'Ajouter aux favoris', addedToCart: 'Ajouté au panier', topNotes: 'Notes de tête', heartNotes: 'Notes de cœur', baseNotes: 'Notes de fond', pyramid: 'Pyramide olfactive', composition: 'Composition', concentration: 'Concentration', size: 'Contenance', longevity: 'Tenue', sillage: 'Sillage', occasions: 'Occasions', seasons: 'Saisons', quantity: 'Quantité', lowStock: 'Stock limité', outOfStock: 'Épuisé', delivery: 'Livraison à Nouakchott sous 48 h', payment: 'Paiement par Bankily, Masrvi ou Sedad', related: 'Vous aimerez aussi', back: 'Retour à la collection' },
   cart: { title: 'Votre panier', empty: 'Votre panier est vide.', emptyCta: 'Découvrir la collection', subtotal: 'Sous‑total', shipping: 'Livraison', toBeConfirmed: 'À confirmer', total: 'Total', checkout: 'Passer la commande', remove: 'Retirer', continueShopping: 'Continuer mes achats', items: 'articles', item: 'article' },
   checkout: {
     title: 'Finaliser la commande',
@@ -238,7 +238,7 @@ const en: Dict = {
     footerShop: 'Shop', footerHelp: 'Help', footerFollow: 'Follow',
   },
   catalog: { title: 'All perfumes', subtitle: 'Twelve fragrances, composed in small batches.', filters: 'Filters', sort: 'Sort by', sortNewest: 'Newest', sortPriceAsc: 'Price, low to high', sortPriceDesc: 'Price, high to low', category: 'Category', family: 'Scent family', price: 'Price', inStock: 'In stock only', clearAll: 'Clear filters', results: 'results', noResults: 'No fragrance matches.' },
-  product: { addToCart: 'Add to cart', addToWishlist: 'Add to favourites', addedToCart: 'Added to cart', topNotes: 'Top notes', heartNotes: 'Heart notes', baseNotes: 'Base notes', pyramid: 'Fragrance pyramid', composition: 'Composition', concentration: 'Concentration', size: 'Size', longevity: 'Longevity', sillage: 'Sillage', occasions: 'Occasions', seasons: 'Seasons', quantity: 'Quantity', inStock: 'In stock', lowStock: 'Low stock', outOfStock: 'Sold out', delivery: 'Delivered in Nouakchott within 48 hours', payment: 'Pay with Bankily, Masrvi or Sedad', related: 'You may also like', back: 'Back to collection' },
+  product: { addToCart: 'Add to cart', addToWishlist: 'Add to favourites', addedToCart: 'Added to cart', topNotes: 'Top notes', heartNotes: 'Heart notes', baseNotes: 'Base notes', pyramid: 'Fragrance pyramid', composition: 'Composition', concentration: 'Concentration', size: 'Size', longevity: 'Longevity', sillage: 'Sillage', occasions: 'Occasions', seasons: 'Seasons', quantity: 'Quantity', lowStock: 'Low stock', outOfStock: 'Sold out', delivery: 'Delivered in Nouakchott within 48 hours', payment: 'Pay with Bankily, Masrvi or Sedad', related: 'You may also like', back: 'Back to collection' },
   cart: { title: 'Your cart', empty: 'Your cart is empty.', emptyCta: 'Discover the collection', subtotal: 'Subtotal', shipping: 'Shipping', toBeConfirmed: 'To be confirmed', total: 'Total', checkout: 'Checkout', remove: 'Remove', continueShopping: 'Continue shopping', items: 'items', item: 'item' },
   checkout: {
     title: 'Checkout',
@@ -344,7 +344,7 @@ const ar: Dict = {
     footerShop: 'المتجر', footerHelp: 'المساعدة', footerFollow: 'تابعنا',
   },
   catalog: { title: 'المتجر', subtitle: 'عطور استثنائية، تُصنع على دفعات محدودة.', filters: 'تصفية', sort: 'ترتيب', sortNewest: 'الأحدث', sortPriceAsc: 'السعر من الأقل', sortPriceDesc: 'السعر من الأعلى', category: 'الفئة', family: 'العائلة العطرية', price: 'السعر', inStock: 'المتوفر فقط', clearAll: 'مسح التصفية', results: 'نتيجة', noResults: 'لا توجد عطور مطابقة.' },
-  product: { addToCart: 'أضف إلى السلة', addToWishlist: 'أضف إلى المفضلة', addedToCart: 'أُضيف إلى السلة', topNotes: 'نوتات القمة', heartNotes: 'نوتات القلب', baseNotes: 'نوتات القاعدة', pyramid: 'الهرم العطري', composition: 'التركيبة', concentration: 'التركيز', size: 'الحجم', longevity: 'مدة الثبات', sillage: 'مدى الانتشار', occasions: 'المناسبات', seasons: 'الفصول', quantity: 'الكمية', inStock: 'متوفر', lowStock: 'كميات محدودة', outOfStock: 'نفد المخزون', delivery: 'توصيل إلى نواكشوط خلال 48 ساعة', payment: 'بنكيلي • سداد • مصرفي', related: 'قد يعجبك أيضاً', back: 'العودة إلى المتجر' },
+  product: { addToCart: 'أضف إلى السلة', addToWishlist: 'أضف إلى المفضلة', addedToCart: 'أُضيف إلى السلة', topNotes: 'نوتات القمة', heartNotes: 'نوتات القلب', baseNotes: 'نوتات القاعدة', pyramid: 'الهرم العطري', composition: 'التركيبة', concentration: 'التركيز', size: 'الحجم', longevity: 'مدة الثبات', sillage: 'مدى الانتشار', occasions: 'المناسبات', seasons: 'الفصول', quantity: 'الكمية', lowStock: 'كميات محدودة', outOfStock: 'نفد المخزون', delivery: 'توصيل إلى نواكشوط خلال 48 ساعة', payment: 'بنكيلي • سداد • مصرفي', related: 'قد يعجبك أيضاً', back: 'العودة إلى المتجر' },
   cart: { title: 'سلّتي', empty: 'سلتك فارغة', emptyCta: 'اكتشف المتجر', subtotal: 'المجموع الجزئي', shipping: 'التوصيل', toBeConfirmed: 'يُحدَّد لاحقاً', total: 'الإجمالي', checkout: 'إتمام الطلب', remove: 'إزالة', continueShopping: 'مواصلة التسوق', items: 'منتجات', item: 'منتج' },
   checkout: {
     title: 'إتمام الطلب',

@@ -1,6 +1,7 @@
 import { CATEGORIES, WHATSAPP_NUMBER, type Product } from '@/lib/data';
-import { BRANDS, BRAND_PERFUMES, type Size, type StoreItem } from './brands';
-import { productName, type Locale } from '@/lib/i18n';
+import { BRANDS, BRAND_PERFUMES, type Offer, type Size, type StoreItem } from './brands';
+import { labelled, productName, type Locale } from '@/lib/i18n';
+import { BUNDLES, bundleCopy, contentsOf, findBundle } from './bundles';
 import { kindOf } from './houses';
 import type { CartItem } from '@/store/cartStore';
 
@@ -102,7 +103,7 @@ const join = (items: string[], locale: Locale) => {
 export function productText(p: StoreItem, locale: Locale): { tagline: string; description: string } {
   const { top, heart, base } = p.notes;
   const lines = {
-    ar: ['يفتتح بـ', 'في القلب', 'وعلى البشرة يبقى'], fr: ['En tête :', 'Au cœur :', 'En fond :'], en: ['It opens with', 'At its heart:', 'It dries down to'],
+    ar: ['يفتتح ب', 'في القلب', 'وعلى البشرة يبقى'], fr: ['En tête :', 'Au cœur :', 'En fond :'], en: ['It opens with', 'At its heart:', 'It dries down to'],
   }[locale];
   const parts = [top, heart, base].flatMap((n, i) => (n.length ? [`${lines[i]}${locale === 'ar' && i === 0 ? '' : ' '}${join(n, locale)}.`] : []));
   const brand = brandOf(p)!;
@@ -139,8 +140,9 @@ export const LUXURY = [
   'armani-stronger-with-you-parfum', 'bleu-de-chanel', 'arabiyat-marwa', 'hersh-55', 'khadlaj-island-dreams', 'rue-broca-hooked-intensely', 'armaf-cdn-intense-man', 'armaf-cdn-urban-elixir',
 ].map(pick);
 
-/** Prices that came down, what the owner put on offer, then the gift boxes. */
-export const OFFERS = [...new Set([
+/** The owner's offers with free delivery, prices that came down, what the owner put on offer, then the gift boxes. */
+export const OFFERS: StoreItem[] = [...new Set([
+  ...BUNDLES,
   ...STORE_ITEMS.filter((p) => p.offers.some(([, , was]) => was)), pick('rayhaan-vantage'), ...STORE_ITEMS.filter((p) => p.offers[0]?.[0] === 'set'),
 ])];
 export const lowestPrice = (items: StoreItem[]) => Math.min(...items.flatMap((p) => p.offers.map(([, price]) => price)));
@@ -163,6 +165,12 @@ export const findItemBySlug = (slug: string) => STORE_ITEMS.find((p) => p.slug =
 export type SaleItem = StoreItem & Product;
 export const isOnSale = (p: StoreItem): p is SaleItem => p.price !== null && p.stock !== null;
 
+/** The sizes to buy outside a perfume's page: the 100 ml (or the only full) bottle first, then 10 ml and 5 ml. */
+export function quickOffers(p: StoreItem): Offer[] {
+  const main = p.offers.find(([s]) => s === '100ml') ?? p.offers[0];
+  return p.offers.length ? [main, ...p.offers.filter((o) => o !== main && (o[0] === '10ml' || o[0] === '5ml'))] : [];
+}
+
 /** "100 ml", or "full bottle" while its volume is not confirmed. */
 export function sizeLabel(size: string, locale: Locale): string {
   if (size === 'full') return { ar: 'القارورة كاملة', fr: 'Flacon entier', en: 'Full bottle' }[locale];
@@ -175,11 +183,17 @@ export interface CartLine { key: string; product: SaleItem; size: Size; price: n
 /** Cart lines for what the shop still sells. A line saved before sizes existed counts as the first size. */
 export const cartLines = (items: CartItem[]): CartLine[] =>
   items.flatMap((i) => {
-    const product = findItem(i.productId);
+    const product = findItem(i.productId) ?? findBundle(i.productId);
     if (!product || !isOnSale(product)) return [];
     const offer = i.size ? product.offers.find(([s]) => s === i.size) : product.offers[0];
     return offer ? [{ key: `${product.id}-${offer[0]}`, product, size: offer[0], price: offer[1], quantity: i.quantity }] : [];
   });
+
+/** "10 ml", or what an offer holds. */
+export function lineDetail(product: StoreItem, size: Size, locale: Locale): string {
+  const bundle = findBundle(product.id);
+  return bundle ? labelled(bundleCopy(locale).each, contentsOf(bundle, locale), locale) : sizeLabel(size, locale);
+}
 
 export function allNotes(p: StoreItem): string[] {
   return [...p.notes.top, ...p.notes.heart, ...p.notes.base];
@@ -210,4 +224,9 @@ export function relatedProducts(p: StoreItem, all: StoreItem[], n = 4): StoreIte
 }
 
 export const WHATSAPP_CHAT = `https://wa.me/${WHATSAPP_NUMBER}`;
+/** The shop's TikTok page, given by the owner. */
+export const TIKTOK_NAME = '@a_m.perfume';
+export const TIKTOK_PAGE = `https://www.tiktok.com/${TIKTOK_NAME}`;
+/** The shop on Google Maps, given by the owner. */
+export const SHOP_MAP = 'https://maps.app.goo.gl/TXtcaqAjB6jtkD6n9';
 export const whatsappOrder = (message: string) => `${WHATSAPP_CHAT}?text=${encodeURIComponent(message)}`;

@@ -1,7 +1,7 @@
 import { fileOf } from './files';
 /**
  * One row per perfume, in pixels of its picture in public/cut. public/open holds the same bottle
- * in two pieces, `-body` and `-cap`, and the sprayer heads found under the caps.
+ * in two pieces, `-body` (`-glass` where the photo was cleaned of its ring or crown foot) and `-cap`, and the sprayer heads found under the caps.
  */
 type Row = readonly [
   width: number, height: number, mist: string, bodyTop: number,
@@ -68,7 +68,7 @@ const BOTTLES: Record<string, Row> = {
   'hawas-black': [466, 856, '#b8b2af', 191, 112, 2, 229, 193, 194, 230, 107, 'hawas-chrome'],
   'hawas-chrome': [543, 921, '#cfcecb', 215, 137, 1, 257, 216, 216, 266, 117, 'hawas-chrome'],
   'hawas-elixir': [540, 960, '#d59661', 218, 129, 0, 269, 236, 235, 270, 116, 'hawas-satin'],
-  'hawas-for-him': [496, 945, '#848498', 214, 139, 2, 248, 214, 215, 258, 109, 'hawas-chrome'],
+  'hawas-for-him': [439, 793, '#a8a4c2', 172, 113, 0, 210, 183, 182, 218, 103, 'hawas-chrome'],
   'hawas-ice': [514, 897, '#5078a3', 206, 129, 1, 246, 208, 208, 253, 113, 'hawas-satin'],
   'hawas-kobra': [394, 712, '#373432', 162, 101, 2, 189, 161, 162, 197, 87, 'hawas-chrome'],
   'hawas-malibu': [473, 860, '#5da6b4', 198, 121, 0, 231, 202, 201, 234, 102, 'hawas-satin'],
@@ -124,6 +124,20 @@ const BARE: Record<string, readonly [number, number, string, number, number, num
   'jpg-le-male-elixir': [373, 860, '#86603e', 51, 144, 0, 85, 69, 186],
 };
 
+/**
+ * Le Male and Le Beau have no cap. A metal pin under the sprayer keeps it from being pressed, and hangs a ring in front:
+ * it has to be pulled out before the first spray. Place of the ring in the picture: left, top, width, height.
+ */
+const PINS: Record<string, readonly [number, number, number, number]> = {
+  'jpg-le-beau-paradise-garden': [161, 70, 72, 77],
+  'jpg-le-male-elixir': [108, 68, 158, 142],
+};
+
+/** What is drawn behind the Jean Paul Gaultier bottles while they are open. */
+const LINES: Record<string, 'stripes' | 'leaves' | 'rays'> = {
+  'jpg-le-male-elixir': 'stripes', 'jpg-le-beau-paradise-garden': 'leaves', 'jpg-scandal-pour-homme': 'rays',
+};
+
 /** Gift boxes only stand there. */
 const SETS: Record<string, readonly [number, number, string]> = {
   'afnan-9-collection': [760, 541, '#625c70'],
@@ -168,6 +182,8 @@ export function bottleOf(slug: string) {
   return { src: `/cut/${fileOf(slug)}.webp`, width, height, mist };
 }
 
+/** How much of a ring's height is seen when it lies on the floor. */
+export const PIN_FLAT = 0.3;
 const pct = (n: number, of: number) => `${((n / of) * 100).toFixed(2)}%`;
 
 /** Where the pieces of an opened bottle go, as shares of the bottle's own box. Null for a gift box. */
@@ -175,12 +191,33 @@ export function openingOf(slug: string) {
   if (slug in SETS) return null;
   const bare = slug in BARE;
   const [w, h, , bodyTop, capX, capY, capW, capH] = bare ? BARE[slug] : BOTTLES[slug];
+  const lines = LINES[slug];
   const pieces = {
+    lines,
     juice: JUICE[slug] ?? CLEAR,
-    body: { src: `/open/${fileOf(slug)}-body.webp`, width: w, height: h - bodyTop, top: pct(bodyTop, h) },
+    body: { src: `/open/${fileOf(slug)}-${lines ? 'glass' : 'body'}.webp`, width: w, height: h - bodyTop, top: pct(bodyTop, h) },
     cap: { src: `/open/${fileOf(slug)}-cap.webp`, width: capW, height: capH, box: { left: pct(capX, w), top: pct(capY, h), width: pct(capW, w) } },
   };
-  if (bare) return { ...pieces, nozzle: { x: BARE[slug][8] / w, y: (capY + capH * 0.32) / h }, span: 1, cover: null };
+  if (bare) {
+    const nozzle = { x: BARE[slug][8] / w, y: (capY + capH * 0.32) / h };
+    if (!(slug in PINS)) return { ...pieces, nozzle, span: 1, cover: null, pin: null };
+    const [x, y, pw, ph] = PINS[slug];
+    const lands = w * 0.95;
+    return {
+      ...pieces,
+      nozzle,
+      span: (lands + pw) / w,
+      cover: null,
+      pin: {
+        src: `/open/${fileOf(slug)}-ring.webp`, width: pw, height: ph,
+        box: { left: pct(x, w), top: pct(y, h), width: pct(pw, w) },
+        across: ((lands - x) * 100) / pw,
+        // It ends up lying on the floor, seen almost from the side.
+        down: ((h * 0.995 - y) * 100) / ph - PIN_FLAT * 100,
+        shade: { left: pct(lands - pw * 0.04, w), width: pct(pw * 1.08, w) },
+      },
+    };
+  }
 
   const [, , , , , , , , seam, centre, collar, head] = BOTTLES[slug];
   const [buttonTop, buttonRadius] = HEADS[head];
@@ -193,6 +230,7 @@ export function openingOf(slug: string) {
     nozzle: { x: (centre - 0.79 * buttonRadius * unit) / w, y: (seam - (buttonTop - 0.36) * unit) / h },
     /** Width of the bottle and its cap together, in bottle widths. */
     span: (landing + capW) / w,
+    pin: null,
     cover: {
       head,
       headBox: { left: pct(centre - 2 * unit, w), top: pct(seam - 3.25 * unit, h), width: pct(4 * unit, w) },

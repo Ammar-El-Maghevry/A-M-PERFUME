@@ -9,7 +9,7 @@ import { getCopy, perfumeCount } from '@/lib/store/copy';
 import { brandFacts } from '@/lib/store/facts';
 import { houseOf, housesOf } from '@/lib/store/houses';
 import { currency, formatPrice } from '@/lib/store/price';
-import { brandKeywords, brandWords, pageMeta } from '@/lib/store/search';
+import { brandWords, pageMeta } from '@/lib/store/search';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { Bottle } from '@/components/store/Bottle';
@@ -17,6 +17,7 @@ import { BrandDoors } from '@/components/store/BrandDoors';
 import { BrandMark } from '@/components/store/BrandMark';
 import { Facts } from '@/components/store/Facts';
 import { StoreCard } from '@/components/store/StoreCard';
+import { WhichOne } from '@/components/store/WhichOne';
 
 interface PageProps { params: Promise<{ locale: string; slug: string }> }
 
@@ -30,7 +31,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   const brand = find(slug);
   if (!brand || !isLocale(locale)) return {};
-  return pageMeta(locale, `/brands/${brand.slug}`, brandWords(brand, locale), { preview: `brand-${brand.slug}`, words: brandKeywords(brand) });
+  return pageMeta(locale, `/brands/${brand.slug}`, brandWords(brand, locale), { preview: `brand-${brand.slug}` });
 }
 
 /** A company's own page: its logo over its bottles, its story, then everything the shop has from it. */
@@ -73,6 +74,7 @@ export default async function BrandPage({ params }: PageProps) {
             {front.map((s) => <span key={s} data-cover={s === brand.cover || undefined}><Bottle slug={s} sizes="(min-width: 900px) 200px, 30vw" priority={s === brand.cover} /></span>)}
           </div>
         </header>
+        <WhichOne brand={brand.slug} locale={locale} />
         {groups.map((g) => (
           <section key={g.title} className="st-section st-maison-list">
             <div className="st-wrap">

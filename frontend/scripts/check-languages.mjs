@@ -70,14 +70,16 @@ function typography(where, lang, text) {
 const { getDict } = load(join(src, 'lib/dict'));
 const { getCopy } = load(join(src, 'lib/store/copy'));
 const { checkoutCopy, payApps } = load(join(src, 'lib/store/checkout'));
+const { getAbout } = load(join(src, 'lib/store/about'));
 const { CATEGORIES } = load(join(src, 'lib/data'));
 const { BRANDS } = load(join(src, 'lib/store/brands'));
 const { houseOf } = load(join(src, 'lib/store/houses'));
+const { BUNDLES, bundleCopy } = load(join(src, 'lib/store/bundles'));
 const { cityOptions } = load(join(src, 'lib/store/cities'));
 const { STORE_ITEMS, allNotes, productText, sizeLabel, term } = load(join(src, 'lib/store/content'));
 
 const { ERROR_COPY } = load(join(src, 'lib/store/errors'));
-const { brandWords, brandsWords, catalogueWords, homeWords, perfumeWords, shareLine } = load(join(src, 'lib/store/search'));
+const { aboutWords, brandWords, brandsWords, catalogueWords, homeWords, perfumeWords, shareLine } = load(join(src, 'lib/store/search'));
 
 const each = (make) => Object.fromEntries(LANGS.map((l) => [l, make(l)]));
 const from = (list) => Object.fromEntries(list);
@@ -86,6 +88,8 @@ check('errors', ERROR_COPY);
 check('dict', each(getDict), (key) => /^(nav|catalog|product)\./.test(key));
 check('copy', each(getCopy));
 check('checkout', each(checkoutCopy));
+check('about', each(getAbout));
+check('offers', each((l) => ({ ...bundleCopy(l), names: from(BUNDLES.map((b) => [b.slug, { ar: b.nameAr, fr: b.nameFr, en: b.nameEn }[l]])) })));
 check('payment apps', each((l) => from(payApps(l).map((a) => [a.key, a.name]))));
 check('cities', each((l) => from(cityOptions(l).map((c) => [c.value, c.label]))));
 check('categories', each((l) => from(CATEGORIES.map((c) => [c.slug, c[l]]))));
@@ -100,7 +104,7 @@ check('perfumes', each((l) => from(STORE_ITEMS.map((p) => [p.slug, {
 // Titles and descriptions for search results and link previews.
 const latinOnly = ({ title, description }) => ({ title: title.replace(/ \| /g, ', '), description });
 check('search', each((l) => ({
-  home: latinOnly(homeWords(l)), brands: latinOnly(brandsWords(l)), line: shareLine(l),
+  home: latinOnly(homeWords(l)), brands: latinOnly(brandsWords(l)), about: latinOnly(aboutWords(l)), line: shareLine(l),
   catalogue: from(['all', ...CATEGORIES.map((c) => c.slug)].filter((c) => c === 'all' || STORE_ITEMS.some((p) => p.categorySlug === c)).map((c) => [c, latinOnly(catalogueWords(l, c))])),
   brand: from(BRANDS.map((b) => [b.slug, latinOnly(brandWords(b, l))])),
   perfume: from(STORE_ITEMS.map((p) => [p.slug, latinOnly(perfumeWords(p, l))])),

@@ -9,11 +9,13 @@ import type { StoreItem } from '@/lib/store/brands';
 import { brandOf, fullName, isOnSale, productText, sizeLabel, term, whatsappOrder } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
+import { NameMark } from '@/components/store/NameMark';
 import { BrandMark } from '@/components/store/BrandMark';
 import { Gallery } from '@/components/store/Gallery';
 import { BagIcon, HeartIcon, WhatsAppIcon } from '@/components/store/Icons';
 import { CAP_OFF, OpenBottle, type OpenBottleHandle } from '@/components/store/OpenBottle';
 import { Price } from '@/components/store/Price';
+import { PutBack } from '@/components/store/PutBack';
 import { Quantity } from '@/components/store/Quantity';
 import { useAddToCart } from '@/components/store/useAddToCart';
 import { useBuyNow } from '@/components/store/useBuyNow';
@@ -40,11 +42,12 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
   const wished = mounted && inWishlist;
   const name = productName(product, locale);
   const text = productText(product, locale);
+  const brand = brandOf(product)!;
+  const maker = locale === 'ar' ? brand.ar : brand.name;
   const sale = isOnSale(product) ? product : null;
   const soldOut = sale !== null && sale.stock < 1;
   const [size, price] = product.offers[pick] ?? ['full', 0];
   const opening = openingOf(product.slug);
-  const brand = brandOf(product)!;
   const list = (items: string[]) => items.map((i) => term(i, locale)).join(locale === 'ar' ? '، ' : ', ');
 
   useEffect(() => {
@@ -60,7 +63,7 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
   };
 
   const facts = [
-    [c.brand, locale === 'ar' ? brand.ar : brand.name],
+    [c.brand, maker],
     [dict.product.concentration, term(product.concentration, locale)],
     [dict.product.size, product.offers.map(([s]) => sizeLabel(s, locale)).join(locale === 'ar' ? '، ' : ', ')],
     [dict.product.longevity, term(product.longevity, locale)],
@@ -74,17 +77,20 @@ export function ProductDetail({ product, locale, dict }: ProductDetailProps) {
       <Gallery slug={product.slug} name={name} c={c} locale={locale}>
         <OpenBottle ref={bottle} slug={product.slug} alt={fullName(product, locale)} sizes="(min-width: 900px) 420px, 60vw" open={open} priority />
         {opening && <button type="button" className="st-stand-press" aria-label={`${c.pressLabel} ${name}`} onClick={press}><span>{c.press}</span></button>}
+        <PutBack slug={product.slug} open={open} onPress={() => setOpen(false)} locale={locale} />
       </Gallery>
 
       <div className="st-buy">
-        <Link href={`/${locale}/brands/${brand.slug}`} className="st-buy-brand" aria-label={c.brandAll(locale === 'ar' ? brand.ar : brand.name)}><BrandMark slug={brand.slug} eager /></Link>
-        <h1>{name}</h1>
+        <Link href={`/${locale}/brands/${brand.slug}`} className="st-buy-brand" aria-label={c.brandAll(maker)}><BrandMark slug={brand.slug} eager /></Link>
+        <div className="st-buy-title">
+          <h1>{name}{fullName(product, locale) !== name && <small> {c.by(maker)}</small>}</h1>
+          <NameMark slug={product.slug} locale={locale} />
+        </div>
         {sale ? (
           <>
             <p className="st-buy-price"><Price offer={product.offers[pick]} locale={locale} /></p>
-            <p className="st-buy-stock" data-low={sale.stock <= 5}>
-              {soldOut ? dict.product.outOfStock : sale.stock <= 5 ? c.left(sale.stock) : dict.product.inStock}
-            </p>
+            {/* Speaks only when a perfume runs low or out: the shop's stock is still a trial value. */}
+            {sale.stock <= 5 && <p className="st-buy-stock" data-low>{soldOut ? dict.product.outOfStock : c.left(sale.stock)}</p>}
           </>
         ) : (
           <p className="st-buy-price">{c.askPrice}</p>
