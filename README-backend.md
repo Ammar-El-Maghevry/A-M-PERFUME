@@ -1,6 +1,6 @@
 # A&M Perfume — Backend
 
-Spring Boot 3.2 · Java 17 · PostgreSQL · JWT · Cloudinary · Docker.
+Spring Boot 4.1 · Java 17 · PostgreSQL · JWT · Cloudinary · Docker.
 
 The backend lives under [`backend/`](./backend) and exposes a REST API at `/api/*`.
 The Next.js frontend lives under [`frontend/`](./frontend); the two are deployed
@@ -61,14 +61,15 @@ curl -s 'http://localhost:8080/api/products?size=4' | jq
 
 ### 4. Running the backend without Docker
 
-You need Java 17/21, Maven (or use `./mvnw`), and a local Postgres.
+You need Java 17/21, Maven (or use `./mvnw`), and nothing else: without `DATABASE_URL`
+the `dev` profile uses an in-memory database.
 
 ```bash
 cd backend
-./mvnw spring-boot:run
+SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
 ```
 
-The default profile is `dev`. Override anything via env vars listed below.
+There is no default profile: without `dev` the app expects production settings and refuses to start. Override anything via env vars listed below.
 
 > **Note on JDK versions.** Lombok 1.18.38 (the version we ship) supports
 > Java 17–24 cleanly and Java 25 with a harmless `sun.misc.Unsafe`
@@ -120,7 +121,7 @@ Access tokens are valid 15 minutes, refresh tokens 7 days
 | Wishlist     | `GET/POST/DELETE /api/wishlist/**`          | USER     |
 | Users        | `GET/PUT /api/users/me/**`                  | USER     |
 | Orders       | `POST /api/orders`                          | **Public** (guest+user) |
-| Orders       | `POST /api/orders/{id}/proof` (multipart)   | **Public** |
+| Orders       | `POST /api/orders/{id}/proof` (multipart)   | Owner, or `X-Order-Token` from the guest order |
 | Orders       | `GET/PUT /api/orders/my/**`                 | USER     |
 | Admin Orders | `GET/PUT /api/admin/orders/**`              | ADMIN    |
 | Dashboard    | `GET /api/admin/dashboard`                  | ADMIN    |
@@ -145,10 +146,12 @@ Errors are normalised to:
 ## RENDER DEPLOY
 
 1. **Push to GitHub** (already done).
-2. **New PostgreSQL** in Render → copy the **Internal Database URL**.
-   Render gives you `postgres://user:pass@host/db` — convert to
-   `jdbc:postgresql://host/db?sslmode=verify-full` and split out `DB_USERNAME` /
-   `DB_PASSWORD`.
+2. **PostgreSQL**: choose a provider whose certificate can be checked. The API accepts only
+   `sslmode=verify-full`, and Render's internal database address does not support it (self-signed
+   certificate), so the API refuses to start or to connect there. Prepare the empty database with
+   the three files in [backend/db/README.md](./backend/db/README.md), then set `DATABASE_URL` as in
+   `backend/db/production.env.example`, `DB_USERNAME=amperfume_app` and that role's password.
+   Never use the provider's own account for the API.
 3. **New → Web Service** in Render → connect this repo.
    - **Root directory:** `backend`
    - **Build command:** `./mvnw package -DskipTests`
@@ -197,7 +200,7 @@ Sign up at <https://cron-job.org>, paste the URL above, save. Done.
 ```
 backend/
 ├── Dockerfile                 # multi-stage build (Maven → JRE)
-├── pom.xml                    # Spring Boot 3.2 + Lombok + JJWT + Cloudinary
+├── pom.xml                    # Spring Boot 4.1 + Lombok + JJWT + Cloudinary
 ├── mvnw, mvnw.cmd, .mvn/      # Maven wrapper
 └── src/main/
     ├── java/com/amperfume/api/
@@ -213,8 +216,7 @@ backend/
     │   └── controller/        # REST controllers
     └── resources/
         ├── application.yml
-        ├── application-dev.yml
-        ├── application-prod.yml
+        └── application-dev.yml
 docker-compose.yml             # postgres + backend + named volume
 ```
 
@@ -225,8 +227,7 @@ docker-compose.yml             # postgres + backend + named volume
 - Prices are stored as `DECIMAL(10,2)` in MRU.
 - Soft-delete only — `active=false` instead of physically removing products /
   categories / users. Order items keep a **snapshot** of name + SKU + price.
-- Order numbers follow `AM-YYYY-NNNN`, where `NNNN` is the count of orders for
-  the current year + 1.
+- Order numbers follow `AM-YYMMDD-XXXXXX` with a random ending, so they reveal nothing about other orders.
 - Guest orders work end-to-end: `POST /api/orders` is publicly accessible and
   accepts `guestName`, `guestPhone`, `guestEmail`, plus either `addressId`
   (for logged-in users) or a `newAddress` block.
@@ -244,6 +245,6 @@ docker-compose.yml             # postgres + backend + named volume
 | Symptom | Fix |
 |---------|-----|
 | `JWT secret must be at least 32 characters` on startup | Set `JWT_SECRET` to ≥ 32 random chars. |
-| `relation "users" does not exist` | First-run only. Hibernate creates schemas via `ddl-auto=update`; restart once. |
+| `relation "users" does not exist` | The tables come from `backend/db/*.sql`. See [backend/db/README.md](./backend/db/README.md). |
 | Cloudinary uploads return 400 | Confirm `CLOUDINARY_*` env vars are set; the SDK is happy with empty strings locally but won't actually upload. |
-| CORS error from the SPA | Add the origin to `CORS_ALLOWED_ORIGINS` or `CORS_ALLOWED_ORIGIN_PATTERNS`. |
+| CORS error from the SPA | Add the origin in full to `CORS_ALLOWED_ORIGINS`. Patterns are ignored. |

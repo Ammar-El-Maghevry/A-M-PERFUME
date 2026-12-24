@@ -12,7 +12,7 @@
 | الطلبات | محادثات واتساب | من إعدادات واتساب: Chats ← Chat backup، وفعّل التشفير End-to-end encrypted backup | كل يوم تلقائيًا |
 | سجلات الدومين | Cloudflare ← am-perfume.store ← DNS ← Records | زر Export في صفحة السجلات | عند كل تغيير |
 
-الأسماء المستعملة في الكود الآن: `BLOB_READ_WRITE_TOKEN` و`ADMIN_EMAIL` و`ADMIN_PASSWORD_HASH` و`ADMIN_SESSION_SECRET`، والأسماء التي تبدأ بـ `NEXT_PUBLIC_` في `frontend/.env.example`. تأكد من القائمة في Vercel، فقد يكون فيها غيرها.
+الأسماء المستعملة في الكود الآن: `BLOB_READ_WRITE_TOKEN` و`ADMIN_EMAIL` و`ADMIN_PASSWORD_HASH` و`ADMIN_SESSION_SECRET` و`ORDER_SIGNING_SECRET` و`KV_REST_API_URL` و`KV_REST_API_TOKEN` (الثلاثة الأخيرة اختيارية)، والأسماء التي تبدأ بـ `NEXT_PUBLIC_` في `frontend/.env.example`. تأكد من القائمة في Vercel، فقد يكون فيها غيرها.
 
 لا تحتفظ بصور التحويل أكثر مما تحتاج: كل صورة محفوظة قد تتسرب.
 
@@ -25,16 +25,26 @@
 
 كلمة سر القاعدة توضع في ملف `~/.pgpass`، وعبارة التشفير في ملف خاص بك وحدك (`chmod 600`):
 
+استعمل الحساب `amperfume_owner`. حساب الخادم `amperfume_app` لا يستطيع أخذ نسخة. وأمر `createdb` وحده يحتاج حساب مدير القاعدة (`ADMINISTRATOR`).
+
 ```bash
-export PGHOST=... PGPORT=5432 PGUSER=... BACKUP_PASSPHRASE_FILE=~/.amperfume-backup-pass
+export PGHOST=... PGPORT=5432 PGUSER=amperfume_owner BACKUP_PASSPHRASE_FILE=~/.amperfume-backup-pass
 
 # نسخة جديدة
 PGDATABASE=amperfume backend/db/backup.sh /path/to/backups
 
 # تجربة الاسترجاع في قاعدة جديدة فارغة
-createdb amperfume_test
+createdb -U ADMINISTRATOR -O amperfume_owner amperfume_test
 PGDATABASE=amperfume_test backend/db/restore.sh /path/to/backups/amperfume-....dump.gpg
 ```
+
+**استرجاع حقيقي بعد عطل:** النسخة لا تحمل الصلاحيات. قبل تشغيل الخادم على القاعدة المسترجعة أعد الصلاحيات، وإلا رُفض كل طلب:
+
+```bash
+psql -d amperfume_new -f backend/db/02_grants.sql
+```
+
+وعلى خادم قاعدة جديد تمامًا، شغّل `backend/db/00_roles.sql` بحساب المدير **قبل** الاسترجاع (انظر `backend/db/README.md`)، ولا تشغّل `01_schema.sql` لأن النسخة فيها الجداول.
 
 القواعد:
 

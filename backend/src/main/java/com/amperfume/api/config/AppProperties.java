@@ -152,6 +152,10 @@ public class AppProperties {
             } else if (!verifiesTls(url)) {
                 problems.add("DATABASE_URL: must contain sslmode=verify-full and a validating certificate check");
             }
+            // The driver prefers a sign-in written in the address, which would skip the checks below.
+            if (Pattern.compile("[?&](user|password)=", Pattern.CASE_INSENSITIVE).matcher(url).find()) {
+                problems.add("DATABASE_URL: must not contain a user or password, use DB_USERNAME and DB_PASSWORD");
+            }
 
             String user = value(env, "spring.datasource.username").trim().toLowerCase(Locale.ROOT);
             // Some hosted poolers write the role as role.project
@@ -177,7 +181,8 @@ public class AppProperties {
             for (String param : url.substring(q + 1).split("&")) {
                 String p = param.toLowerCase(Locale.ROOT);
                 if (p.startsWith("sslmode=")) {
-                    if (!p.equals("sslmode=verify-full")) return false;
+                    // The driver ignores a name in other letters, such as sslMode, and connects without TLS.
+                    if (!param.equals("sslmode=verify-full")) return false;
                     verifyFull = true;
                 }
                 if (p.startsWith("sslfactory=") && p.contains("nonvalidating")) return false;

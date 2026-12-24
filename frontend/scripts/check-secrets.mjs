@@ -153,7 +153,12 @@ function scanBundle(dir, report) {
   const names = new Set(SERVER_NAMES);
   const src = resolve(dir, '../../src');
   for (const f of existsSync(src) ? walk(src).filter((p) => /\.[cm]?[jt]sx?$/.test(p)) : []) {
-    for (const m of readFileSync(f, 'utf8').matchAll(/process\.env(?:\.|\[['"])(\w+)/g)) if (!PUBLIC_NAME.test(m[1])) names.add(m[1]);
+    const code = readFileSync(f, 'utf8');
+    for (const m of code.matchAll(/process\.env(?:\.|\[['"])(\w+)/g)) if (!PUBLIC_NAME.test(m[1])) names.add(m[1]);
+    // const { A, B: b } = process.env
+    for (const m of code.matchAll(/\{([^{}]*)\}\s*=\s*process\.env\b(?!\.|\[)/g)) {
+      for (const [n] of m[1].matchAll(/\b[A-Z][A-Z0-9_]+\b/g)) if (!PUBLIC_NAME.test(n)) names.add(n);
+    }
   }
   // The real values, when this run has them: the one proof that does not depend on names.
   const values = Object.entries(process.env).filter(([k, v]) => v && v.length >= 8

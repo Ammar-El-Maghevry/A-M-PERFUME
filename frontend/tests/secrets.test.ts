@@ -108,6 +108,11 @@ describe('scan of the browser bundle', () => {
     write(chunk, 'x.env.SHOP_MAILBOX');
     expect(bundle()).toMatchObject({ code: 1, out: expect.stringContaining('SHOP_MAILBOX') });
   });
+  it('refuses a server-only name that our source takes out of process.env in one go', () => {
+    write('frontend/src/store.ts', 'const { STORE_REST_URL, STORE_REST_KEY: key } = process.env;');
+    write(chunk, 'let{STORE_REST_KEY:e}=x.env');
+    expect(bundle()).toMatchObject({ code: 1, out: expect.stringContaining('STORE_REST_KEY') });
+  });
   it('refuses a server-only value, whatever it is called, without printing it', () => {
     write(chunk, `var a="${VALUE}"`);
     const { code, out } = bundle({ SHOP_MAILBOX: VALUE });

@@ -137,4 +137,17 @@ class LoggingAuditTest {
         assertThat(entries()).filteredOn(e -> e.getAction() == AuditAction.ADMIN_SIGNED_IN).hasSize(1);
         assertThat(output).contains("event=admin_login_failed actor=7").doesNotContain("admin@example.test");
     }
+
+    /** The database quotes the refused row, and Hibernate would log it before GlobalExceptionHandler can shorten it. */
+    @Test
+    void aRefusedRowNeverReachesTheLog(CapturedOutput output) {
+        em.persistAndFlush(customer());
+        assertThatThrownBy(() -> em.persistAndFlush(customer())).isInstanceOf(RuntimeException.class);
+        assertThat(output.toString()).doesNotContainIgnoringCase("invented.person");
+    }
+
+    private static User customer() {
+        return User.builder().fullName("Invented Person").email("invented.person@example.test")
+                .passwordHash("invented").role(Role.USER).active(true).build();
+    }
 }

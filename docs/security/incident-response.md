@@ -44,6 +44,8 @@
    - صور التحويل (`BLOB_READ_WRITE_TOKEN`): ‏Vercel ← Storage ← مخزن Blob ← إعداداته.
    - دخول الإدارة (`ADMIN_PASSWORD_HASH`): شغّل `node scripts/admin-password.mjs` داخل مجلد `frontend`.
    - جلسات الإدارة (`ADMIN_SESSION_SECRET`): ‏`openssl rand -base64 48`. تغييره يُخرج كل من دخل لوحة الإدارة.
+   - رمز التحقق في رسائل الطلبات (`ORDER_SIGNING_SECRET`): ‏`openssl rand -base64 48`. الرموز في الرسائل القديمة لن تطابق بعد تغييره.
+   - عدّاد المحاولات (`KV_REST_API_TOKEN`)، إن كنت تستعمله: من لوحة الخدمة التي أنشأته.
    - Cloudinary: من لوحة Cloudinary ← API Keys.
 3. Vercel ← المشروع ← Environment Variables ← النقاط الثلاث ← Edit ← ضع القيمة الجديدة ← Save.
 4. Deployments ← آخر نسخة Production ← النقاط الثلاث ← **Redeploy**. بدون هذه الخطوة يبقى المفتاح القديم مستعملًا.

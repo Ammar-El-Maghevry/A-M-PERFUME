@@ -101,6 +101,8 @@ class DbStartupGuardTest {
             "DATABASE_URL, jdbc:postgresql://db.test/shop?sslmode=require",
             "DATABASE_URL, jdbc:postgresql://db.test/shop?sslmode=verify-full&sslmode=disable",
             "DATABASE_URL, jdbc:postgresql://db.test/shop?sslmode=verify-full&sslfactory=org.postgresql.ssl.NonValidatingFactory",
+            "DATABASE_URL, jdbc:postgresql://db.test/shop?sslMode=verify-full",
+            "DATABASE_URL, jdbc:postgresql://db.test/shop?sslmode=verify-full&user=postgres",
     })
     void refusesAnUnsafeValue(String name, String value) {
         Map<String, String> v = valid();

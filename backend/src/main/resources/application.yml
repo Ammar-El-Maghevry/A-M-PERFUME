@@ -76,5 +76,7 @@ logging:
   level:
     org.springframework.security: INFO
     org.hibernate.SQL: WARN
+    # It quotes the refused row: a customer's e-mail, phone or address. GlobalExceptionHandler logs the failure instead.
+    org.hibernate.orm.jdbc.error: "OFF"
     com.amperfume: INFO
     root: INFO
