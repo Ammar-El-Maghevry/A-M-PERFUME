@@ -337,6 +337,7 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 }
 @container (min-width: 210px) { .st .st-pick .st-price { font-size: 15.5px; } .st .st-pick > :first-of-type .st-price { font-size: 19px; } .st .st-pick .st-price span { font-size: 12.5px; } }
 @media (max-width: 899px) {
+  .st-hero { grid-template-columns: minmax(0, 1fr); }
   .st-hero-text { grid-template-columns: auto minmax(0, 1fr); }
   .st-hero-text h2 { grid-area: 2 / 1 / auto / -1; }
   .st-hero-notes { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: end; }
@@ -721,6 +722,8 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
   }
 }
 
+/* On narrow phones the chosen size already stands just above the button. */
+@media (max-width: 379px) { .st-hero-buy .st-row { gap: 8px; } .st-hero-buy .st-btn { flex: 1 1 auto; padding-inline: 10px; gap: 7px; font-size: 15px; } .st-hero-buy .st-btn small { display: none; } }
 /* The smallest phones: French words and six-figure prices need the room. */
 @media (max-width: 359px) {
   .st-match { gap: 12px; }
