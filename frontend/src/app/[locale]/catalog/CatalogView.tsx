@@ -26,12 +26,14 @@ const USED_FAMILIES = [...FAMILIES, 'Fruité'].filter((f) => STORE_ITEMS.some((p
 interface CatalogViewProps {
   locale: Locale;
   dict: Dict;
+  /** The page title for each category. */
+  titles: Record<string, string>;
   initialCategory: string;
   initialBrand: string;
   focusSearch: boolean;
 }
 
-export function CatalogView({ locale, dict, initialCategory, initialBrand, focusSearch }: CatalogViewProps) {
+export function CatalogView({ locale, dict, titles, initialCategory, initialBrand, focusSearch }: CatalogViewProps) {
   const c = getCopy(locale);
   const search = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
@@ -79,7 +81,7 @@ export function CatalogView({ locale, dict, initialCategory, initialBrand, focus
     <>
       <section className="st-cat-head">
         <div className="st-wrap">
-          <h1>{dict.catalog.title}</h1>
+          <h1>{titles[category] ?? dict.catalog.title}</h1>
           <p>{c.catalogLead}</p>
           <label className="st-search">
             <SearchIcon />

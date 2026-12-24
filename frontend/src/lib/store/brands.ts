@@ -175,7 +175,7 @@ const ROWS: (Row | null)[] = [
   ['hawas-chrome', 'rasasi', 'Hawas Chrome', 'هوس كروم', 'men', 'Frais Fruité', EDP, 'noir', 'Pêche, Orange, Fruits Jaunes', 'Fruit de la Passion, Mangue, Notes Marines', 'Musc, Ambre, Vanille'],
   ['hawas-elixir', 'rasasi', 'Hawas Elixir', 'هوس إليكسير', 'unisex', 'Oriental Gourmand', EDP, 'amber', 'Menthe, Bergamote, Armoise', 'Chocolat Noir, Lavande, Benjoin', 'Vanille, Fève Tonka, Musc Blanc'],
   ['afnan-9pm', 'afnan', '9 PM', '\u20669 PM\u2069', 'unisex', 'Oriental Gourmand', EDP, 'noir', 'Pomme, Cannelle, Lavandin, Bergamote', 'Fleur d’Oranger, Muguet', 'Vanille, Fève Tonka, Ambre, Patchouli'],
-  ['afnan-9pm-rebel', 'afnan', '9 PM Rebel', '\u20669 PM\u2069 ريبل', 'unisex', 'Boisé Fruité', EDP, 'rose', 'Mandarine, Ananas, Pomme', 'Cèdre, Mousse de Chêne, Vanille', 'Caramel, Bois Sec, Ambre Gris, Musc'],
+  ['afnan-9pm-rebel', 'afnan', '9 PM Rebel', '\u20669 PM\u2069 ريبيل', 'unisex', 'Boisé Fruité', EDP, 'rose', 'Mandarine, Ananas, Pomme', 'Cèdre, Mousse de Chêne, Vanille', 'Caramel, Bois Sec, Ambre Gris, Musc'],
   ['afnan-9pm-elixir', 'afnan', '9 PM Elixir', '\u20669 PM\u2069 إليكسير', 'unisex', 'Oriental Épicé', EXTRAIT, 'oud', 'Muscade, Élémi, Cardamome', 'Piment, Lavandin, Cuir', 'Ciste, Labdanum, Patchouli, Vanille'],
   ['afnan-9pm-night-out', 'afnan', '9 PM Night Out', '\u20669 PM\u2069 نايت آوت', 'unisex', 'Oriental Fruité', EXTRAIT, 'noir', 'Fruit du Dragon, Bergamote, Cognac, Lavande, Pomme', 'Cardamome, Daim, Caramel, Cèdre', 'Fève Tonka, Akigalawood, Ambrofix, Patchouli'],
   ['afnan-9pm-pour-femme', 'afnan', '9 PM Pour Femme', '\u20669 PM\u2069 للنساء', 'women', 'Floral Fruité', EDP, 'midnight', 'Framboise, Pomme, Violette, Orange', 'Rose, Pivoine, Iris, Jasmin', 'Cèdre, Cyprès, Pin, Ambre'],

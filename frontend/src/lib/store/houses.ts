@@ -23,9 +23,9 @@ const HOUSES: Record<BrandSlug, House> = {
     'Tout commence par une boutique du souk de Deira, ouverte par Abdul Razzak Kalsekar puis développée par ses fils. Hawas est aujourd’hui sa ligne la plus connue.',
     'It began as Abdul Razzak Kalsekar’s shop in the Deira souk and grew with his sons. Hawas is its best-known line today.'] },
   lattafa: { kind: 'arab', since: 1980, place: UAE, about: [
-    'أسسها الشيخ شهيد أحمد. من أكثر دور العطور العربية انتشاراً في العالم، وأشهر عطورها خمرة ويارا وأسد.',
-    'Fondée par Sheikh Shahid Ahmad, c’est l’une des maisons arabes les plus vendues dans le monde. Khamrah, Yara et Asad ont fait son succès.',
-    'Founded by Sheikh Shahid Ahmad, it is one of the most widely sold Arabian houses in the world. Khamrah, Yara and Asad made its name.'] },
+    'أسسها الشيخ شهيد أحمد. دار عطور عربية من الإمارات، وأشهر عطورها خمرة ويارا وأسد.',
+    'Fondée par Sheikh Shahid Ahmad, c’est une maison de parfums des Émirats. Khamrah, Yara et Asad ont fait son succès.',
+    'Founded by Sheikh Shahid Ahmad, it is a perfume house from the Emirates. Khamrah, Yara and Asad made its name.'] },
   ysl: { kind: 'designer', since: 1961, place: PARIS, about: [
     'أسسها المصمم إيف سان لوران وبيير بيرجيه. خرج عطرها الأول «واي» عام 1964، وتبعه أوبيوم وليبر وماي سيلف.',
     'Fondée par Yves Saint Laurent et Pierre Bergé. Son premier parfum, Y, date de 1964. Opium, Libre et MYSLF ont suivi.',

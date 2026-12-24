@@ -28,7 +28,7 @@ export default async function BrandsPage({ params }: PageProps) {
 
   return (
     <>
-      <Facts data={listFacts(locale, c.allBrandsPage, '/brands')} />
+      <Facts data={listFacts(locale, [c.allBrandsPage, '/brands'])} />
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <header className="st-wrap st-houses-head">

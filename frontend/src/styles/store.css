@@ -320,7 +320,8 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 @media (min-width: 700px) { .st-which-tastes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 36px; margin-top: 38px; } }
 @media (min-width: 1100px) { .st-which-tastes { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* A related perfume and the notes it shares */
-.st-related { display: flex; flex-direction: column; }
+/* Cards and the notes under them share their rows, so every button in a row lines up. */
+.st-related { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
 .st-related > p { margin-top: 10px; font-size: 14.5px; line-height: 1.5; color: var(--soft); }
 .st-related > p span { color: var(--ink); }
 
@@ -384,6 +385,30 @@ body[dir] .st :is(h1, h2, h3), .st-serif { font-family: var(--st-display), 'Time
 
 /* Shelves */
 .st-offers { background: var(--deep); --tile: #fdf1ea; --line: #d9bfaf; }
+/* The owner's offers: the bottles of the offer stand together, wherever one bottle would stand. */
+.st-group { display: flex; align-items: flex-end; justify-content: center; }
+.st-group .st-bottle { flex: none; max-width: none; max-height: none; width: auto; height: 100%; margin-inline: 2%; }
+.st-group[data-n='3'] .st-bottle { position: relative; z-index: 1; height: 72%; margin: 0; }
+.st-group[data-n='3'] .st-bottle:nth-child(2) { z-index: 0; height: 100%; margin-inline: -7%; }
+.st-tile .st-group { position: absolute; inset: auto 6% 9%; height: 72%; }
+.st-tile .st-group[data-n='3'] { height: 61%; }
+.st-tile .st-group .st-bottle { inset: auto; object-fit: fill; }
+.st-tile .st-group[data-n='2'] .st-bottle { position: relative; }
+.st-bundle .st-tile::before { left: 12%; right: 12%; }
+.st-thumb .st-group { width: 60px; height: 64px; }
+.st-thumb .st-group[data-n='3'] { height: 46px; }
+.st-co-items .st-group { width: 38px; height: 44px; }
+.st-co-items .st-group[data-n='3'] { height: 30px; }
+.st-co-items .st-group[data-n='2'] .st-bottle { height: 100%; }
+.st-bundle .st-card-meta { padding-bottom: 2px; line-height: 1.45; }
+.st-bundle ul { margin-block: 2px 10px; font-size: 15px; line-height: 1.35; }
+.st-bundle li a { display: block; padding-block: 3px; text-decoration: underline; text-decoration-color: var(--rim); text-underline-offset: 5px; }
+.st-bundle-price { margin-top: auto; padding: 8px 6px; border-radius: 12px; text-align: center; font-size: 14px; line-height: 1.4; background: color-mix(in srgb, var(--rim) 24%, transparent); }
+.st-bundle-price .st-price { padding: 0; }
+.st-bundle-line { font-size: 18px; font-weight: 500; }
+.st-drawer-foot .st-drawer-free { font-size: 15px; color: var(--soft); }
+/* On the smallest phones a cart line keeps its "remove" inside the drawer. */
+@media (max-width: 359px) { .st-lines li { grid-template-columns: 64px minmax(0, 1fr); gap: 10px; } .st-lines .st-thumb { width: 64px; padding: 6px 2px; } }
 .st-shelf-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px 20px; }
 .st-shelf-head > div:last-child { display: flex; align-items: center; gap: 8px; }
 .st-shelf-all { min-height: 32px; display: inline-flex; align-items: center; white-space: nowrap; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }

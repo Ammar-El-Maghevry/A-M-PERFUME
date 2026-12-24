@@ -54,7 +54,7 @@ export function aboutWords(locale: Locale): PageWords {
   }[locale];
 }
 
-const CATALOGUE: Record<Locale, Record<CategorySlug | 'all', string>> = {
+export const CATALOGUE: Record<Locale, Record<CategorySlug | 'all', string>> = {
   ar: { all: 'كل العطور وأسعارها', women: 'عطور نسائية', men: 'عطور رجالية', unisex: 'عطور للجنسين', oriental: 'عطور شرقية', limited: 'عطور بإصدار محدود' },
   fr: { all: 'Tous les parfums et leurs prix', women: 'Parfums femme', men: 'Parfums homme', unisex: 'Parfums mixtes', oriental: 'Parfums orientaux', limited: 'Parfums en édition limitée' },
   en: { all: 'All perfumes and prices', women: 'Women’s perfumes', men: 'Men’s perfumes', unisex: 'Unisex perfumes', oriental: 'Oriental perfumes', limited: 'Limited edition perfumes' },

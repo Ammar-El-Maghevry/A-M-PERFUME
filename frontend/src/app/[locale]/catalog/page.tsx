@@ -6,7 +6,7 @@ import { isLocale, type Locale } from '@/lib/i18n';
 import { getDict } from '@/lib/dict';
 import { STORE_CATEGORIES } from '@/lib/store/content';
 import { listFacts } from '@/lib/store/facts';
-import { brandWords, catalogueWords, pageMeta } from '@/lib/store/search';
+import { CATALOGUE, brandWords, catalogueWords, pageMeta } from '@/lib/store/search';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Facts } from '@/components/store/Facts';
@@ -32,16 +32,19 @@ export default async function CatalogPage({ params, searchParams }: PageProps) {
   if (!isLocale(localeParam)) notFound();
   const locale = localeParam as Locale;
   const dict = getDict(locale);
+  const { all: _, ...titles } = CATALOGUE[locale];
+  const one = !sp.brand && !sp.search && STORE_CATEGORIES.find((c) => c.slug === sp.category);
 
   return (
     <>
-      <Facts data={listFacts(locale, dict.nav.catalog, '/catalog')} />
+      <Facts data={listFacts(locale, [dict.nav.catalog, '/catalog'], ...(one ? [[titles[one.slug], `/catalog?category=${one.slug}`] as [string, string]] : []))} />
       <Navbar locale={locale} dict={dict} />
       <main className="st">
         <CatalogView
           key={`${sp.category}-${sp.brand}-${sp.search}`}
           locale={locale}
           dict={dict}
+          titles={titles}
           initialCategory={CATEGORIES.some((c) => c.slug === sp.category) ? sp.category! : 'all'}
           initialBrand={BRANDS.some((b) => b.slug === sp.brand) ? sp.brand! : 'all'}
           focusSearch={Boolean(sp.search)}

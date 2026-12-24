@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
+import { LineBottles } from '@/components/store/Bundle';
 import { CheckIcon, ChevronIcon, CopyIcon, ImageIcon, PinIcon, WhatsAppIcon } from '@/components/store/Icons';
 import type { Dict } from '@/lib/dict';
 import { labelled, productName, type Locale } from '@/lib/i18n';
+import { bundleCopy, contentsOf, deliversFree, findBundle, picturesOf } from '@/lib/store/bundles';
 import { checkoutCopy, newOrderNumber, payApps, shrink, type AppKey } from '@/lib/store/checkout';
 import { cityOptions, knownCity, OTHER_CITY } from '@/lib/store/cities';
-import { whatsappOrder, cartLines, sizeLabel } from '@/lib/store/content';
+import { whatsappOrder, cartLines, sizeLabel, type CartLine } from '@/lib/store/content';
 import { rememberOrder } from '@/lib/store/orders';
 import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
@@ -72,6 +74,13 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
 
   const lines = cartLines(items);
   const total = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
+  const offer = bundleCopy(locale);
+  const free = deliversFree(lines);
+  /** "10 ml", or what an offer holds. */
+  const detail = ({ product, size }: CartLine) => {
+    const bundle = findBundle(product.id);
+    return bundle ? labelled(offer.each, contentsOf(bundle, locale), locale) : sizeLabel(size, locale);
+  };
   const money = (n: number) => `${formatPrice(n, locale)} ${currency(locale)}`;
   const app = apps.find((a) => a.key === draft.app)!;
   const cities = cityOptions(locale);
@@ -151,7 +160,8 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
     const uploaded = draft.way === 'upload';
     const link = whatsappOrder([
       `${m.head} ${number}`, '',
-      ...lines.map((l) => labelled(`• ${productName(l.product, locale)} (${sizeLabel(l.size, locale)}) × ${l.quantity}`, money(l.price * l.quantity), locale)),
+      ...lines.map((l) => labelled(`• ${productName(l.product, locale)} (${detail(l)}) × ${l.quantity}`, money(l.price * l.quantity), locale)),
+      ...(free ? [labelled(c.delivery, offer.free, locale)] : []),
       labelled(m.total, money(total), locale), '',
       ...(draft.name.trim() ? [labelled(m.name, draft.name.trim(), locale)] : []), labelled(m.phone, localNumber(draft.phone), locale),
       labelled(m.place, [draft.city === OTHER_CITY && draft.area.trim() ? '' : cities.find((o) => o.value === draft.city)!.label, draft.area.trim()].filter(Boolean).join(', '), locale),
@@ -177,22 +187,22 @@ export function CheckoutFlow({ locale, dict }: { locale: Locale; dict: Dict }) {
       <form ref={form} className="st-co-grid" noValidate onSubmit={(e) => { e.preventDefault(); submit(); }}>
         <section className="st-co-sum" aria-label={c.yours}>
           <button type="button" className="st-co-bar" aria-expanded={showItems} aria-controls="co-items" onClick={() => setShowItems(!showItems)}>
-            <span className="st-co-minis">{lines.slice(0, 3).map(({ key, product }) => <Bottle key={key} slug={product.slug} sizes="40px" />)}</span>
-            <span><b>{c.yours}</b><small>{c.delivery} {c.later}</small></span>
+            <span className="st-co-minis">{lines.flatMap((l) => picturesOf(l.product).map((slug) => [l.key, slug])).slice(0, 3).map(([key, slug]) => <Bottle key={key + slug} slug={slug} sizes="40px" />)}</span>
+            <span><b>{c.yours}</b><small>{free ? offer.freeDelivery : `${c.delivery} ${c.later}`}</small></span>
             <strong>{money(total)}</strong>
             <ChevronIcon />
           </button>
           <h2>{c.yours}</h2>
           <div id="co-items" className="st-co-items" data-open={showItems}>
             <ul>
-              {lines.map(({ key, product, size, price, quantity }) => (
-                <li key={key}>
-                  <Bottle slug={product.slug} sizes="50px" />
-                  <span><b>{productName(product, locale)}</b><small>{sizeLabel(size, locale)}, {quantity} × {money(price)}</small></span>
+              {lines.map((l) => (
+                <li key={l.key}>
+                  <LineBottles product={l.product} sizes="50px" />
+                  <span><b>{productName(l.product, locale)}</b><small>{detail(l)}{findBundle(l.product.id) ? <br /> : ', '}{l.quantity} × {money(l.price)}</small></span>
                 </li>
               ))}
             </ul>
-            <p><span>{c.delivery}</span><span>{c.later}</span></p>
+            <p><span>{c.delivery}</span><span>{free ? offer.free : c.later}</span></p>
             <p className="st-co-total"><span>{c.total}</span><span>{money(total)}</span></p>
           </div>
         </section>

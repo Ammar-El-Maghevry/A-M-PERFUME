@@ -1,6 +1,7 @@
 import { CATEGORIES, WHATSAPP_NUMBER, type Product } from '@/lib/data';
 import { BRANDS, BRAND_PERFUMES, type Offer, type Size, type StoreItem } from './brands';
 import { productName, type Locale } from '@/lib/i18n';
+import { BUNDLES, findBundle } from './bundles';
 import { kindOf } from './houses';
 import type { CartItem } from '@/store/cartStore';
 
@@ -102,7 +103,7 @@ const join = (items: string[], locale: Locale) => {
 export function productText(p: StoreItem, locale: Locale): { tagline: string; description: string } {
   const { top, heart, base } = p.notes;
   const lines = {
-    ar: ['يفتتح بـ', 'في القلب', 'وعلى البشرة يبقى'], fr: ['En tête :', 'Au cœur :', 'En fond :'], en: ['It opens with', 'At its heart:', 'It dries down to'],
+    ar: ['يفتتح ب', 'في القلب', 'وعلى البشرة يبقى'], fr: ['En tête :', 'Au cœur :', 'En fond :'], en: ['It opens with', 'At its heart:', 'It dries down to'],
   }[locale];
   const parts = [top, heart, base].flatMap((n, i) => (n.length ? [`${lines[i]}${locale === 'ar' && i === 0 ? '' : ' '}${join(n, locale)}.`] : []));
   const brand = brandOf(p)!;
@@ -139,8 +140,9 @@ export const LUXURY = [
   'armani-stronger-with-you-parfum', 'bleu-de-chanel', 'arabiyat-marwa', 'hersh-55', 'khadlaj-island-dreams', 'rue-broca-hooked-intensely', 'armaf-cdn-intense-man', 'armaf-cdn-urban-elixir',
 ].map(pick);
 
-/** Prices that came down, what the owner put on offer, then the gift boxes. */
-export const OFFERS = [...new Set([
+/** The owner's offers with free delivery, prices that came down, what the owner put on offer, then the gift boxes. */
+export const OFFERS: StoreItem[] = [...new Set([
+  ...BUNDLES,
   ...STORE_ITEMS.filter((p) => p.offers.some(([, , was]) => was)), pick('rayhaan-vantage'), ...STORE_ITEMS.filter((p) => p.offers[0]?.[0] === 'set'),
 ])];
 export const lowestPrice = (items: StoreItem[]) => Math.min(...items.flatMap((p) => p.offers.map(([, price]) => price)));
@@ -181,7 +183,7 @@ export interface CartLine { key: string; product: SaleItem; size: Size; price: n
 /** Cart lines for what the shop still sells. A line saved before sizes existed counts as the first size. */
 export const cartLines = (items: CartItem[]): CartLine[] =>
   items.flatMap((i) => {
-    const product = findItem(i.productId);
+    const product = findItem(i.productId) ?? findBundle(i.productId);
     if (!product || !isOnSale(product)) return [];
     const offer = i.size ? product.offers.find(([s]) => s === i.size) : product.offers[0];
     return offer ? [{ key: `${product.id}-${offer[0]}`, product, size: offer[0], price: offer[1], quantity: i.quantity }] : [];

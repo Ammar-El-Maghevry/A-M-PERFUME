@@ -37,7 +37,7 @@ const trail = (locale: Locale, steps: [name: string, path: string][]) => ({
   itemListElement: [[getCopy(locale).home, ''], ...steps].map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name: plain(name), item: pageUrl(locale, path) })),
 });
 
-export const listFacts = (locale: Locale, name: string, path: string) => ({ '@context': 'https://schema.org', ...trail(locale, [[name, path]]) });
+export const listFacts = (locale: Locale, ...steps: [name: string, path: string][]) => ({ '@context': 'https://schema.org', ...trail(locale, steps) });
 
 /** `name` is the page's name as its own breadcrumb shows it. */
 export const aboutFacts = (locale: Locale, name: string) => ({

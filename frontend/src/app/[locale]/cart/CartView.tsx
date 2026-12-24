@@ -2,13 +2,14 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Bottle } from '@/components/store/Bottle';
 import { LogoMark } from '@/components/store/BrandLogo';
+import { LineBottles, LineName } from '@/components/store/Bundle';
 import { Quantity } from '@/components/store/Quantity';
 import type { Dict } from '@/lib/dict';
-import { productName, type Locale } from '@/lib/i18n';
+import type { Locale } from '@/lib/i18n';
+import { bundleCopy, deliversFree } from '@/lib/store/bundles';
 import { checkoutCopy } from '@/lib/store/checkout';
-import { cartLines, sizeLabel } from '@/lib/store/content';
+import { cartLines } from '@/lib/store/content';
 import { getCopy } from '@/lib/store/copy';
 import { currency, formatPrice } from '@/lib/store/price';
 import { useCart } from '@/store/cartStore';
@@ -45,10 +46,9 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dict }) {
           <ul className="st-lines">
             {lines.map(({ key, product, size, price, quantity }) => (
               <li key={key}>
-                <span className="st-thumb"><Bottle slug={product.slug} sizes="60px" /></span>
+                <span className="st-thumb"><LineBottles product={product} sizes="60px" /></span>
                 <div>
-                  <Link href={`/${locale}/products/${product.slug}`}>{productName(product, locale)}</Link>
-                  <p className="st-kicker">{sizeLabel(size, locale)}</p>
+                  <LineName product={product} size={size} locale={locale} />
                   <p className="st-price">{money(price * quantity)}</p>
                   <div className="st-line-actions">
                     <Quantity value={quantity} max={product.stock} onChange={(n) => updateQty(product.id, size, n)} locale={locale} />
@@ -59,7 +59,7 @@ export function CartView({ locale, dict }: { locale: Locale; dict: Dict }) {
             ))}
           </ul>
           <aside className="st-sum">
-            <p className="st-sum-row"><span>{k.delivery}</span><span>{k.later}</span></p>
+            <p className="st-sum-row"><span>{k.delivery}</span><span>{deliversFree(lines) ? bundleCopy(locale).free : k.later}</span></p>
             <p className="st-sum-row st-sum-total"><span>{k.total}</span><span>{money(total)}</span></p>
             <Link href={`/${locale}/checkout`} className="st-btn st-btn-solid">{c.checkout}</Link>
           </aside>

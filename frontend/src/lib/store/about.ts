@@ -15,7 +15,7 @@ const ar = {
   nav: 'من نحن',
   hello: 'أهلاً بك في A&M Perfume، متجر عطور على الإنترنت في نواكشوط، موريتانيا.',
   title: 'متجر عطور من نواكشوط',
-  lead: `A&M Perfume متجر عطور على الإنترنت في نواكشوط، موريتانيا. عندنا ${count('ar')} من ${brands} شركة: عطور النيش، وعطور دور الأزياء، والعطور العربية. ومعظمها له حجم صغير أيضاً، لتجرّب أولاً.`,
+  lead: `A&M Perfume (AM Perfume) متجر عطور على الإنترنت في نواكشوط، موريتانيا. عندنا ${count('ar')} من ${brands} شركة: عطور النيش، وعطور دور الأزياء، والعطور العربية. ومعظمها له حجم صغير أيضاً، لتجرّب أولاً.`,
   stepsTitle: 'كيف تطلب',
   steps: [
     ['اختر عطرك وحجمه', 'أضفه إلى السلة. لا تحتاج إلى حساب.'],
@@ -36,7 +36,7 @@ const fr: AboutCopy = {
   nav: 'Qui sommes-nous',
   hello: 'Bienvenue chez A&M Perfume, parfumerie en ligne à Nouakchott, en Mauritanie.',
   title: 'Une parfumerie de Nouakchott',
-  lead: `A&M Perfume est une parfumerie en ligne à Nouakchott, en Mauritanie. Nous proposons ${count('fr')} de ${brands} marques\u00a0: la niche, les grandes maisons de mode et les parfums arabes. La plupart existent aussi en petit format, pour essayer d’abord.`,
+  lead: `A&M Perfume (AM Perfume) est une parfumerie en ligne à Nouakchott, en Mauritanie. Nous proposons ${count('fr')} de ${brands} marques\u00a0: la niche, les grandes maisons de mode et les parfums arabes. La plupart existent aussi en petit format, pour essayer d’abord.`,
   stepsTitle: 'Comment commander',
   steps: [
     ['Choisissez le parfum et le format', 'Ajoutez-le au panier. Aucun compte n’est nécessaire.'],
@@ -56,7 +56,7 @@ const en: AboutCopy = {
   nav: 'About us',
   hello: 'Welcome to A&M Perfume, an online perfume shop in Nouakchott, Mauritania.',
   title: 'A perfume shop from Nouakchott',
-  lead: `A&M Perfume is an online perfume shop in Nouakchott, Mauritania. We carry ${count('en')} from ${brands} brands: niche houses, fashion houses and Arabian perfumes. Most also come in a small size, so you can try them first.`,
+  lead: `A&M Perfume (AM Perfume) is an online perfume shop in Nouakchott, Mauritania. We carry ${count('en')} from ${brands} brands: niche houses, fashion houses and Arabian perfumes. Most also come in a small size, so you can try them first.`,
   stepsTitle: 'How to order',
   steps: [
     ['Choose your perfume and size', 'Add it to your cart. You don’t need an account.'],

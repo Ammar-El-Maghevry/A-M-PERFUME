@@ -26,7 +26,7 @@ const ar = {
   faq: [
     ['هل أحتاج إلى حساب لأطلب؟', 'لا. يكفي رقم الهاتف والمدينة.'],
     ['كيف أدفع؟', 'عبر بنكيلي أو سداد أو مصرفي، أو بمساعدة فريقنا على واتساب. ترسل المبلغ ثم ترفع لقطة شاشة للتحويل.'],
-    ['متى يصل طلبي؟', 'خلال 48 ساعة داخل نواكشوط بعد التحقق من الدفع. تُحدَّد رسوم التوصيل عند تأكيد الطلب.'],
+    ['متى يصل طلبي؟', 'خلال 48 ساعة داخل نواكشوط بعد التحقق من الدفع. تُحدَّد رسوم التوصيل عند تأكيد الطلب، إلا مع العروض التي كُتب عليها «التوصيل مجاني».'],
     ['ما الفرق بين التركيزات؟', 'خلاصة العطر هي الأكثر تركيزاً وثباتاً، ثم أو دو بارفان، ثم أو دو تواليت وهو الأخف.'],
   ] as [string, string][],
   searchPlaceholder: 'ابحث باسم العطر أو بنوتة مثل: عود، ورد',
@@ -68,7 +68,7 @@ const fr: StoreCopy = {
   faq: [
     ['Faut-il un compte pour commander ?', 'Non. Un numéro de téléphone et une ville suffisent.'],
     ['Comment payer ?', 'Avec Bankily, Masrvi ou Sedad, ou avec l’aide de notre équipe sur WhatsApp. Transférez le montant, puis envoyez-nous la capture d’écran.'],
-    ['Quand vais-je recevoir ma commande ?', 'Sous 48 heures à Nouakchott, une fois le paiement vérifié. Les frais de livraison vous sont indiqués à la confirmation de la commande.'],
+    ['Quand vais-je recevoir ma commande ?', 'Sous 48 heures à Nouakchott, une fois le paiement vérifié. Les frais de livraison vous sont indiqués à la confirmation de la commande, sauf avec les offres marquées «\u00a0Livraison gratuite\u00a0».'],
     ['Quelle est la différence entre les concentrations ?', 'L’extrait de parfum est le plus concentré et le plus tenace. Viennent ensuite l’eau de parfum, puis l’eau de toilette, la plus légère.'],
   ],
   searchPlaceholder: 'Un nom ou une note : oud, rose…',
@@ -109,7 +109,7 @@ const en: StoreCopy = {
   faq: [
     ['Do I need an account to order?', 'No. A phone number and a city are enough.'],
     ['How do I pay?', 'With Bankily, Masrvi or Sedad, or with help from our team on WhatsApp. Transfer the amount, then send us the screenshot.'],
-    ['When will my order arrive?', 'Within 48 hours in Nouakchott, once we’ve checked your payment. We tell you the delivery fee when we confirm the order.'],
+    ['When will my order arrive?', 'Within 48 hours in Nouakchott, once we’ve checked your payment. We tell you the delivery fee when we confirm the order, except with offers marked “Free delivery”.'],
     ['What is the difference between the concentrations?', 'Extrait de parfum is the most concentrated and lasts longest. Next comes eau de parfum, then eau de toilette, the lightest.'],
   ],
   searchPlaceholder: 'A name or a note: oud, rose…',
