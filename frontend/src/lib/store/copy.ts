@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/i18n';
 const ar = {
   heroTitle: 'عطرك على بُعد رشّة', heroSub: 'عطور النيش من زيرجوف وكريد ونيشاني، ومختارات أفنان وجان بول غوتييه، بأحجام تبدأ من 5 مل. ادفع من هاتفك ويصلك عطرك في نواكشوط.',
-  press: 'المس القارورة لترش', pressLabel: 'رشّة من', mine: 'مفضلتي', perfumes: 'العطور', price: 'السعر', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', prev: 'العطر السابق', next: 'العطر التالي',
+  press: 'المس القارورة لترش', capBack: 'أعد الغطاء', ringBack: 'أعد الحلقة', sprayStop: 'أوقف الرش', pressLabel: 'رشّة من', mine: 'مفضلتي', perfumes: 'العطور', price: 'السعر', pause: 'إيقاف الحركة', play: 'تشغيل الحركة', prev: 'العطر السابق', next: 'العطر التالي',
   buyNow: 'اشترِ الآن', allPerfumes: 'الكل', seeAllShop: 'كل العطور', showMore: 'اعرض المزيد', sizeFor: (size: string, price: string) => `${size} بـ ${price}`,
   payTitle: 'تختار، تحوّل، ويصلك', p1: 'اختر عطرك', p1d: 'اختر الحجم وأضفه إلى السلة، ثم اكتب رقمك. لا تحتاج إلى حساب.',
   p2: 'حوّل المبلغ', p2d: 'من بنكيلي أو مصرفي أو سداد إلى الرقم الذي يظهر لك.', p3: 'أرسل صورة التحويل', p3d: 'ارفعها في الموقع أو أرسلها على واتساب، ونؤكد طلبك.',
@@ -43,7 +43,7 @@ const ar = {
 export type StoreCopy = typeof ar;
 const fr: StoreCopy = {
   heroTitle: 'À un geste de votre parfum', heroSub: 'Les parfums de niche Xerjoff, Creed et Nishane, et notre sélection Afnan et Jean Paul Gaultier, dès 5 ml. Payez depuis votre téléphone, nous livrons à Nouakchott.',
-  press: 'Touchez le flacon pour vaporiser', pressLabel: 'Vaporiser', mine: 'Favoris', perfumes: 'Parfums', price: 'Prix', pause: 'Arrêter l’animation', play: 'Reprendre l’animation', prev: 'Parfum précédent', next: 'Parfum suivant',
+  press: 'Touchez le flacon pour vaporiser', capBack: 'Remettre le bouchon', ringBack: 'Remettre l’anneau', sprayStop: 'Arrêter le spray', pressLabel: 'Vaporiser', mine: 'Favoris', perfumes: 'Parfums', price: 'Prix', pause: 'Arrêter l’animation', play: 'Reprendre l’animation', prev: 'Parfum précédent', next: 'Parfum suivant',
   buyNow: 'Acheter', allPerfumes: 'Tous', seeAllShop: 'Tous les parfums', showMore: 'Afficher plus de parfums', sizeFor: (size, price) => `${size} à ${price}`,
   payTitle: 'Vous choisissez, vous transférez, nous livrons', p1: 'Choisissez votre parfum', p1d: 'Choisissez la contenance, ajoutez le parfum au panier, puis laissez votre numéro. Aucun compte n’est nécessaire.',
   p2: 'Transférez le montant', p2d: 'Depuis Bankily, Masrvi ou Sedad, au numéro qui s’affiche.', p3: 'Envoyez la capture d’écran', p3d: 'Déposez-la sur le site ou envoyez-la sur WhatsApp, et nous confirmons votre commande.',
@@ -84,7 +84,7 @@ const fr: StoreCopy = {
 };
 const en: StoreCopy = {
   heroTitle: 'Your perfume, one spray away', heroSub: 'Niche perfumes from Xerjoff, Creed and Nishane, with our picks from Afnan and Jean Paul Gaultier, in sizes from 5 ml. Pay from your phone and we deliver in Nouakchott.',
-  press: 'Tap the bottle to spray', pressLabel: 'Spray', mine: 'Favourites', perfumes: 'Perfumes', price: 'Price', pause: 'Pause the animation', play: 'Resume the animation', prev: 'Previous perfume', next: 'Next perfume',
+  press: 'Tap the bottle to spray', capBack: 'Put the cap back', ringBack: 'Put the ring back', sprayStop: 'Stop the spray', pressLabel: 'Spray', mine: 'Favourites', perfumes: 'Perfumes', price: 'Price', pause: 'Pause the animation', play: 'Resume the animation', prev: 'Previous perfume', next: 'Next perfume',
   buyNow: 'Buy now', allPerfumes: 'All', seeAllShop: 'All perfumes', showMore: 'Show more perfumes', sizeFor: (size, price) => `${size} for ${price}`,
   payTitle: 'You choose, you transfer, we deliver', p1: 'Choose your perfume', p1d: 'Pick a size, add it to your cart, then leave your phone number. You don’t need an account.',
   p2: 'Transfer the amount', p2d: 'From Bankily, Masrvi or Sedad, to the number we show you.', p3: 'Send the screenshot', p3d: 'Upload it here or send it on WhatsApp, and we’ll confirm your order.',

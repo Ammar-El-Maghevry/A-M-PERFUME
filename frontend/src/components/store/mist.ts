@@ -174,7 +174,11 @@ export function createMist(canvas: HTMLCanvasElement) {
 
   return {
     spray,
-    stop: () => cancelAnimationFrame(frame),
+    /** Ends a spray at once and leaves the air empty. */
+    stop: () => {
+      cancelAnimationFrame(frame);
+      gl?.clear(gl.COLOR_BUFFER_BIT);
+    },
     /** Phones allow only a few of these at once, so give it back when the bottle leaves. */
     close: () => {
       cancelAnimationFrame(frame);
