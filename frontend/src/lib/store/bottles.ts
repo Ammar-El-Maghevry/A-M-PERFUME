@@ -101,7 +101,6 @@ const BOTTLES: Record<string, Row> = {
   'rasasi-daarej': [435, 620, '#8076b4', 153, 138, 0, 162, 160, 159, 219, 104, 'kosmala-chrome'],
   'rave-now': [448, 716, '#2e3334', 151, 40, 0, 371, 152, 151, 226, 108, 'kosmala-black'],
   'rayhaan-vantage': [594, 860, '#c4500f', 234, 160, 0, 278, 233, 232, 297, 160, 'kosmala-gold'],
-  'rayhaan-elixir': [550, 788, '#b69b7c', 194, 159, 0, 237, 207, 206, 275, 148, 'kosmala-gold'],
   'riffs-freeze': [510, 860, '#82bfd3', 290, 8, 0, 502, 291, 290, 255, 128, 'kosmala-chrome'],
   'rue-broca-hooked-intensely': [396, 860, '#98431c', 177, 97, 0, 215, 187, 186, 204, 103, 'kosmala-black'],
   'sospiro-vibrato': [377, 824, '#05473c', 224, 73, 0, 229, 240, 234, 190, 113, 'sospiro-gold'],

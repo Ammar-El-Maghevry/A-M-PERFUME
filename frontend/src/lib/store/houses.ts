@@ -127,9 +127,9 @@ const HOUSES: Record<BrandSlug, House> = {
     'Des parfums au nom du constructeur automobile britannique, sobres, masculins et accessibles.',
     'Perfumes that carry the name of the British car maker: simple, masculine and accessible.'] },
   rayhaan: { kind: 'arab', place: UAE, about: [
-    'تعرف قواريرها من الشبك المعدني المزخرف بالنقوش الهندسية العربية. من عطورها إليكسير وفانتج.',
-    'On reconnaît ses flacons à leur treillis de métal aux motifs géométriques arabes. Parmi eux, Elixir et Vantage.',
-    'You know its bottles by the metal lattice in Arabic geometric patterns. Elixir and Vantage are among them.'] },
+    'تعرف قواريرها من الشبك المعدني المزخرف بالنقوش الهندسية العربية. عندنا منها فانتج، برائحة الهيل والبخور والأخشاب.',
+    'On reconnaît ses flacons à leur treillis de métal aux motifs géométriques arabes. Chez nous : Vantage, à la cardamome, à l’encens et aux bois.',
+    'You know its bottles by the metal lattice in Arabic geometric patterns. We carry Vantage, with cardamom, incense and woods.'] },
   alhambra: { kind: 'arab', place: UAE, about: [
     'علامة من مجموعة لطافة، تأخذ اسمها من قصر الحمراء، وشعارها غزال.',
     'Une marque du groupe Lattafa. Elle porte le nom de l’Alhambra, avec un cerf pour emblème.',

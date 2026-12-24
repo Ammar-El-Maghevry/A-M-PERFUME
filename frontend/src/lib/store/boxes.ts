@@ -80,7 +80,6 @@ const BOX: Record<string, readonly [number, number]> = {
   'prada-paradoxe': [860, 519],
   'rasasi-daarej': [860, 583],
   'rave-now': [860, 659],
-  'rayhaan-elixir': [860, 812],
   'riffs-freeze': [860, 772],
   'rue-broca-hooked-intensely': [433, 473],
   'sospiro-vibrato': [597, 860],

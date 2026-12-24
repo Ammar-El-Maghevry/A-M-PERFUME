@@ -129,7 +129,7 @@ export const LUXURY = [
 
 /** Prices that came down, what the owner put on offer, then the gift boxes. */
 export const OFFERS = [...new Set([
-  ...STORE_ITEMS.filter((p) => p.offers.some(([, , was]) => was)), ...['rayhaan-vantage', 'rayhaan-elixir'].map(pick), ...STORE_ITEMS.filter((p) => p.offers[0]?.[0] === 'set'),
+  ...STORE_ITEMS.filter((p) => p.offers.some(([, , was]) => was)), pick('rayhaan-vantage'), ...STORE_ITEMS.filter((p) => p.offers[0]?.[0] === 'set'),
 ])];
 export const lowestPrice = (items: StoreItem[]) => Math.min(...items.flatMap((p) => p.offers.map(([, price]) => price)));
 
